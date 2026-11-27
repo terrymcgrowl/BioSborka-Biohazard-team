@@ -1,0 +1,3 @@
+MDA-MB-436 Breast Cancer Cell Proliferation Assay
+
+Cell proliferation was determined using CellTiter-Glo® Luminescent Cell Viability Assay (Promega, # G7573). MDA-MB-436 cells were seeded in 384-well plates and allowed to attach for 24 h. Compounds were added into 384-well plate by ECHO, and incubated at 37C° in a humidified atmosphere with 5% CO2. After 7 days, CellTiter-Glo was added into 384 well plates, contents were mixed on an orbital shaker at 400g for 2 min before centrifuging the plate for 2 min at 1000 rpm. After incubation at RT for 30 min, luminescence was read on envision. Results of the assay are illustrated in Table 2.

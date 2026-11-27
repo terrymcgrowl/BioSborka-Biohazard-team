@@ -1,0 +1,3 @@
+MDA-MB-436 Breast Cancer Cell Culture
+
+MDA-MB-436 cells were grown in Leibovitz's L-15 medium with 10 ug/ml insulin, 16 ug/ml glutathione, 10%FBS. Cells were passaged at subconfluence after trypsinization and maintained in incubators at 37°C in a humidified atmosphere with 5% CO2.

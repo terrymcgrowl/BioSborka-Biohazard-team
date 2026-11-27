@@ -1,0 +1,17 @@
+Compound 11
+
+(4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol
+
+To a solution of 4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxylic acid (8.20 g, 14.53 mmol, 50% purity) in THF (100 mL) was added L1AIH4 (1.65 g, 43.58 mmol) at O 0C. The mixture was stirred at rt for 2 h. Then the mixture was quenched with water (3.0 mL), 15wt% NaOH solution (3.0 mL) and water (3.0 mL) at 0 0C. After stirred for 15min, Na2S04 was added. The suspension was filtered and washed with DCM (50 mL). The filtrate was concentrated under vacuum to give crude product (4.38 g, 8.16 mmol, 56% yield, 50% purity) as a yellow oil, which was used for next step directly. LCMS: Retention time: 0.987 min, (M+H)+ = 269.2, method A.
+
+(4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol
+
+A mixture of (4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol (2.20 g, 4.10 mmol, 50% purity), 2-Iodopropane (1.743 g, 10.25 mmol) and CS2CO3 (3.34 g, 10.25 mmol) in DMF (20 mL) was stirred at 60 0C for 16 h. Then the mixture was cooled to rt, diluted with water (20mL) and extracted with EtOAc (15 mL x 3). The combined organic fractions were washed with brine (20 mL), dried with Na2S04, filtered and concentrated. The residue was purified by column chromatography on silica gel (eluting with PE/EA from 10/1 to 1/1) to give desired product (350 mg, 1.13 mmol, 28%) as a brown oil. LCMS: Retention time: 1.352 min, (M+H) + = 311.2, method A.
+
+(4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl methanesulfonate
+
+To a solution of (4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol (350 mg, 1.13 mmol) in DCM (10 mL) were added Pyridine (1 mL, 12.36 mmol) and MsCl (0.13 mL, 1.69 mmol) at 0 0C. After stirred at 0 0C for 0.5 h, the mixture was stirred at rt for 16 h. Then the mixture was diluted with water (10 mL) and extracted with DCM (15 mL x 3). The combined organic fractions were washed with brine (15 mL), dried over Na2S04, filtered and concentrated to give crude product (420 mg, 1.08 mmol, 96%) as a yellow solid, which was used in next step directly without further purification. LCMS: Retention time: 1.527 min, (M+H)+ = 389.1, method A.
+
+6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-((4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl)-1H-pyrazolo[3,4-d]pyrimidine
+
+To a solution of 6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1H-pyrazolo[3,4-d]pyrimidine (140 mg, 0.52 mmol) in DMF (5 mL) was added NaH (73 mg, 1.83 mmol, 60% dispersion in mineral oil) at 0 0C. After stirred at 0 0C for 20 min, (4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl methanesulfonate (203 mg, 0.52 mmol) was added. The mixture was stirred at 60 0C for 16 h. Then the mixture was cooled to rt, quenched with sat. NH4CI solution (20 mL) and extracted with EtOAc (15 mL x 3). The combined organic fractions were washed with brine (20 mL), dried over NaiSO4, filtered and concentrated under reduced pressure. The residue was purified by prep-TLC (DCM/MeOH = 15/1) to give desired product (16.02 mg, 0.029 mmol, 6%). LCMS: Retention time: 1.707 min, (M+H)+ = 561.3, method A. 1H NMR: (400 MHz, CDCl3) = 9.35 (s, 1 H), 8.70 (s, 1 H), 8.23 (s, 1 H), 7.26 (s, 1 H), 4.83 (s, 2 H), 4.26 - 4.20 (m, 3 H), 4.10 - 4.01 (m, 4 H), 3.93 (s, 3 H), 1.64 - 1.62 (m, 1 H), 1.41 (d, J = 6.8 Hz, 6 H), 1.30 - 1.28 (m, 2 H), 0.96 - 0.86 (m, 2 H)

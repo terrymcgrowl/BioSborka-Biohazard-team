@@ -1,0 +1,482 @@
+{
+  "patent_id": "WO2023083285A1",
+  "mode": "clean",
+  "seed": null,
+  "n_compounds": 12,
+  "compounds": [
+    {
+      "patent_number": 1,
+      "example_label": "B8",
+      "example_label_raw": "B8",
+      "internal_id": null,
+      "name": "6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1H-pyrazolo[4,3-c]pyridine",
+      "smiles": "COc1ncnc(C2CC2)c1-c1cc2c(cn1)cnn2Cc1ccc(-n2nc(C(F)(F)F)cc2C)cc1",
+      "inchikey": "JIYWSDWMPWYFSD-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 506.2,
+        "calculated": 506.191,
+        "delta": 0.009,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_01.txt": "Compound 1",
+        "structures.sdf": "Compound 1",
+        "activity.csv": "1"
+      },
+      "name_only_in": [],
+      "sdf_index": 0,
+      "intermediates": [
+        "A",
+        "B"
+      ],
+      "source_paragraphs": [
+        "0294",
+        "0295",
+        "0296",
+        "0297",
+        "0298"
+      ]
+    },
+    {
+      "patent_number": 2,
+      "example_label": "B9",
+      "example_label_raw": "B9",
+      "internal_id": null,
+      "name": "6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-3-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)imidazo[1,5-a]pyrazine",
+      "smiles": "COc1ncnc(C2CC2)c1-c1cn2c(Cc3ccc(-n4nc(C(F)(F)F)cc4C)cc3)ncc2cn1",
+      "inchikey": "NUZVNLXVNTYCEA-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 506.2,
+        "calculated": 506.191,
+        "delta": 0.009,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_02.txt": "Compound 2",
+        "structures.sdf": "Compound 2",
+        "activity.csv": "2"
+      },
+      "name_only_in": [],
+      "sdf_index": 1,
+      "intermediates": [
+        "A",
+        "C"
+      ],
+      "source_paragraphs": [
+        "0299",
+        "0300",
+        "0301",
+        "0302",
+        "0303",
+        "0304",
+        "0305"
+      ]
+    },
+    {
+      "patent_number": 3,
+      "example_label": "B10",
+      "example_label_raw": "B10",
+      "internal_id": null,
+      "name": "6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1H-pyrazolo[3,4-b]pyrazine",
+      "smiles": "COc1ncnc(C2CC2)c1-c1cnc2cnn(Cc3ccc(-n4nc(C(F)(F)F)cc4C)cc3)c2n1",
+      "inchikey": "LUSRFZNAIVVYCO-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 507.2,
+        "calculated": 507.186,
+        "delta": 0.014,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_03.txt": "Compound 3",
+        "structures.sdf": "Compound 3",
+        "activity.csv": "3"
+      },
+      "name_only_in": [],
+      "sdf_index": 2,
+      "intermediates": [
+        "A",
+        "B"
+      ],
+      "source_paragraphs": [
+        "0306",
+        "0307",
+        "0308",
+        "0309",
+        "0310"
+      ]
+    },
+    {
+      "patent_number": 4,
+      "example_label": "B11",
+      "example_label_raw": "BH",
+      "internal_id": null,
+      "name": "6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1H-pyrazolo[4,3-c]pyridazine",
+      "smiles": "COc1ncnc(C2CC2)c1-c1cc2c(cnn2Cc2ccc(-n3nc(C(F)(F)F)cc3C)cc2)nn1",
+      "inchikey": "UTWZVBJRXPLVQZ-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 507.2,
+        "calculated": 507.186,
+        "delta": 0.014,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_04.txt": "Compound 4",
+        "structures.sdf": "Compound 4",
+        "activity.csv": "4"
+      },
+      "name_only_in": [],
+      "sdf_index": 3,
+      "intermediates": [
+        "A",
+        "B"
+      ],
+      "source_paragraphs": [
+        "0311",
+        "0312",
+        "0313",
+        "0314",
+        "0315",
+        "0316",
+        "0317",
+        "0318",
+        "0319"
+      ]
+    },
+    {
+      "patent_number": 5,
+      "example_label": "B12",
+      "example_label_raw": "B12",
+      "internal_id": null,
+      "name": "6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-3-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-[1,2,4]triazolo[4,3-a]pyrazine",
+      "smiles": "COc1ncnc(C2CC2)c1-c1cn2c(Cc3ccc(-n4nc(C(F)(F)F)cc4C)cc3)nnc2cn1",
+      "inchikey": "UAYAWJPNOFNSPI-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 507.2,
+        "calculated": 507.186,
+        "delta": 0.014,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_05.txt": "Compound 5",
+        "structures.sdf": "Compound 5",
+        "activity.csv": "5"
+      },
+      "name_only_in": [],
+      "sdf_index": 4,
+      "intermediates": [
+        "A",
+        "C"
+      ],
+      "source_paragraphs": [
+        "0320",
+        "0321",
+        "0322",
+        "0323",
+        "0324",
+        "0325",
+        "0326",
+        "0327",
+        "0328"
+      ]
+    },
+    {
+      "patent_number": 6,
+      "example_label": "B13",
+      "example_label_raw": "B13",
+      "internal_id": null,
+      "name": "3-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-6-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)imidazo[1,5-a]pyrimidine",
+      "smiles": "COc1ncnc(C2CC2)c1-c1cnc2cnc(Cc3ccc(-n4nc(C(F)(F)F)cc4C)cc3)n2c1",
+      "inchikey": "URPFUQQEAWEVHI-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 506.2,
+        "calculated": 506.191,
+        "delta": 0.009,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_06.txt": "Compound 6",
+        "structures.sdf": "Compound 6",
+        "activity.csv": "6"
+      },
+      "name_only_in": [],
+      "sdf_index": 5,
+      "intermediates": [
+        "A",
+        "C"
+      ],
+      "source_paragraphs": [
+        "0329",
+        "0330",
+        "0331",
+        "0332",
+        "0333",
+        "0334",
+        "0335"
+      ]
+    },
+    {
+      "patent_number": 7,
+      "example_label": "B14",
+      "example_label_raw": "B14",
+      "internal_id": null,
+      "name": "6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-2-methyl-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1,2-dihydro-3H-pyrazolo[3,4-d]pyrimidin-3-one",
+      "smiles": "COc1ncnc(C2CC2)c1-c1ncc2c(=O)n(C)n(Cc3ccc(-n4nc(C(F)(F)F)cc4C)cc3)c2n1",
+      "inchikey": "FVIFKZBVBUJZMR-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 537.2,
+        "calculated": 537.197,
+        "delta": 0.003,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_07.txt": "Compound 7",
+        "structures.sdf": "Compound 7",
+        "activity.csv": "7"
+      },
+      "name_only_in": [],
+      "sdf_index": 6,
+      "intermediates": [
+        "A",
+        "B"
+      ],
+      "source_paragraphs": [
+        "0336",
+        "0337",
+        "0338",
+        "0339",
+        "0340",
+        "0341",
+        "0342",
+        "0343",
+        "0344",
+        "0345",
+        "0346"
+      ]
+    },
+    {
+      "patent_number": 8,
+      "example_label": "B15",
+      "example_label_raw": "B15",
+      "internal_id": null,
+      "name": "5-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-3-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)oxazolo[4,5-d]pyrimidin-2(3H)-one",
+      "smiles": "COc1ncnc(C2CC2)c1-c1ncc2oc(=O)n(Cc3ccc(-n4nc(C(F)(F)F)cc4C)cc3)c2n1",
+      "inchikey": "QKXJHTGRMROGMK-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 524.2,
+        "calculated": 524.165,
+        "delta": 0.035,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_08.txt": "Compound 8",
+        "structures.sdf": "Compound 8",
+        "activity.csv": "8"
+      },
+      "name_only_in": [],
+      "sdf_index": 7,
+      "intermediates": [
+        "A",
+        "B"
+      ],
+      "source_paragraphs": [
+        "0347",
+        "0348",
+        "0349",
+        "0350",
+        "0351",
+        "0352",
+        "0353",
+        "0354",
+        "0355"
+      ]
+    },
+    {
+      "patent_number": 9,
+      "example_label": "B16",
+      "example_label_raw": "B16",
+      "internal_id": null,
+      "name": "2-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-9-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-7,9-dihydro-8H-purine-8-thione",
+      "smiles": "COc1ncnc(C2CC2)c1-c1ncc2[nH]c(=S)n(Cc3ccc(-n4nc(C(F)(F)F)cc4C)cc3)c2n1",
+      "inchikey": "HCAPMLSOQBPLDX-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 539.2,
+        "calculated": 539.158,
+        "delta": 0.042,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_09.txt": "Compound 9",
+        "structures.sdf": "Compound 9",
+        "activity.csv": "9"
+      },
+      "name_only_in": [],
+      "sdf_index": 8,
+      "intermediates": [
+        "A",
+        "D"
+      ],
+      "source_paragraphs": [
+        "0356",
+        "0357",
+        "0358",
+        "0359",
+        "0360",
+        "0361",
+        "0362",
+        "0363",
+        "0364"
+      ]
+    },
+    {
+      "patent_number": 10,
+      "example_label": "B17",
+      "example_label_raw": "B17",
+      "internal_id": null,
+      "name": "6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-((4-(1-methyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl)-1H-pyrazolo[3,4-d]pyrimidine",
+      "smiles": "COc1ncnc(C2CC2)c1-c1ncc2cnn(CC34C5C6C3C3C4C5C63c3nc(C(F)(F)F)cn3C)c2n1",
+      "inchikey": "BNEUCBYECWITRJ-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 533.3,
+        "calculated": 533.202,
+        "delta": 0.098,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_10.txt": "Compound 10",
+        "structures.sdf": "Compound 10",
+        "activity.csv": "10"
+      },
+      "name_only_in": [],
+      "sdf_index": 9,
+      "intermediates": [
+        "E",
+        "F"
+      ],
+      "source_paragraphs": [
+        "0365",
+        "0366",
+        "0367",
+        "0368",
+        "0369",
+        "0370",
+        "0371",
+        "0372",
+        "0373"
+      ]
+    },
+    {
+      "patent_number": 11,
+      "example_label": "B18",
+      "example_label_raw": "B18",
+      "internal_id": null,
+      "name": "6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-((4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl)-1H-pyrazolo[3,4-d]pyrimidine",
+      "smiles": "COc1ncnc(C2CC2)c1-c1ncc2cnn(CC34C5C6C3C3C4C5C63c3nc(C(F)(F)F)cn3C(C)C)c2n1",
+      "inchikey": "MUEMGFUBVLZUKF-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 561.3,
+        "calculated": 561.233,
+        "delta": 0.067,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_11.txt": "Compound 11",
+        "structures.sdf": "Compound 11",
+        "activity.csv": "11"
+      },
+      "name_only_in": [],
+      "sdf_index": 10,
+      "intermediates": [
+        "E",
+        "F"
+      ],
+      "source_paragraphs": [
+        "0374",
+        "0375",
+        "0376",
+        "0377",
+        "0378",
+        "0379",
+        "0380",
+        "0381",
+        "0382"
+      ]
+    },
+    {
+      "patent_number": 12,
+      "example_label": "B19",
+      "example_label_raw": "B19",
+      "internal_id": null,
+      "name": "6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-((6-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)pyridin-3-yl)methyl)-1H-pyrazolo[4,3-c]pyridine",
+      "smiles": "COc1ncnc(C2CC2)c1-c1cc2c(cn1)cnn2Cc1ccc(-n2nc(C(F)(F)F)cc2C)nc1",
+      "inchikey": "MRLQWXFWVMHCGY-UHFFFAOYSA-N",
+      "structure_source": "opsin",
+      "ms_check": {
+        "reported": 507.3,
+        "calculated": 507.186,
+        "delta": 0.114,
+        "ok": true
+      },
+      "codes": {
+        "synthesis/compound_12.txt": "Compound 12",
+        "structures.sdf": "Compound 12",
+        "activity.csv": "12"
+      },
+      "name_only_in": [],
+      "sdf_index": 11,
+      "intermediates": [
+        "A"
+      ],
+      "source_paragraphs": [
+        "0383",
+        "0384",
+        "0385",
+        "0386",
+        "0387",
+        "0388",
+        "0389",
+        "0390",
+        "0391",
+        "0392",
+        "0393"
+      ]
+    }
+  ],
+  "code_to_patent_number": {
+    "Compound 1": 1,
+    "1": 1,
+    "Compound 2": 2,
+    "2": 2,
+    "Compound 3": 3,
+    "3": 3,
+    "Compound 4": 4,
+    "4": 4,
+    "Compound 5": 5,
+    "5": 5,
+    "Compound 6": 6,
+    "6": 6,
+    "Compound 7": 7,
+    "7": 7,
+    "Compound 8": 8,
+    "8": 8,
+    "Compound 9": 9,
+    "9": 9,
+    "Compound 10": 10,
+    "10": 10,
+    "Compound 11": 11,
+    "11": 11,
+    "Compound 12": 12,
+    "12": 12
+  },
+  "note": "patent_number = order of 'Synthesis of Compound N' in the patent; activity 'Example No.' is assumed equal to the compound number (Table 2 caption refers to Table 1 compounds)."
+}

@@ -1,0 +1,245 @@
+Intermediate A
+
+4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-chloro-6-methoxypyrimidine (150.00 g, 1.04 mol) in dioxane (1500 mL) and fhO (300 mL) were added cyclopropylboronic acid (178.27 g, 2.08 mol), K2CO3 (286.82 g, 2.08 mol) and Pd(dppf)Cl2 (75.92 g, 0.10 mol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with water (500 mL) and extracted with EtOAc (400 mL x 3). The combined organic layers were washed with brine (500 mL), dried over Na2S04, filtered and concentrated. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 20/1 to afford desired product (82.10 g, 0.55 mol, 53 %) as a yellow oil. LCMS: Retention time: 1.157min, (M+H)+ =151.1, method A.
+
+5-bromo-4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-cyclopropyl-6-methoxypyrimidine (82.00 g, 546.01 mmol) in EtOH (900 mL) was added Br2 (30.85 mL, 600.61 mmol) at 0 0C. The reaction mixture was stirred at room temperature for 16 h. The suspension was filtered and washed with MeOH (200 mL). The solid was dried to afford desired product (99.70 g, 435.22 mmol, 80%) as a white solid. LCMS: Retention time: 1.707min, (M+H)+ =229.1, method A.
+
+4-cyclopropyl-6-methoxy-5-(4,4,5,5-tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine
+
+To a solution of 5-bromo-4-cyclopropyl-6-methoxypyrimidine (50.00 g, 218.26 mmol) in DMSO (500 mL) were added 4,4,5,5-tetramethyl-2-(tetramethyl-1,3,2-dioxaborolan-2-yl)-1,3,2-dioxaborolane (110.88 g, 436.53 mmol), KOAc (64.26 g, 654.79 mmol) and Pd(dppf)Cl2 (15.97 g, 21.83 mmol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with 600 mL of water and extracted with EtOAc (500 mL x 3). The combined organic layers were washed with brine (200 mL x 3), dried over Na2S04, filtered and concentrated under vacuum. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 10:1 to afford desired product (28.00 g, 101.40 mmol, 46%) as a white solid. LCMS: Retention time: 1.627min, (M+H)+ =277.2, method A. 1H NMR (400 MHz, DMSO-J6) : = 8.59 (s, 1 H), 3.86 (s, 3 H), 2.05- 2.02 (m, 1H), 1.32 (s, 12 H), 1.04- 1.00 (m, 4 H).
+
+Intermediate B
+
+methyl 4-hydrazineylbenzoate hydrochloride
+
+To a suspension of methyl 4-aminobenzoate (3.00 g, 19.85 mmol) in water (65 mL) and cone. HCl (25 mL) was added a solution of sodium nitrite (1.51 g, 21.83 mmol) in water (15 mL) dropwise at O 0C. The mixture was kept at O 0C for 45 minutes and a solution of SnCh (3.76 g, 19.85 mmol) in cone. HCl (10 mL) was added. Once the addition was completed, the temperature was allowed to slowly increase until achieving room temperature. The suspension was filtered and the solid was washed with saturated brine (50 mL) and diethyl ether (50 mL). The solid was dried to give desired product (3.02 g, 18.19 mmol, 92%) as a yellow solid. LCMS: Retention time: 0.827 min, (M+H)+ = 167.1, method A.
+
+methyl 4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzoate
+
+To a solution of methyl 4-hydrazinylbenzoate hydrochloride (1.98 g, 11.92 mmol) and 1,1,1-trifluoropentane-2,4-dione (1.84 g, 11.92 mmol) in HFIP (20 mL) was added TEA (2.41 g, 23.84 mmol) at 0 0C slowly. The mixture was warmed up to room temperature and stirred for 1 h. Then the reaction mixture was quenched with water (40 mL) and extracted with DCM (20 mL x 3). The combined organic layer was washed with brine (50 mL), dried over NaiSCL, filtered and concentrated to give the crude product. The crude product was purified by silica gel chromatography (eluting with 15% Ethyl Acetate in petroleum ether) to afford desired product (2.2 g, 7.75 mmol, 65% yield) as a white solid. LCMS: Retention time: 1.887 min, (M+H)+ = 285.0, method A.
+
+(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)phenyl)methanol To a solution of methyl 4-[5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl] benzoate (1.70 g, 5.99 mmol) in dry THF (20 mL) was added L1AIH4 (0.45 g, 11.98 mmol) at 0 0C. Then the mixture was warmed up to room temperature and stirred for 2 h. The resulting mixture was diluted with THF (20 mL) and quenched with water (0.5 mL) at 0C. After 0.5 h, NaiSCL was added. Then the suspended solution was stirred about 15 minutes and filtered. The filtrate was concentrated to give a residue. The residue was purified by column chromatography on silica gel (eluting with 30% ethyl acetate in petroleum ether) to afford desired product (0.75 g, 2.93 mmol, 49%) as yellow oil LCMS: Retention time: 1.677 min, (M+H)+ = 257.0, method A. 1-(4-(chloromethyl)phenyl)-5-methyl-3-(trifluoromethyl)-1H-pyrazole To a solution of (4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1- yl) phenyl) methanol (0.75 g, 2.93 mmol) in DCE (15 mL) was added in SOCh (1.04 g, 8.78 mmol) in one portion. After the reaction was stirred at 50 0C for 0.5 h, the mixture was cooled to 0 0C and quenched with water (10 mL). The resulting solution was neutralized with saturated NaHC03 solution and extracted with DCM (50 mL x 3). The combined organic layer was dried over anhydrous Na2S04, filtered and concentrated to afford desired product (0.5 g, 1.82 mmol, 62%) as brown oil, which was used for the next step directly. LCMS: Retention time: 1.917 min, (M+H)+ = 275.0, method A.
+
+Cpd.37
+
+6-chloro-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1H-pyrazolo[4,3-c]pyridine
+
+To a solution of 6-chloro-1H-pyrazolo[4,3-c] pyridine (200 mg, 1.30 mmol) and 1-[4-(chloromethyl) phenyl]-5-methyl-3-(trifluoromethyl)-1H-pyrazole (0.36 g, 1.30 mmol) in DMF (3 mL) was added K2CO3 (0.36 g, 2.61 mmol). The mixture was stirred at room temperature for 3 h. Then saturated ammonium chloride solution (35 mL) was added, and the resulting solution was extracted with Ethyl Acetate (15 mL) for three times. The combined organic layer was washed with brine (25 mL), dried with NaiSCL, filtered and concentrated under reduced pressure to give the crude product. The crude product was purified by prep-TLC (PE/EA = 3/2) to give the desired product (0.17 g, 0.43 mmol, 33%) as colorless oil. LCMS: Retention time: 1.869 min, (M+H)+ = 392.0, method A.
+
+6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1H-pyrazolo[4,3-c]pyridine
+
+To a solution of 6-chloro-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1H-pyrazolo[4,3-c]pyridine (0.12 g, 0.31 mmol) and 4-cyclopropyl-6-methoxy-5-(tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine (0.13 g, 0.47 mmol) in dioxane/water (6 mL/I mL) was added NaiCCL (0.10 g, 0.93 mmol) and Pd(PPh3)4 (0.04 g, 0.03 mmol) under N2 atmosphere. The mixture was stirred at 100 0C for 16 h. Then the reaction mixture was cooled to room temperature and water (20 mL) was added. The resulting mixture was extracted with Ethyl Acetate (15 mL) for three times. The combined organic layer was washed with brine (20 mL), dried with NaiSCL, filtered and concentrated under reduced pressure to give crude product. The crude product was purified by prep-TLC (PE/EA=3/2) to give the desired product (0.05 g, 0.099 mmol, 32%). LCMS: Retention time: 1.710 min, (M+H)+ = 506.2, method A. 1H NMR: (400 MHz, MeOD-J4) = 9.17 (s, 1 H), 8.59 (s, 1 H), 8.40 (s, 1 H), 7.76 (s, 1 H), 7.51 - 7.44 (m, 4 H), 6.56 (s, 1 H), 5.81 (s, 2 H), 3.87 (s, 3 H), 2.31 (s, 3 H), 1.64 - 1.59 (m, 1 H), 1.13 - 1.11 (m, 2 H), 0.87 - 0.85 (m, 2H).
+
+Intermediate A
+
+4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-chloro-6-methoxypyrimidine (150.00 g, 1.04 mol) in dioxane (1500 mL) and fhO (300 mL) were added cyclopropylboronic acid (178.27 g, 2.08 mol), K2CO3 (286.82 g, 2.08 mol) and Pd(dppf)Cl2 (75.92 g, 0.10 mol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with water (500 mL) and extracted with EtOAc (400 mL x 3). The combined organic layers were washed with brine (500 mL), dried over Na2S04, filtered and concentrated. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 20/1 to afford desired product (82.10 g, 0.55 mol, 53 %) as a yellow oil. LCMS: Retention time: 1.157min, (M+H)+ =151.1, method A.
+
+5-bromo-4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-cyclopropyl-6-methoxypyrimidine (82.00 g, 546.01 mmol) in EtOH (900 mL) was added Br2 (30.85 mL, 600.61 mmol) at 0 0C. The reaction mixture was stirred at room temperature for 16 h. The suspension was filtered and washed with MeOH (200 mL). The solid was dried to afford desired product (99.70 g, 435.22 mmol, 80%) as a white solid. LCMS: Retention time: 1.707min, (M+H)+ =229.1, method A.
+
+4-cyclopropyl-6-methoxy-5-(4,4,5,5-tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine
+
+To a solution of 5-bromo-4-cyclopropyl-6-methoxypyrimidine (50.00 g, 218.26 mmol) in DMSO (500 mL) were added 4,4,5,5-tetramethyl-2-(tetramethyl-1,3,2-dioxaborolan-2-yl)-1,3,2-dioxaborolane (110.88 g, 436.53 mmol), KOAc (64.26 g, 654.79 mmol) and Pd(dppf)Cl2 (15.97 g, 21.83 mmol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with 600 mL of water and extracted with EtOAc (500 mL x 3). The combined organic layers were washed with brine (200 mL x 3), dried over Na2S04, filtered and concentrated under vacuum. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 10:1 to afford desired product (28.00 g, 101.40 mmol, 46%) as a white solid. LCMS: Retention time: 1.627min, (M+H)+ =277.2, method A. 1H NMR (400 MHz, DMSO-J6) : = 8.59 (s, 1 H), 3.86 (s, 3 H), 2.05- 2.02 (m, 1H), 1.32 (s, 12 H), 1.04- 1.00 (m, 4 H).
+
+Intermediate B
+
+methyl 4-hydrazineylbenzoate hydrochloride
+
+To a suspension of methyl 4-aminobenzoate (3.00 g, 19.85 mmol) in water (65 mL) and cone. HCl (25 mL) was added a solution of sodium nitrite (1.51 g, 21.83 mmol) in water (15 mL) dropwise at O 0C. The mixture was kept at O 0C for 45 minutes and a solution of SnCh (3.76 g, 19.85 mmol) in cone. HCl (10 mL) was added. Once the addition was completed, the temperature was allowed to slowly increase until achieving room temperature. The suspension was filtered and the solid was washed with saturated brine (50 mL) and diethyl ether (50 mL). The solid was dried to give desired product (3.02 g, 18.19 mmol, 92%) as a yellow solid. LCMS: Retention time: 0.827 min, (M+H)+ = 167.1, method A.
+
+methyl 4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzoate
+
+To a solution of methyl 4-hydrazinylbenzoate hydrochloride (1.98 g, 11.92 mmol) and 1,1,1-trifluoropentane-2,4-dione (1.84 g, 11.92 mmol) in HFIP (20 mL) was added TEA (2.41 g, 23.84 mmol) at 0 0C slowly. The mixture was warmed up to room temperature and stirred for 1 h. Then the reaction mixture was quenched with water (40 mL) and extracted with DCM (20 mL x 3). The combined organic layer was washed with brine (50 mL), dried over NaiSCL, filtered and concentrated to give the crude product. The crude product was purified by silica gel chromatography (eluting with 15% Ethyl Acetate in petroleum ether) to afford desired product (2.2 g, 7.75 mmol, 65% yield) as a white solid. LCMS: Retention time: 1.887 min, (M+H)+ = 285.0, method A.
+
+(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)phenyl)methanol To a solution of methyl 4-[5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl] benzoate (1.70 g, 5.99 mmol) in dry THF (20 mL) was added L1AIH4 (0.45 g, 11.98 mmol) at 0 0C. Then the mixture was warmed up to room temperature and stirred for 2 h. The resulting mixture was diluted with THF (20 mL) and quenched with water (0.5 mL) at 0C. After 0.5 h, NaiSCL was added. Then the suspended solution was stirred about 15 minutes and filtered. The filtrate was concentrated to give a residue. The residue was purified by column chromatography on silica gel (eluting with 30% ethyl acetate in petroleum ether) to afford desired product (0.75 g, 2.93 mmol, 49%) as yellow oil LCMS: Retention time: 1.677 min, (M+H)+ = 257.0, method A. 1-(4-(chloromethyl)phenyl)-5-methyl-3-(trifluoromethyl)-1H-pyrazole To a solution of (4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1- yl) phenyl) methanol (0.75 g, 2.93 mmol) in DCE (15 mL) was added in SOCh (1.04 g, 8.78 mmol) in one portion. After the reaction was stirred at 50 0C for 0.5 h, the mixture was cooled to 0 0C and quenched with water (10 mL). The resulting solution was neutralized with saturated NaHC03 solution and extracted with DCM (50 mL x 3). The combined organic layer was dried over anhydrous Na2S04, filtered and concentrated to afford desired product (0.5 g, 1.82 mmol, 62%) as brown oil, which was used for the next step directly. LCMS: Retention time: 1.917 min, (M+H)+ = 275.0, method A.
+
+Cpd.73
+
+methyl 6-chloro-4-hydrazineylpyridazine-3-carboxylate
+
+To methyl 4,6-dichloropyridazine-3-carboxylate (3.50 g, 16.91 mmol) in EtOH (50 mL) at 0 0C was added Hydrazinium hydroxide (2.54 g, 50.73 mmol). The mixture was stirred at room temperature for 2 hours. The suspension was filtered, and the filter cake was washed with water (30 mL). The solid was dried to give desired product (900 mg, 4.44 mmol, 26% yield) as a yellow solid. 1H NMR: (400 MHz, DMSOd6) = 8.95 (br. s., 1 H), 7.35 (s, 1 H), 4.75 (br. s., 2 H), 3.91 (s, 3 H)
+
+6-chloro-1H-pyrazolo[4,3-c]pyridazine
+
+To a solution of methyl 6-chloro-4-hydrazinylpyridazine-3-carboxylate (600 mg, 2.96 mmol) in DCM (20 mL) at -78 0C was added DIBAL-H (3.26 mL, 1 mol/L, 3.26 mmol) dropwise. The resulting mixture was stirred allowing warming to room temperature for 4 h. The reaction was quenched with water (1 mL) and EtOH (5 mL), and then concentrated under reduced pressure. The residue was purified by column chromatography on silica gel (eluting with DCM/MeOH = 20/1) to give desired product (350 mg, 2.26 mmol, 76%) as a yellow solid. LCMS: Retention time: 0.770 min, (M+H)+ = 155.1, method A.
+
+6-chloro-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1H-pyrazolo[4,3-c]pyridazine
+
+To a mixture of 6-chloro-1H-pyrazolo[4,3-c]pyridazine (180 mg, 1.16 mmol) and K2CO3 (481 mg, 3.48 mmol) in DMF (5 mL) was added 1-(4-(chloromethyl)phenyl)-5-methyl-3-(trifluoromethyl)-1H-pyrazole (414 mg, 1.51 mmol). The mixture was stirred at rt for 16 h. Then the mixture was diluted with water (15 mL) and extracted with EtOAc (15mL x 3). The combined organic fractions were washed brine (15 mL), dried over Na2S04, filtered and concentrated under reduced pressure. The residue was purified by column chromatography on silica gel (eluting with PE/EtOAc from 10/1 to 3/1) to give desired product (200 mg, 0.51 mmol, 44%) as a yellow solid LCMS: Retention time: 1.777 min, (M+H)+ = 393.2, method A.
+
+6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1H-pyrazolo[4,3-c]pyridazine
+
+A mixture of 6-chloro-1-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-1H-pyrazolo[4,3-c]pyridazine (100 mg, 0.25 mmol), 4-cyclopropyl-6-methoxy-5-(tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine (105 mg, 0.38 mmol), K2CO3 (88 mg, 0.64 mmol) and Pd(PPh3)4 (59 mg, 0.05 mmol) in dioxane (6 mL)/Water (1 mL) was stirred at 100 0C for 16 h. Then the mixture was cooled to rt, diluted with water (15 mL) and extracted with EtOAc (15 mL x 3). The combined organic fractions were washed with brine (15 mL), dried over Na2S04, filtered and concentrated under reduced pressure. The residue was purified by pre-TLC (DCM/MeOH = 25/1) to give desired product (34.53 mg, 0.068 mmol, 27%). LCMS: Retention time: 1.673 min, (M+H)+ = 507.2, method A. 1H NMR: (400 MHz, DMSO-J6) = 8.98 (d, J = 0.4 Hz, 1 H), 8.75 (s, 1 H), 8.41 (d, J= 1.2 Hz, 1 H), 7.58 - 7.50 (m, 4 H), 6.75 (s, 1 H), 5.85 (s, 2 H), 3.85 (s, 3 H), 2.31 (s, 3 H), 1.66 - 1.63 (m, 1 H), 1.09 - 1.07 (m, 2 H), 0.89 - 0.86 (m, 2 H)
+
+Intermediate A
+
+4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-chloro-6-methoxypyrimidine (150.00 g, 1.04 mol) in dioxane (1500 mL) and fhO (300 mL) were added cyclopropylboronic acid (178.27 g, 2.08 mol), K2CO3 (286.82 g, 2.08 mol) and Pd(dppf)Cl2 (75.92 g, 0.10 mol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with water (500 mL) and extracted with EtOAc (400 mL x 3). The combined organic layers were washed with brine (500 mL), dried over Na2S04, filtered and concentrated. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 20/1 to afford desired product (82.10 g, 0.55 mol, 53 %) as a yellow oil. LCMS: Retention time: 1.157min, (M+H)+ =151.1, method A.
+
+5-bromo-4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-cyclopropyl-6-methoxypyrimidine (82.00 g, 546.01 mmol) in EtOH (900 mL) was added Br2 (30.85 mL, 600.61 mmol) at 0 0C. The reaction mixture was stirred at room temperature for 16 h. The suspension was filtered and washed with MeOH (200 mL). The solid was dried to afford desired product (99.70 g, 435.22 mmol, 80%) as a white solid. LCMS: Retention time: 1.707min, (M+H)+ =229.1, method A.
+
+4-cyclopropyl-6-methoxy-5-(4,4,5,5-tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine
+
+To a solution of 5-bromo-4-cyclopropyl-6-methoxypyrimidine (50.00 g, 218.26 mmol) in DMSO (500 mL) were added 4,4,5,5-tetramethyl-2-(tetramethyl-1,3,2-dioxaborolan-2-yl)-1,3,2-dioxaborolane (110.88 g, 436.53 mmol), KOAc (64.26 g, 654.79 mmol) and Pd(dppf)Cl2 (15.97 g, 21.83 mmol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with 600 mL of water and extracted with EtOAc (500 mL x 3). The combined organic layers were washed with brine (200 mL x 3), dried over Na2S04, filtered and concentrated under vacuum. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 10:1 to afford desired product (28.00 g, 101.40 mmol, 46%) as a white solid. LCMS: Retention time: 1.627min, (M+H)+ =277.2, method A. 1H NMR (400 MHz, DMSO-J6) : = 8.59 (s, 1 H), 3.86 (s, 3 H), 2.05- 2.02 (m, 1H), 1.32 (s, 12 H), 1.04- 1.00 (m, 4 H).
+
+Intermediate C
+
+2-(4-hydrazineylphenyl)acetic acid
+
+A solution of NaNCh (2.28 g, 33.08 mmol) in H2O (10 mL) was added dropwise to the solution of 2-(4-aminophenyl) acetic acid (5.00 g, 33.08 mmol) in cone. HCl (25 mL) and H2O (65 mL) at 0 0C under N2. The mixture was stirred at 0 0C for 30 minutes. Then the solution of SnCh (18.75 g, 99.23 mmol) in cone. HCl (10 mL) was added dropwise at 0 0C. After stirring for 1.5 h, the mixture was filtered and washed with MeCN (15 mL X 2) to afford desired product (5.00 g, 30.09 mmol, 91% yield) as a white solid. LCMS: Retention time: 0.324 min, (M+H)+ =167.1, method A.
+
+2-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)phenyl)acetic acid
+
+To a solution of 2-(4-hydrazineylphenyl) acetic acid (5.00 g, 30.09 mmol) in HLIP (15 mL) were added 1,1,1-trifluoropentane-2,4-dione (4.64 g, 30.09 mmol) and TEA (6.09 g, 60.17 mmol) at 0 0C under N2. The mixture was stirred at 0 0C for 1 h. Then HCl (1 mol/L, 15 mL) was added to adjust the pH to 5 ~ 6. The mixture was extracted by EtOAc (15 mL x 3). The combined organic phases were washed with brine (15 mL) and dried over Na2S04, filtered and concentrated under reduced pressure to afford desired product (5.00 g, 17.6 mmol, 59% yield) as a yellow solid. LCMS: Retention time: 1.683min, (M+H)+ =285.0, method A.
+
+Cpd.135
+
+N-((5-chloropyrimidin-2-yl)methyl)-2-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)phenyl)acetamide
+
+To a solution of (5-chloropyrimidin-2-yl)methanamine (250 mg, 1.74 mmol) in DMF (5 mL) were added 2-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)phenyl)acetic acid (593 mg, 2.09 mmol), HATU (992 mg, 2.61 mmol) and DIPEA (1.44 mL, 8.70 mmol). The mixture was stirred at rt for 16 h. Then the mixture was diluted with water (20 mL) and extracted with EtOAc (15 mL x 3). The combined organic phases were washed with brine (20 mL) and dried over Na2S04, filtered and concentrated under reduced pressure. The residue was purified by column chromatography on silica gel (eluting with PE/EtOAc = 100/0 to 2/1) to afford desired product (650 mg, 1.59 mmol, 91% yield) as a white oil. LCMS: Retention time: 1.617 min, (M+H)+ = 410.2, method A.
+
+3-chloro-6-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)imidazo[1,5-a]pyrimidine
+
+The solution of N-((5-chloropyrimidin-2-yl)methyl)-2-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)phenyl)acetamide (300 mg, 0.73 mmol) in POCL (15 mL) was stirred at 80 0C for 16 h. Then the mixture was cooled to rt, diluted with water (20 mL) and extracted with EtOAc (15 mL x 3). The combined organic phases were washed with brine (20 mL) and dried over Na2S04, filtered and concentrated under reduced pressure. The residue was purified by column chromatography on silica gel (eluting with PE/EtOAc = 100/0 to 5/1) to afford desired product (150 mg, 0.38 mmol, 52 % yield) as a colorless oil. LCMS: Retention time: 1.732 min, (M+H)+ = 392.0, method A.
+
+3-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-6-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)imidazo[1,5-a]pyrimidine
+
+To a solution of 3-chloro-6-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)imidazo[1,5-a]pyrimidine (80 mg, 0.20 mmol) in dioxane (5 mL) and H2O (1 mL) were added 4-cyclopropyl-6-methoxy-5-(tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine (56 mg, 0.20 mmol), PEPPSI-1Pr (18 mg, 0.02 mmol) and Na2CCL (43 mg, 0.41 mmol). The mixture was stirred at 110 0C for 16 h. Then the mixture was cooled to rt, diluted with water (20 mL) and extracted with EtOAc (15 mL x 3). The combined organic phases were washed with brine (20 mL) and dried over Na2S04, filtered and concentrated under reduced pressure. The residue was purified by column chromatography on silica gel (eluting with DCM/MeOH = 20/1) to afford desired product (21.53 mg, 0.043 mmol, 22% yield). LCMS: Retention time: 1.867 min, (M+H)+ = 506.2, method A. 1H NMR: (400 MHz, DMSO-i/6) = 8.82 (s, 1 H), 8.67 (s, 1 H), 8.16 (d, J= 2.0 Hz, 1 H), 7.56 (s, 1 H), 7.52 - 7.45 (m, 4 H), 6.74 (s, 1 H), 4.53 (s, 2 H), 3.86 (s, 3 H), 2.31 (s, 3 H), 1.88 - 1.86 (m, 1 H), 1.06 - 1.04 (m, 2 H), 0.91 - 0.88 (m, 2H).
+
+Intermediate A
+
+4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-chloro-6-methoxypyrimidine (150.00 g, 1.04 mol) in dioxane (1500 mL) and fhO (300 mL) were added cyclopropylboronic acid (178.27 g, 2.08 mol), K2CO3 (286.82 g, 2.08 mol) and Pd(dppf)Cl2 (75.92 g, 0.10 mol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with water (500 mL) and extracted with EtOAc (400 mL x 3). The combined organic layers were washed with brine (500 mL), dried over Na2S04, filtered and concentrated. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 20/1 to afford desired product (82.10 g, 0.55 mol, 53 %) as a yellow oil. LCMS: Retention time: 1.157min, (M+H)+ =151.1, method A.
+
+5-bromo-4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-cyclopropyl-6-methoxypyrimidine (82.00 g, 546.01 mmol) in EtOH (900 mL) was added Br2 (30.85 mL, 600.61 mmol) at 0 0C. The reaction mixture was stirred at room temperature for 16 h. The suspension was filtered and washed with MeOH (200 mL). The solid was dried to afford desired product (99.70 g, 435.22 mmol, 80%) as a white solid. LCMS: Retention time: 1.707min, (M+H)+ =229.1, method A.
+
+4-cyclopropyl-6-methoxy-5-(4,4,5,5-tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine
+
+To a solution of 5-bromo-4-cyclopropyl-6-methoxypyrimidine (50.00 g, 218.26 mmol) in DMSO (500 mL) were added 4,4,5,5-tetramethyl-2-(tetramethyl-1,3,2-dioxaborolan-2-yl)-1,3,2-dioxaborolane (110.88 g, 436.53 mmol), KOAc (64.26 g, 654.79 mmol) and Pd(dppf)Cl2 (15.97 g, 21.83 mmol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with 600 mL of water and extracted with EtOAc (500 mL x 3). The combined organic layers were washed with brine (200 mL x 3), dried over Na2S04, filtered and concentrated under vacuum. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 10:1 to afford desired product (28.00 g, 101.40 mmol, 46%) as a white solid. LCMS: Retention time: 1.627min, (M+H)+ =277.2, method A. 1H NMR (400 MHz, DMSO-J6) : = 8.59 (s, 1 H), 3.86 (s, 3 H), 2.05- 2.02 (m, 1H), 1.32 (s, 12 H), 1.04- 1.00 (m, 4 H).
+
+Intermediate D
+
+4-hydrazineylbenzonitrile hydrochloride
+
+To a cooled (-5 to O 0C) and stirred suspension of 4-aminobenzonitrile (10.00 g, 84.65 mmol) in cone. HCl (100 mL) was added dropwise aqueous sodium nitrite (6.42 g, 93.11 mmol) solution. To this cooled (0 0C) solution, stannous chloride dihydrate (42.086 g, 186.22 mmol) in concentrated hydrochloric acid was added while stirring and maintaining the temperature below 0 0C. The resulting solution was further stirred for 30 min. White precipitates so formed were collected by filtration, and washed with EtiO (50 mL) to give desired product (10.00 g, 58.96 mmol, 70%) as a pale yellow solid. 1H NMR: (400 MHz, DMSO-J6) = 10.55 (s, 2 H), 9.12 (s, 1 H), 7.73 (d, J= 8.8 Hz, 2 H), 7.04 (d,/=8.8 Hz, 2 H)
+
+4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzonitrile A mixture of 4-hydrazinylbenzonitrile hydrochloride (10.00 g, 58.96 mmol), 1,1,1-trifluoropentane-2,4-dione (15.035 g, 97.63 mmol), sodium acetate (12.32 g, 150.21 mmol) and Acetic acid (100 mL) was stirred for 1 h at 120 0C. After cooling to ambient temperature, the reaction mixture was concentrated under vacuum and purified by silica gel chromatography (PE/EtOAc from 50/1 to 10/1) to afford desired product (6.90 g, 27.5 mmol, 47%) as a pale yellow solid. 1H NMR: (400 MHz, DMSO-J6) = 8.08 - 8.06 (m, 2 H), 7.86 - 7.84 (m, 2 H), 6.84 (s, 1 H), 2.44 (s, 3 H) (4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)phenyl)methanamine To a mixture of 4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzonitrile (500 mg, 1.99 mmol) in MeOH (15 mL) and THF (5 mL) was added Ammonium hydroxide (1 mL) and then excess amount ofmoist Raney Ni was added. Under a hydrogen pressure (0.5 Mpa), the mixture was stirred at room temperature for 2 h. Then the mixture was filtered and concentrated to give crude product as a yellow oil, which was used in next step directly. LCMS: Retention time: 0.813 min, (M+H) + = 256.0, method A.
+
+Cpd.246
+
+2-chloro-N-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-5-nitropyrimidin-4-amine Intermediate A DIPEA1EtOH rt, 16h Pd(PPh3)4, Na2CO3 Dioxane, H2O 100°C,16h Intermediate D Fe, NH4CI1 EtOH/H20 90 0C1 2h THF1 60 0C1 16h Compound 9
+
+To a solution of (4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)phenyl)methanamine (500 mg, 1.96 mmol) and 2,4-dichloro-5-nitropyrimidine (495 mg, 2.55 mmol) in EtOH (5 mL) was added N, N-Diisopropylethylamine (0.97 mL, 5.88 mmol) at O 0C. The mixture was stirred at rt for 16 h. Then the mixture was diluted with H2O (20 mL) and extracted with EtOAc (20 mL x 3). The combined organic fractions were washed with brine (20 mL), dried over NaiSO4, filtered and concentrated under reduced pressure. The residue was purified by pre-TLC (PE/EA = 2/1) to give desired product (500 mg, 1.21 mmol, 62%) as a yellow solid. LCMS: Retention time: 1.896 min, (M+H)+ =413.0, method A.
+
+4'-cyclopropyl-6'-methoxy-N-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-5-nitro-[2,5'-bipyrimidin]-4-amine
+
+To a solution of 2-chloro-N-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-5-nitropyrimidin-4-amine (0.10 g, 0.24 mmol) and 4-cyclopropyl-6-methoxy-5-(tetramethyl-1,3,2-dioxaborolan-2-yl) pyrimidine (0.10 g, 0.36 mmol) in dioxane/water (12 mL/2 mL) were added NaiCCL (0.08 g, 0.73 mmol) and Pd(PPh3)4 (0.03 g, 0.02 mmol) under N2 atmosphere. The mixture was stirred at 100 0C for 16 h. Then the mixture was cooled to room temperature and diluted with water (15 mL). The resulting mixture was extracted with Ethyl Acetate (10 mL) for three times. The combined organic layer was washed with brine (15 mL), dried with NaiSO4, filtered and concentrated under reduced pressure to give crude product. The crude product was purified by prep-TLC (PE/EA = 3/2) to give the desired product (20 mg, 0.038 mmol, 16%) as yellow oil. LCMS: Retention time: 1.951 min, (M+H)+ = 527.2, method A.
+
+4'-cyclopropyl-6'-methoxy-N4-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-[2,5'-bipyrimidine]-4,5-diamine
+
+To a solution of 4'-cyclopropyl-6'-methoxy-N-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-5-nitro-[2,5'-bipyrimidin]-4-amine (0.03 g, 0.057 mmol) in EtOH/HiO (10 mL/2 mL) were added Le (0.02 g, 0.36 mmol) and NH4CI (0.03 g, 0.57 mmol). The mixture was stirred at 90 0C for 2 h and then cooled to room temperature. The reaction mixture was diluted with water (15 mL) and extracted with Ethyl Acetate (15 mL) for three times. The combined organic layer was washed with brine (15 mL), dried with NaiSCL, filtered and concentrated under reduced pressure to give the crude product (0.02 g, 0.04 mmol, 70%) which was used for next step without further purification. LCMS: Retention time: 1.397 min, (M+H)+ = 497.2, method A.
+
+2-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-9-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-7,9-dihydro-8H-purine-8-thione
+
+To a solution of 4'-cyclopropyl-6'-methoxy-N4-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)benzyl)-[2,5'-bipyrimidine]-4,5-diamine (0.02 g, 0.04 mmol) in THF (5 mL) was added 1-(1H-imidazole-1-carbothioyl)-1H-imidazole (0.01 g, 0.056 mmol). The mixture was stirred at 60 0C for 16 h. Then the reaction mixture was cooled to room temperature and diluted with water (10 mL). The resulting mixture was extracted with Ethyl Acetate (10 mL) for three times. The combined organic layer was washed with brine (15 mL), dried with NaiSCL, filtered and concentrated in vacuum to give crude product. The crude product was purified by prep-TLC (DCM/MeOH = 20/1) to give the desired product (3.34 mg, 0.0062 mmol, 16%). LCMS: Retention time: 1.887 min, (M+H)+ = 539.2, method A. 1H NMR: (400 MHz, DMSO-J6) = 13.61 (s, 1 H), 8.71 (s, 1 H), 8.68 (s, 1 H), 7.59 - 7.52 (m, 4 H), 6.76 (s, 1 H), 5.54 (s, 2 H), 3.84 (s, 3 H), 2.32 (s, 3 H), 1.71 - 1.68 (m, 1 H), 1.03 - 1.00 (m, 2 H), 0.83 - 0.80 (m, 2 H).
+
+Intermediate E
+
+6-chloro-1-(tetrahydro-2H-pyran-2-yl)-1H-pyrazolo[3,4-d]pyrimidine
+
+A mixture of 6-chloro-1H-pyrazolo[3,4-d]pyrimidine (500 mg, 3.23 mmol), pyridin-1-ium 4-methylbenzene-1-sulfonate (81 mg, 0.32 mmol) and 3,4-dihydro-2H-pyran (544 mg, 6.47 mmol) in DCM (10 mL) was stirred at 40 0C for 6 h. Then the mixture was concentrated under reduced pressure. The residue was purified by column chromatography on silica gel (eluting with PE/EtOAc from 10/1 to 3/1) to give desired product (720 mg, 3.02 mmol, 93%) as a yellow solid. LCMS: Retention time: 1.635 min, (M+H)+ = 239.0, method A.
+
+6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-(tetrahydro-2H-pyran-2-yl)-1H-pyrazolo[3,4-d]pyrimidine
+
+A mixture of 6-chloro-1-(tetrahydro-2H-pyran-2-yl)-1H-pyrazolo[3,4-d]pyrimidine (200 mg, 0.84 mmol), 4-cyclopropyl-6-methoxy-5-(tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine (347 mg, 1.26 mmol), Pd(dppf)Cl2 (123 mg, 0.17 mmol) and K2CO3 (290 mg, 2.09 mmol) in dioxane (8 mL)/Water (1 mL) was stirred at 100 0C for 16 h. Then the mixture was cooled to rt, diluted with water (30 mL) and extracted with EtOAc (20 mL x 3). The combined organic fractions were washed with brine (20 mL), dried over Na2S04, filtered and concentrated under reduced pressure. The residue was purified by column chromatography on silica gel (eluting with PE/EtOAc from 10/1 to 1/1) to give desired product (252 mg, 0.72 mmol, 86%) as a yellow solid. LCMS: Retention time: 1.407 min, (M+H)+ = 353.2, method A.
+
+6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1H-pyrazolo[3,4-d]pyrimidine
+
+A solution of 6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-(tetrahydro-2H-pyran-2-yl)-1H-pyrazolo[3,4-d]pyrimidine (215 mg, 0.61 mmol) in TLA (10 mL) was stirred at room temperature for 16 h. Then the mixture was concentrated under reduced pressure and dissolved in DCM (20 mL). The solution was washed with sat. NaHCCL solution (20 mL), brine (20 mL), dried over Na2S04, filtered and concentrated under reduced pressure to give crude product (200 mg) as a brown oil, which was used for next step directly. LCMS: Retention time: 0.958 min, (M+H)+ = 269.1, method A.
+
+Intermediate F
+
+Methyl 4-(hydroxymethyl)cubane-1-carboxylate
+
+To a solution of 4-(methoxycarbonyl)cubane-1-carboxylic acid (1.80 g, 8.73 mmol) in THF (20 mL) was added Borane dimethyl sulfide complex (5.238 mL, 2 mol/L, 10.476 mmol) at O 0C under Ar. The mixture was stirred at rt for lh. Then the mixture was quenched with water (30 mL) at O 0C and concentrated under reduced pressure to remove THF. The mixture was extracted with DCM (30 mL x 3) and the combined organic fractions were washed with brine (15 mL), dried over NaiSCL, filtered and concentrated under reduced pressure to give desired product (1.60 g, 8.32 mmol, 95%) as a white solid. 1H NMR: (400 MHz, DMSOd6) = 4.53 (t, J = 5.4 Hz, 1 H), 4.05 - 4.02 (m, 3 H), 3.80 - 3.77 (m, 3 H), 3.61 (s, 3 H), 3.51 (d, J= 5.6 Hz, 2 H)
+
+methyl 4-formylcubane-1-carboxylate
+
+To a solution of methyl 4-(hydroxymethyl)cubane-1-carboxylate (1.68 g, 8.74 mmol) in DCM (30 mL) was added Dess-Martin Periodinane (4.08 g, 9.61 mmol) at rt. The mixture was stirred at rt for 0.5 h. To the mixture was added sat. NaHCCL (15 mL) and NaiSCL solution (15 mL). After stirred for 10 min, the mixture was extracted with DCM (10 mL x 6). The combined organic fractions were dried over NaiSCL, filtered and concentrated under reduced pressure to give desired product (1.20 g, 6.31 mmol, 72%) as a white solid.
+
+4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxamide Amixture of 3,3-Dibromo-1,1,1-trifluoropropan-2-one (2.214 g, 8.20 mmol) and sodium acetate (1.04 g, 12.62 mmol) in Water (5 mL) was stirred at 100 °C for Ih and then cooled to rt. Amixture of methyl 4-formylcubane-1-carboxylate (1.20 g, 6.31 mmol), MeOH (20 mL), and Ammonium hydroxide (10 mL) was added, and the resulting mixture was stirred at rt for 16 h. Then the reaction mixture was concentrated under reduced pressure to give crude product (1.77 g) as a white solid. LCMS: Retention time: 0.891 min, (M+H)+ = 282.1, method A. 4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxylic acid A solution of 4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxamide (1.77 g, 6.30 mmol) in dioxane (10 mL) was added to 3N H2SO4 (6 mL). The mixture was stirred at 100 0C for 3 h. Then the mixture was cooled to rt, concentrated and dissolved in water (15 mL). The solution was basified with 2N NaOH till pH = 7. The mixture was concentrated under reduced pressure and dissolved in DCM/MeOH (10/1). After stirred for 0.5 h, the suspension was filtered. The filtrate was concentrated under reduced pressure to give desired product (1.50 g, 5.32 mmol, 84%) as a white solid. LCMS: Retention time: 1.350 min, (M+H)+ = 283.1, method A.
+
+Cpd.254
+
+methyl 4-(1-methyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxylate
+
+To a solution of 4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxylic acid (1.50 g, 5.32 mmol) in DMF (20 mL) was added NaH (0.32 g, 60 % dispersion in mineral oil, 7.97 mmol) at 0 0C. After stirred at 0 0C for 0.5 h, MeI (0.50 mL, 7.97 mmol) was added. The mixture was stirred at room temperature for 16 h. Then the mixture was quenched with sat. NH4CI solution (20 mL) and extracted with EtOAc (15 mL x 3). The combined organic fractions were washed with brine (20 mL), dried over Na2S04, filtered and concentrated under reduced pressure. The residue was purified by pre-HPLC (column: Waters sunfire C18 IOum OBD 19x250mm); mobile phase: [water (0.1%TFA) - ACN]; B%: 5ACN%-95ACN%, 14min) to give desired product (0.50 g, 1.61 mmol, 30%) as a white solid. LCMS: Retention time: 1.399 min, (M+H) + = 311.1, method A.
+
+(4-(1-methyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol
+
+To a solution of methyl 4-(1-methyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxylate (500 mg, 1.61 mmol) in THF (20 mL) was added L1AIH4 (130 mg, 3.42 mmol) at 0 0C. The mixture was stirred at room temperature for 2h. Then the mixture was quenched with water (1 mL) and 15wt% NaOH solution (1 mL) at 0 0C. After stirred for 15 min, Na2S04(s) was added. The suspension was filtered and washed with DCM (20 mL). The filtrate was concentrated. The residue was purified by column chromatography on silica gel (eluting with PE/EtOAc from 10/1 to 0/1) to give desired product (300 mg, 1.064 mmol, 66% yield) as a yellow oil. LCMS: Retention time: 1.167 min, (M+H)+ = 283.1, method A.
+
+(4-(1-methyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl methanesulfonate
+
+To a solution of (4-(1-methyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol (100 mg, 0.35 mmol) in DCM (10 mL) was added Pyridine (LOO mL, 12.36 mmol) and MsCl (0.04 mL, 0.53 mmol) at 0 0C. After stirred at 0 0C for 0.5 h, the mixture was stirred at room temperature for 16 h. Then the mixture was diluted with water (10 mL) and extracted with DCM (10 mL x 3). The combined organic fractions were washed with brine (10 mL), dried over Na2S04, filtered and concentrated under reduced pressure to give crude product (150 mg) as a yellow solid, which was used in next step directly. LCMS: Retention time: 1.387 min, (M+H)+ = 361.1, method A.
+
+6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-((4-(1-methyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl)-1H-pyrazolo[3,4-d]pyrimidine
+
+To a solution of 6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1H-pyrazolo[3,4-d]pyrimidine (79 mg, 0.30 mmol) in DMF (5 mL) was added NaH (18 mg, 60 % dispersion in mineral oil, 0.44 mmol) at 0 0C. After stirred at 0 0C for 20 min, (4-(1-methyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl methanesulfonate (128 mg, 0.36 mmol) was added. The mixture was stirred at 50 0C for 16 h. Then the mixture was cooled to rt, quenched with sat. NH4CI solution (20 mL) and extracted with EtOAc (15 mL x 3). The combined organic fractions were washed with brine (20 mL), dried over Na2S04, filtered and concentrated under reduced pressure. The residue was purified by pre-TLC (DCM/MeOH = 15/1) to give desired product (10.00 mg, 0.0188 mmol, 6%). LCMS: Retention time: 1.570 (M+H)+ = 533.3, method A. 1H NMR: (400 MHz, DMSO-d6) = 9.49 (s, 1 H), 8.72 (s, 1 H), 8.49 (s, 1 H), 7.74 (s, 1 H), 4.79 (s, 2 H), 4.22 - 4.15 (m, 3 H), 3.97 - 3.90 (m, 3 H), 3.84 (s, 3 H), 3.53 (s, 3 H), 2.01 - 1.98 (m, 1 H), 1.13 - 1.04 (m, 2 H), 0.89 - 0.83 (m, 2 H)
+
+Intermediate E
+
+6-chloro-1-(tetrahydro-2H-pyran-2-yl)-1H-pyrazolo[3,4-d]pyrimidine
+
+A mixture of 6-chloro-1H-pyrazolo[3,4-d]pyrimidine (500 mg, 3.23 mmol), pyridin-1-ium 4-methylbenzene-1-sulfonate (81 mg, 0.32 mmol) and 3,4-dihydro-2H-pyran (544 mg, 6.47 mmol) in DCM (10 mL) was stirred at 40 0C for 6 h. Then the mixture was concentrated under reduced pressure. The residue was purified by column chromatography on silica gel (eluting with PE/EtOAc from 10/1 to 3/1) to give desired product (720 mg, 3.02 mmol, 93%) as a yellow solid. LCMS: Retention time: 1.635 min, (M+H)+ = 239.0, method A.
+
+6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-(tetrahydro-2H-pyran-2-yl)-1H-pyrazolo[3,4-d]pyrimidine
+
+A mixture of 6-chloro-1-(tetrahydro-2H-pyran-2-yl)-1H-pyrazolo[3,4-d]pyrimidine (200 mg, 0.84 mmol), 4-cyclopropyl-6-methoxy-5-(tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine (347 mg, 1.26 mmol), Pd(dppf)Cl2 (123 mg, 0.17 mmol) and K2CO3 (290 mg, 2.09 mmol) in dioxane (8 mL)/Water (1 mL) was stirred at 100 0C for 16 h. Then the mixture was cooled to rt, diluted with water (30 mL) and extracted with EtOAc (20 mL x 3). The combined organic fractions were washed with brine (20 mL), dried over Na2S04, filtered and concentrated under reduced pressure. The residue was purified by column chromatography on silica gel (eluting with PE/EtOAc from 10/1 to 1/1) to give desired product (252 mg, 0.72 mmol, 86%) as a yellow solid. LCMS: Retention time: 1.407 min, (M+H)+ = 353.2, method A.
+
+6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1H-pyrazolo[3,4-d]pyrimidine
+
+A solution of 6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-(tetrahydro-2H-pyran-2-yl)-1H-pyrazolo[3,4-d]pyrimidine (215 mg, 0.61 mmol) in TLA (10 mL) was stirred at room temperature for 16 h. Then the mixture was concentrated under reduced pressure and dissolved in DCM (20 mL). The solution was washed with sat. NaHCCL solution (20 mL), brine (20 mL), dried over Na2S04, filtered and concentrated under reduced pressure to give crude product (200 mg) as a brown oil, which was used for next step directly. LCMS: Retention time: 0.958 min, (M+H)+ = 269.1, method A.
+
+Intermediate F
+
+Methyl 4-(hydroxymethyl)cubane-1-carboxylate
+
+To a solution of 4-(methoxycarbonyl)cubane-1-carboxylic acid (1.80 g, 8.73 mmol) in THF (20 mL) was added Borane dimethyl sulfide complex (5.238 mL, 2 mol/L, 10.476 mmol) at O 0C under Ar. The mixture was stirred at rt for lh. Then the mixture was quenched with water (30 mL) at O 0C and concentrated under reduced pressure to remove THF. The mixture was extracted with DCM (30 mL x 3) and the combined organic fractions were washed with brine (15 mL), dried over NaiSCL, filtered and concentrated under reduced pressure to give desired product (1.60 g, 8.32 mmol, 95%) as a white solid. 1H NMR: (400 MHz, DMSOd6) = 4.53 (t, J = 5.4 Hz, 1 H), 4.05 - 4.02 (m, 3 H), 3.80 - 3.77 (m, 3 H), 3.61 (s, 3 H), 3.51 (d, J= 5.6 Hz, 2 H)
+
+methyl 4-formylcubane-1-carboxylate
+
+To a solution of methyl 4-(hydroxymethyl)cubane-1-carboxylate (1.68 g, 8.74 mmol) in DCM (30 mL) was added Dess-Martin Periodinane (4.08 g, 9.61 mmol) at rt. The mixture was stirred at rt for 0.5 h. To the mixture was added sat. NaHCCL (15 mL) and NaiSCL solution (15 mL). After stirred for 10 min, the mixture was extracted with DCM (10 mL x 6). The combined organic fractions were dried over NaiSCL, filtered and concentrated under reduced pressure to give desired product (1.20 g, 6.31 mmol, 72%) as a white solid.
+
+4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxamide Amixture of 3,3-Dibromo-1,1,1-trifluoropropan-2-one (2.214 g, 8.20 mmol) and sodium acetate (1.04 g, 12.62 mmol) in Water (5 mL) was stirred at 100 °C for Ih and then cooled to rt. Amixture of methyl 4-formylcubane-1-carboxylate (1.20 g, 6.31 mmol), MeOH (20 mL), and Ammonium hydroxide (10 mL) was added, and the resulting mixture was stirred at rt for 16 h. Then the reaction mixture was concentrated under reduced pressure to give crude product (1.77 g) as a white solid. LCMS: Retention time: 0.891 min, (M+H)+ = 282.1, method A. 4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxylic acid A solution of 4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxamide (1.77 g, 6.30 mmol) in dioxane (10 mL) was added to 3N H2SO4 (6 mL). The mixture was stirred at 100 0C for 3 h. Then the mixture was cooled to rt, concentrated and dissolved in water (15 mL). The solution was basified with 2N NaOH till pH = 7. The mixture was concentrated under reduced pressure and dissolved in DCM/MeOH (10/1). After stirred for 0.5 h, the suspension was filtered. The filtrate was concentrated under reduced pressure to give desired product (1.50 g, 5.32 mmol, 84%) as a white solid. LCMS: Retention time: 1.350 min, (M+H)+ = 283.1, method A.
+
+Cpd.258
+
+(4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol
+
+To a solution of 4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cubane-1-carboxylic acid (8.20 g, 14.53 mmol, 50% purity) in THF (100 mL) was added L1AIH4 (1.65 g, 43.58 mmol) at O 0C. The mixture was stirred at rt for 2 h. Then the mixture was quenched with water (3.0 mL), 15wt% NaOH solution (3.0 mL) and water (3.0 mL) at 0 0C. After stirred for 15min, Na2S04 was added. The suspension was filtered and washed with DCM (50 mL). The filtrate was concentrated under vacuum to give crude product (4.38 g, 8.16 mmol, 56% yield, 50% purity) as a yellow oil, which was used for next step directly. LCMS: Retention time: 0.987 min, (M+H)+ = 269.2, method A.
+
+(4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol
+
+A mixture of (4-(4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol (2.20 g, 4.10 mmol, 50% purity), 2-Iodopropane (1.743 g, 10.25 mmol) and CS2CO3 (3.34 g, 10.25 mmol) in DMF (20 mL) was stirred at 60 0C for 16 h. Then the mixture was cooled to rt, diluted with water (20mL) and extracted with EtOAc (15 mL x 3). The combined organic fractions were washed with brine (20 mL), dried with Na2S04, filtered and concentrated. The residue was purified by column chromatography on silica gel (eluting with PE/EA from 10/1 to 1/1) to give desired product (350 mg, 1.13 mmol, 28%) as a brown oil. LCMS: Retention time: 1.352 min, (M+H) + = 311.2, method A.
+
+(4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl methanesulfonate
+
+To a solution of (4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methanol (350 mg, 1.13 mmol) in DCM (10 mL) were added Pyridine (1 mL, 12.36 mmol) and MsCl (0.13 mL, 1.69 mmol) at 0 0C. After stirred at 0 0C for 0.5 h, the mixture was stirred at rt for 16 h. Then the mixture was diluted with water (10 mL) and extracted with DCM (15 mL x 3). The combined organic fractions were washed with brine (15 mL), dried over Na2S04, filtered and concentrated to give crude product (420 mg, 1.08 mmol, 96%) as a yellow solid, which was used in next step directly without further purification. LCMS: Retention time: 1.527 min, (M+H)+ = 389.1, method A.
+
+6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1-((4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl)-1H-pyrazolo[3,4-d]pyrimidine
+
+To a solution of 6-(4-cyclopropyl-6-methoxypyrimidin-5-yl)-1H-pyrazolo[3,4-d]pyrimidine (140 mg, 0.52 mmol) in DMF (5 mL) was added NaH (73 mg, 1.83 mmol, 60% dispersion in mineral oil) at 0 0C. After stirred at 0 0C for 20 min, (4-(1-isopropyl-4-(trifluoromethyl)-1H-imidazol-2-yl)cuban-1-yl)methyl methanesulfonate (203 mg, 0.52 mmol) was added. The mixture was stirred at 60 0C for 16 h. Then the mixture was cooled to rt, quenched with sat. NH4CI solution (20 mL) and extracted with EtOAc (15 mL x 3). The combined organic fractions were washed with brine (20 mL), dried over NaiSO4, filtered and concentrated under reduced pressure. The residue was purified by prep-TLC (DCM/MeOH = 15/1) to give desired product (16.02 mg, 0.029 mmol, 6%). LCMS: Retention time: 1.707 min, (M+H)+ = 561.3, method A. 1H NMR: (400 MHz, CDCl3) = 9.35 (s, 1 H), 8.70 (s, 1 H), 8.23 (s, 1 H), 7.26 (s, 1 H), 4.83 (s, 2 H), 4.26 - 4.20 (m, 3 H), 4.10 - 4.01 (m, 4 H), 3.93 (s, 3 H), 1.64 - 1.62 (m, 1 H), 1.41 (d, J = 6.8 Hz, 6 H), 1.30 - 1.28 (m, 2 H), 0.96 - 0.86 (m, 2 H)

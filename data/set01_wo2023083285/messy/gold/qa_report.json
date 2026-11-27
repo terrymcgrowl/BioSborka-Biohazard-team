@@ -1,0 +1,45 @@
+{
+  "patent_id": "WO2023083285A1",
+  "n_compounds": 12,
+  "n_structures": 12,
+  "n_ms_ok": 12,
+  "ocr_name_tokens_fixed": 187,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "ambiguous_single_value",
+      "example": "12",
+      "value": "B",
+      "message": "row 12 has 1 value(s) for 2 assay columns; the OCR text does not say which column; left empty - check the original table or use --single-value-column"
+    },
+    {
+      "severity": "warning",
+      "code": "ambiguous_single_value",
+      "example": "4",
+      "value": "C",
+      "message": "row 4 has 1 value(s) for 2 assay columns; the OCR text does not say which column; left empty - check the original table or use --single-value-column"
+    },
+    {
+      "severity": "warning",
+      "code": "ambiguous_single_value",
+      "example": "6",
+      "value": "D",
+      "message": "row 6 has 1 value(s) for 2 assay columns; the OCR text does not say which column; left empty - check the original table or use --single-value-column"
+    },
+    {
+      "severity": "info",
+      "code": "assay_names_derived",
+      "message": "assay names read from OCR header: ['USP1', 'MDA-MB-436']; verify or use --assay-names"
+    },
+    {
+      "severity": "info",
+      "code": "ocr_label_fixed",
+      "compound": 4,
+      "message": "example label 'BH' read as 'B11'"
+    }
+  ],
+  "activity_files": [
+    "activity_usp1.xlsx",
+    "activity_mda_mb_436.csv"
+  ]
+}

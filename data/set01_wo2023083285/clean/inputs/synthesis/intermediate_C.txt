@@ -1,0 +1,9 @@
+Intermediate C
+
+2-(4-hydrazineylphenyl)acetic acid
+
+A solution of NaNCh (2.28 g, 33.08 mmol) in H2O (10 mL) was added dropwise to the solution of 2-(4-aminophenyl) acetic acid (5.00 g, 33.08 mmol) in cone. HCl (25 mL) and H2O (65 mL) at 0 0C under N2. The mixture was stirred at 0 0C for 30 minutes. Then the solution of SnCh (18.75 g, 99.23 mmol) in cone. HCl (10 mL) was added dropwise at 0 0C. After stirring for 1.5 h, the mixture was filtered and washed with MeCN (15 mL X 2) to afford desired product (5.00 g, 30.09 mmol, 91% yield) as a white solid. LCMS: Retention time: 0.324 min, (M+H)+ =167.1, method A.
+
+2-(4-(5-methyl-3-(trifluoromethyl)-1H-pyrazol-1-yl)phenyl)acetic acid
+
+To a solution of 2-(4-hydrazineylphenyl) acetic acid (5.00 g, 30.09 mmol) in HLIP (15 mL) were added 1,1,1-trifluoropentane-2,4-dione (4.64 g, 30.09 mmol) and TEA (6.09 g, 60.17 mmol) at 0 0C under N2. The mixture was stirred at 0 0C for 1 h. Then HCl (1 mol/L, 15 mL) was added to adjust the pH to 5 ~ 6. The mixture was extracted by EtOAc (15 mL x 3). The combined organic phases were washed with brine (15 mL) and dried over Na2S04, filtered and concentrated under reduced pressure to afford desired product (5.00 g, 17.6 mmol, 59% yield) as a yellow solid. LCMS: Retention time: 1.683min, (M+H)+ =285.0, method A.

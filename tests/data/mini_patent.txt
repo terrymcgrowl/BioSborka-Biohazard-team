@@ -1,0 +1,68 @@
+WO 2099/000001 A1
+(54) Title: MINI TEST PATENT FOR SPLIT TOOL
+
+BACKGROUND
+[0001] Target X is an enzyme involved in a disease.
+SUMMARY
+[0002] In one aspect described herein is a compound of Formula (I), or a salt thereof.
+INCORPORATION BY REFERENCE
+[0003] All publications are incorporated by reference.
+DETAILED DESCRIPTION
+A. Definitions
+[0004] "Alkyl" refers to a saturated hydrocarbon radical.
+B. Compounds of the disclosure
+[0005] In one aspect, the disclosure provides a compound represented by Formula (I)
+wherein R is hydrogen or C1-6 alkyl.
+[0006] Non-limiting examples of compounds described herein are shown in Table 1.
+[0007] Table 2 presents biological data for Target X IC50 (nM) and Cell-Y IC50 (nM).
+Table 2:
+Example
+No.
+Target X IC50
+(nM)
+Cell^Y
+IC50 (nM)
+1 A B
+7
+
+WO 2099/000001 PCT/XX2022/000001
+2 C
+[0008] IC50 (nM): 0<Α<50; 50<Β<1,000; 1,000<C<10,000; 10,000<D
+C. Pharmaceutical Compositions
+[0009] Compositions comprise a carrier.
+EXAMPLES
+Examples A _ Biological Assays
+[0010] Example Al: Enzymatic Assay
+[0011] Enzyme was incubated with the test compound for 15 min at room temperature.
+The reaction was started by adding the substrate.
+[0012] Example A2: Cell Proliferation Assay
+[0013] Cells were seeded in 384-well plates and treated for 7 days.
+Examples B _ Chemical Synthesis
+[0014] Example B1: LCMS Method
+[0015] LCMS was run with a C18 column.
+[0016] Example B2: Synthesis of Intermediate A:
+[0017] 4-aminophenol
+[0018] To a solution of 4-nitrophenol (1.0 g) in ethanol was added Pd/C. The mixture was
+stirred under hydrogen for 2 h. Yield 80%.
+LCMS: Retention time: 0.5 min, (M+H)+ = 110.1, method A.
+[0019] Example B3: Synthesis of Compound 1
+Intermediate A
+Ac2O, rt, 1h
+[0020] N(4-hydroxyphenyl)acetamide
+[0021] To a solution of 4-aminophenol (0.5 g) in water was added acetic anhydride (0.5 mL).
+The mixture was stirred at room temperature for 1 h and the precipitate was
+filtered to give the desired product (0.4 g, 58%) as a white solid.
+LCMS: Retention time: 0.9 min, (M+H)+ = 152.1, method A.
+[0022] Example B4: Synthesis of Compound 2
+[0023] ethyl l-methyl-lH-pyrrole-2-carboxylate
+[0024] To a solution of ethyl lH-pyrrole-2-carboxylate (1.0 g) in DMF was added NaH and then
+MeI. The mixture was stirred for 3 h to give the product (0.9 g, 80%) as colorless oil.
+LCMS: Retention time: 1.5 min, (M+H)+ = 154.1, method A.
+[0025] It is understood that the examples described herein are for illustrative purposes only.
+CLAIMS
+WHAT IS CLAIMED IS:
+1. A compound having the structure of Formula (I), or a salt thereof,
+wherein R is hydrogen or C1-6 alkyl.
+2. The compound of claim 1, wherein R is hydrogen.
+INTERNATIONAL SEARCH REPORT
+International application No. PCT/XX2022/000001

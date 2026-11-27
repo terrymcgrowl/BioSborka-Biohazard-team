@@ -1,0 +1,4 @@
+[0002] Ubiquitin specific protease 1 (USPl) is a gene that plays a role in a DNA damage
+repair. Compounds and pharmaceutical compositions targeting USPl, and methods of treatment
+for USPl-related diseases and disorders, like certain cancers, have not been widely developed.
+Therefore, there remains a need to address methods of treating USPl-related diseases.

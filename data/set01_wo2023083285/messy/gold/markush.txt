@@ -1,0 +1,862 @@
+[0071] In one aspect, the disclosure provides a compound represented by Formula (I), or a
+pharmaceutically acceptable salt or solvate thereof:
+Formula (I),
+wherein,
+X1 is N or CR1;
+X3 is N or CR3;
+X7 is N or CR7;
+each of R1, R3, and R7 is independently selected from hydrogen, halo, -CN, -OR11, -SR11, -
+N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl, optionally
+substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl;
+each of R8 and R9 is independently selected from hydrogen, halo, -CN, optionally substituted
+Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl, optionally substituted C2-6 alkenyl, and
+optionally substituted C2-6 alkynyl; or R8 and R9 taken together form an oxo; or R8 and R9 taken
+together with the carbon to which they are attached form an optionally substituted 3-6
+membered cycloalkyl or heterocycloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, CN, optionally substituted
+Ci-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl, optionally
+substituted Ci-6 heteroalkyl, optionally substituted C3-8 cycloalkyl, optionally substituted C2-7
+heterocycloalkyl, -OR11, -SR11, -N(R12)(Rn), -C(O)R12, C(O)OR12, -OC(O)R12, -
+OC(O)N(R12)(Rn), -C(O)N(R12)(Rn), -N(R12)C(O)R12, -N(R12)C(O)OR12, -
+N(R12)C(O)N(R12)(Rn), -N(R12)2S(O)2(R12)5 -S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Rn);
+Rn is hydrogen, optionally substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted
+C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, optionally substituted phenyl,
+optionally substituted heteroaryl, optionally substituted -C1-4 alkylene-C3-s cycloalkyl, optionally
+substituted -C1-4 alkylene-C2-7 heterocycloalkyl, optionally substituted -C1-4 alkylene-phenyl, or
+optionally substituted -C1-4 alkylene-heteroaryl;
+each of R12 is independently selected from hydrogen, halogen, -OH, -NO2, CN, Ci-6 alkyl,
+Ci-6 aminoalkyl, Ci-6 hydroxyalkyl, Ci-6 haloalkyl, Ci-6 heteroalkyl, C3-6 carbocycle, and 3- to 6-
+membered heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered heterocycle is
+optionally substituted with one or more substituents independently selected from halogen, -OH,
+oxo, amino, -NO2, CN, C1-6 alkyl, C1-6 alkoxy, and C1-6 haloalkyl;
+B is 6 membered heteroaryl, phenyl or a phenyl isostere;
+Rb1 is halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, -OR11, -SR11, -
+N(R12)(Ru), -C(O)R12, C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Ru), -
+N(R12)C(O)R12, -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -N(R12)S(O)2(R12)5 -S(O)R12, -
+S(O)2R12, -S(O)2N(R12)(Ru), optionally substituted C3-8 cycloalkyl, optionally substituted C2-9
+heterocycloalkyl, optionally substituted naphthyl, optionally substituted phenyl, optionally
+substituted monocyclic heteroaryl, or optionally substituted bicyclic heteroaryl;
+each Rb is independently halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally
+substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6
+heteroalkyl, -OR11, -SR11, -N(R12)(Ru), -C(O)R12, C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru),
+-C(O)N(R12)(Ru), -N(R12)C(O)R12, -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -
+N(R12)S(O)2(R12)5 -S(O)R125 -S(O)2R12, -S(O)2N(R12)(R11)5 optionally substituted C3-8
+cycloalkyl, optionally substituted C2-9 heterocycloalkyl, optionally substituted naphthyl,
+optionally substituted phenyl, optionally substituted monocyclic heteroaryl, or optionally
+substituted bicyclic heteroaryl; or
+Rb1 and one of Rb on adjacent atoms are taken together with the atoms to which they are
+attached to form an optionally substituted phenyl, optionally substituted naphthyl, optionally
+substituted monocyclic heteroaryl, optionally substituted bicyclic heteroaryl, optionally
+substituted C3-8 cycloalkyl, or optionally substituted C2-9 heterocycloalkyl; or
+Rb1 and one of Rb on the same atom are taken together with the atom to which they are
+attached to form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-9
+heterocycloalkyl; or
+two of Rb on the same atom are taken together with the atom to which they are attached to
+form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-9 heterocycloalkyl;
+m is O, 1, 2, 3, or 4;
+n is O, 1, 2, 3 or 4; and
+p is O or 1.
+[0072] In some embodiments, the compound of Formula (I),
+X1 is N or CR1;
+X3 is N or CR3;
+X7 is N or CR7;
+each of R1, R3, and R7 is independently selected from hydrogen, halo, -CN, -OR11, -SR11,
+-N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl,
+optionally substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl,
+wherein the alkyl, heteroalkyl, alkenyl, or alkynyl is optionally substituted with
+one or more substituents independently selected from: halogen, amino, oxo, -OH, -
+NO2, -CN, and C1-3 alkoxyl;
+each of R8 and R9 is independently selected from hydrogen, halo, -CN, optionally
+substituted Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl, optionally substituted
+C2-6 alkenyl, and optionally substituted C2-6 alkynyl, or R8 and R9 taken together form
+an oxo; or R8 and R9 taken together with the carbon to which they are attached form
+an optionally substituted 3-6 membered cycloalkyl or heterocycloalkyl,
+wherein the alkyl, alkenyl, alkynyl, cycloalkyl or heterocycloalkyl is optionally
+substituted with one or more substituents independently selected from: halogen,
+amino, -OH, -NO2, oxo, -CN, C1-3 alkoxyl, C1-3 alkyl and Ci-3haloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, -CN, optionally
+substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6
+alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted C3-8 cycloalkyl,
+optionally substituted C2-7 heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -
+C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Ru),-
+N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -N(R12)2S(O)2(R12)5 -
+S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Ru),
+wherein the alkyl, alkenyl, alkynyl, heteroalkyl, cycloalkyl, or heterocycloalkyl is
+optionally substituted with one or more substituents independently selected from:
+halogen, -OH, -NO2, oxo, amino, -CN, Ci-6 alkoxyl, Ci-6 alkyl, Ci-6haloalkyl, C3-6
+carbocycle, and 3- to 6-membered heterocycle, wherein the C3-6 carbocycle and 3- to
+6-membered heterocycle is optionally substituted with one or more substituents
+independently selected from halogen, -OH, amino, -NO2, oxo, -CN, Ci-6 alkyl, Ci-6
+alkoxy, and Ci-6haloalkyl;
+R11 is hydrogen, optionally substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, optionally
+substituted C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, optionally
+substituted phenyl, optionally substituted heteroaryl, optionally substituted -C1-4
+alkylene-C3-s cycloalkyl, optionally substituted -Ci-4alkylene-C2-7 heterocycloalkyl,
+optionally substituted -C1-4 alkylene-phenyl, or optionally substituted -C1-4 alkyIene-heteroaryl,
+wherein the alkyl, alkenyl, alkynyl, heteroalkyl, alkylene, cycloalkyl,
+heterocycloalkyl, phenyl, or heteroaryl is optionally substituted with one or more
+substituents independently selected from: halogen, -OH, amino, -NO2, oxo, C1-6
+alkoxy, -CN, C1-6 alkyl, and Ci-6haloalkyl;
+each of R12 is independently selected from hydrogen, halogen, -OH, -NO2, -CN, C1-6
+alkyl, Ci-6aminoalkyl, C1-6 hydroxyalkyl, Ci-6haloalkyl, C1-6 heteroalkyl, C3-6
+carbocycle, and 3- to 6-membered heterocycle, wherein the C3-6 carbocycle and 3- to
+6-membered heterocycle is optionally substituted with one or more substituents
+independently selected from halogen, -OH, oxo, amino, -NO2, -CN, C1-6 alkyl, C1-6
+alkoxy, and Ci-6haloalkyl;
+B is 6 membered heteroaryl, phenyl or a phenyl isostere;
+Rb1 is halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally substituted C2-6
+alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, -
+OR11, -SR11, -N(R12)(Ru), -C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -
+C(O)N(R12)(Ru), -N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -
+N(R12)S(O)2(R12)5 -S(O)R12, -S(O)2R12, -S(O)2N(R12)(Ru), optionally substituted C3-8
+cycloalkyl, optionally substituted C2-9 heterocycloalkyl, optionally substituted
+naphthyl, optionally substituted phenyl, optionally substituted monocyclic heteroaryl,
+or optionally substituted bicyclic heteroaryl,
+wherein each of the alkyl, alkenyl, alkynyl, heteroalkyl, cycloalkyl,
+heterocycloalkyl, naphthyl, phenyl or heteroaryl is optionally substituted with one or
+more substituents independently selected from: halogen, -NO2, oxo, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6
+alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted C3-8 cycloalkyl,
+optionally substituted C2-7 heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -
+C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Ru),-
+N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -N(R12)S(O)2(R12)5 -
+S(O)R125 -S(O)2R12, and -S(O)2N(R12)(R11)5 wherein the alkyl, alkenyl, alkynyl,
+heteroalkyl, cycloalkyl, or heterocycloalkyl is optionally substituted with one or
+more substituents independently selected from: halogen, -OH, -NO2, amino, -NH(Ci-6
+alkyl), -N(Ci-6alkyl)2, oxo, -CN, Ci-3alkoxyl, C1-3 alkyl and Ci-3haloalkyl;
+each Rb is indendently halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally
+substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6
+heteroalkyl, -OR11, -SR11, -N(R12)(Rn), -C(O)R12, -C(O)OR12, -OC(O)R12, -
+OC(O)N(R12)(Rn), -C(O)N(R12)(Rn), -N(R12)C(O)R12 -N(R12)C(O)OR12, -
+N(R12)C(O)N(R12)(Rn), -N(R12)S(O)2(R12)5 -S(O)R12, -S(O)2R12, -S(O)2N(R12)(Rn),
+optionally substituted C3-8 cycloalkyl, optionally substituted C2-9 heterocycloalkyl,
+optionally substituted naphthyl, optionally substituted phenyl, optionally
+substituted monocyclic heteroaryl, or optionally substituted bicyclic heteroaryl,
+wherein the each of the alkyl, alkenyl, alkynyl, heteroalkyl, cycloalkyl,
+heterocycloalkyl, naphthyl, phenyl or heteroaryl is optionally substituted with one or
+more substituents independently selected from: halogen, -OH, -NO2, amino,
+oxo, -CN, C1-3 alkoxyl, C1-3 alkyl and C1-3 haloalkyl; or
+Rb1 and one of Rb on adjacent atoms are taken together with the atoms to which they are
+attached to form an optionally substituted phenyl, optionally substituted naphthyl,
+optionally substituted monocyclic heteroaryl, optionally substituted bicyclic
+heteroaryl, optionally substituted C3-8 cycloalkyl, or optionally substituted C2-9
+heterocycloalkyl,
+wherein the phenyl, naphthyl, heteroaryl, cycloalkyl, or heterocycloalkyl is
+optionally substituted with one or more substituents independently selected from:
+halogen, -OH, amino, -NO2, oxo, Ci-6alkoxy, -CN, C1-6 alkyl, C1-6 haloalkyl; or
+Rb1 and one of Rb on the same atom are taken together with the atom to which they are
+attached to form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-
+9 heterocycloalkyl,
+wherein the cycloalkyl or heterocycloalkyl is optionally substituted with one or
+more substituents independently selected from: halogen, -OH, amino, -NO2, oxo, C1-6
+alkoxy, -CN, C1-6 alkyl, C1-6 haloalkyl; or
+two of Rb on the same atom are taken together with the atom to which they are attached
+to form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-9
+heterocycloalkyl,
+wherein the cycloalkyl or heterocycloalkyl is optionally substituted with one or
+more substituents independently selected from: halogen, -OH, amino, -NO2, oxo, C1-6
+alkoxy, -CN, C1-6 alkyl, C1-6 haloalkyl;
+m is O, 1, 2, 3, or 4;
+n is O, 1, 2, 3 or 4; and
+p is O or 1.
+[0073] In some embodiments of a compound of Formula (I), wherein
+X1 is N or CR1;
+X3 is N or CR3;
+X7 is N or CR7;
+each of R1, R3, and R7 is independently selected from hydrogen, halo, -CN, -OR11, -SR11,
+-N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl,
+optionally substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl,
+wherein the alkyl, heteroalkyl, alkenyl, or alkynyl is optionally substituted with
+one or more substituents independently selected from: halogen, amino, oxo, -OH, -
+NO2, -CN, and C1-3 alkoxyl;
+each of R8 and R9 is independently selected from hydrogen, halo, -CN, optionally
+substituted Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl, optionally substituted
+C2-6 alkenyl, and optionally substituted C2-6 alkynyl, or R8 and R9 taken together form
+an oxo; or R8 and R9 taken together with the carbon to which they are attached form
+an optionally substituted 3-6 membered cycloalkyl or heterocycloalkyl,
+wherein the alkyl, alkenyl, alkynyl, cycloalkyl or heterocycloalkyl is optionally
+substituted with one or more substituents independently selected from: halogen,
+amino, -OH, -NO2, oxo, -CN, C1-3 alkoxyl, C1-3 alkyl and Ci-3haloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, -CN, optionally
+substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6
+alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted C3-8 cycloalkyl,
+optionally substituted C2-7 heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -
+C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Ru),-
+N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -N(R12)2S(O)2(R12)5 -
+S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Ru),
+wherein the alkyl, alkenyl, alkynyl, heteroalkyl, cycloalkyl, or heterocycloalkyl is
+optionally substituted with one or more substituents independently selected from:
+halogen, -OH, -NO2, oxo, amino, -CN, Ci-6 alkoxyl, Ci-6 alkyl, Ci-6haloalkyl, C3-6
+carbocycle, and 3- to 6-membered heterocycle, wherein the C3-6 carbocycle and 3- to
+6-membered heterocycle is optionally substituted with one or more substituents
+independently selected from halogen, -OH, amino, -NO2, oxo, -CN, Ci-6 alkyl, Ci-6
+alkoxy, and Ci-6haloalkyl;
+R11 is hydrogen, optionally substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, optionally
+substituted C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, optionally
+substituted phenyl, optionally substituted heteroaryl, optionally substituted -C1-4
+alkylene-C3-8 cycloalkyl, optionally substituted -Ci-4alkylene-C2-7 heterocycloalkyl,
+optionally substituted -C1-4 alkylene-phenyl, or optionally substituted -C1-4 alkyIene-heteroaryl,
+wherein the alkyl, alkenyl, alkynyl, heteroalkyl, alkylene, cycloalkyl,
+heterocycloalkyl, phenyl, or heteroaryl is optionally substituted with one or more
+substituents independently selected from: halogen, -OH, amino, -NO2, oxo, C1-6
+alkoxy, -CN, C1-6 alkyl, and Ci-6haloalkyl;
+each of R12 is independently selected from hydrogen, -NO2, -CN, C1-6 alkyl, C1-6
+aminoalkyl, Ci-6hydroxyalkyl, Ci-6haloalkyl, C1-6 heteroalkyl, C3-6 carbocycle, and
+3- to 6-membered heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered
+heterocycle is optionally substituted with one or more substituents independently
+selected from halogen, -OH, oxo, amino, -NO2, -CN, C1-6 alkyl, C1-6 alkoxy, and C1-6
+haloalkyl;
+B is 6 membered heteroaryl, phenyl, or a phenyl isostere;
+Rb1 is optionally substituted C3-8 cycloalkyl, optionally substituted C2-9 heterocycloalkyl,
+optionally substituted naphthyl, optionally substituted phenyl, optionally substituted
+monocyclic heteroaryl, or optionally substituted bicyclic heteroaryl,
+wherein each of the cycloalkyl, heterocycloalkyl, naphthyl, phenyl or heteroaryl
+is optionally substituted with one or more substituents independently selected from:
+halogen, -NO2, oxo, -CN, optionally substituted C1-6 alkyl, optionally substituted C2-6
+alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl,
+optionally substituted C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, -
+OR11, -SR11, -N(R12)(Ru), -C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -
+C(O)N(R12)(Ru), -N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -
+N(R12)S(O)2(R12)5 -S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Ru), wherein the alkyl,
+alkenyl, alkynyl, heteroalkyl, cycloalkyl, or heterocycloalkyl is optionally substituted
+with one or more substituents independently selected from: halogen, -OH, -NO2,
+amino, -NH(Ci-6 alkyl), -N(Ci-6 alkyl)2, oxo, -CN, C1-3 alkoxyl, C1-3 alkyl and C1-3
+haloalkyl;
+each RBis independently halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally
+substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6
+heteroalkyl, -OR11, -SR11, -N(R12)(Ru), -C(O)R12, -C(O)OR12, -OC(O)R12, -
+OC(O)N(R12)(Ru), -C(O)N(R12)(Ru), -N(R12)C(O)R12 -N(R12)C(O)OR12, -
+N(R12)C(O)N(R12)(Ru), -N(R12)S(O)2(R12)5 -S(O)R125 -S(O)2R12, -S(O)2N(R12)(R11)5
+optionally substituted C3-8 cycloalkyl, optionally substituted C2-9 heterocycloalkyl,
+optionally substituted naphthyl, optionally substituted phenyl, optionally substituted
+monocyclic heteroaryl, or optionally substituted bicyclic heteroaryl,
+wherein the each of the alkyl, alkenyl, alkynyl, heteroalkyl, cycloalkyl,
+heterocycloalkyl, naphthyl, phenyl or heteroaryl is optionally substituted with one or
+more substituents independently selected from: halogen, -OH, -NO2, amino,
+oxo, -CN, C1-3 alkoxyl, C1-3 alkyl and Ci-3haloalkyl; or
+two of Rb on the same atom are taken together with the atom to which they are attached
+to form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-9
+heterocycloalkyl,
+wherein the cycloalkyl or heterocycloalkyl is optionally substituted with one or
+more substituents independently selected from: halogen, -OH, amino, -NO2, oxo, C1-6
+alkoxy, -CN, C1-6 alkyl, Ci-6haloalkyl;
+m is 1, 2, 3, or 4;
+n is O, 1, 2, 3 or 4; and
+p is O or 1.
+[0074] In some embodiments, the compound of Formula (I) is represented by Formula (la):
+Y2-Y1
+Y3-Y4
+Formula (Ia)
+wherein,
+X1 is N or CR1;
+X3 is N or CR3;
+X7 is N or CR7;
+each of R1, R3, and R7 is independently selected from hydrogen, halo, -CN, -OR11, -SR11,
+-N(R12)2, optionally substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl,
+optionally substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl;
+Y1 is N or CRY1;
+Y2 is N or CRy2;
+Y3 is N or CRy3;
+Y4 is N or CRy4;
+each of RY1, Ry2, Ry3 and Ry4 is independently selected from hydrogen, halo, -CN, -
+OR11, -SR11, -N(R12)2, optionally substituted C1-6 alkyl, optionally substituted C1-6
+heteroalkyl, optionally substituted C2-6 alkenyl, and optionally substituted C2-6
+alkynyl;
+each of R8 and R9 is independently selected from hydrogen, halo, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl, optionally substituted
+C2-6 alkenyl, and optionally substituted C2-6 alkynyl; or R8 and R9 taken together form
+an oxo; or R8 and R9 taken together with the carbon to which they are attached form
+an optionally substituted 3-6 membered cycloalkyl or heterocycloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6
+alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted C3-8 cycloalkyl,
+optionally substituted C2-7 heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -
+C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Ru),-
+N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -N(R12)2S(O)2(R12)5 -
+S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Ru);
+R11 is hydrogen, optionally substituted C1-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, optionally
+substituted C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, optionally
+substituted phenyl, optionally substituted heteroaryl, optionally substituted -C1-4
+alkylene-C3-s cycloalkyl, optionally substituted -Ci-4alkylene-C2-7 heterocycloalkyl,
+optionally substituted -C1-4 alkylene-phenyl, or optionally substituted -C1-4 alkyIene-heteroaryl;
+each of R12 is independently selected from hydrogen, halogen, -OH, -NO2, -CN, C1-6
+alkyl, C1-6 aminoalkyl, C1-6 hydroxyalkyl, C1-6 haloalkyl, C1-6 heteroalkyl, C3-6
+carbocycle, and 3- to 6-membered heterocycle, wherein the C3-6 carbocycle and 3- to
+6-membered heterocycle is optionally substituted with one or more substituents
+independently selected from halogen, -OH, oxo, amino, -NO2, -CN, C1-6 alkyl, C1-6
+alkoxy, and C1-6 haloalkyl;
+RB1is optionally substituted C3-8 cycloalkyl, optionally substituted C2-9 heterocycloalkyl,
+optionally substituted naphthyl, optionally substituted phenyl, optionally substituted
+monocyclic heteroaryl, or optionally substituted bicyclic heteroaryl;
+m is 1, 2, 3, or 4; and
+p is O or 1.
+[0075] In some embodiments, the compound of Formula (I) is represented by Formula (Ib), or
+a pharmaceutically acceptable salt or solvate thereof:
+Formula (Ib).
+[0076] In some embodiments of the compounds of Formulas (I), (la), and (lb), each of R12 is
+independently selected from hydrogen, -NO2, CN, C1-6 alkyl, C1-6 aminoalkyl, C1-6
+hydroxyalkyl, C1-6 haloalkyl, C1-6 heteroalkyl, C3-6 carbocycle, and 3- to 6-membered
+heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered heterocycle is optionally
+substituted with one or more substituents independently selected from halogen, -OH, oxo,
+amino, -NO2, CN, C1-6 alkyl, C1-6 alkoxy, and C1-6 haloalkyl. In some embodiments of the
+compounds of Formulas (I), (la), and (lb), each of R12 is independently selected from hydrogen,
+halogen, -OH, -NO2, CN, C1-6 alkyl, C1-6 aminoalkyl, C1-6 hydroxyalkyl, C1-6 haloalkyl, C1-6
+heteroalkyl, C3-6 carbocycle, and 3- to 6-membered heterocycle, wherein the C3-6 carbocycle and
+3- to 6-membered heterocycle is optionally substituted with one or more substituents
+independently selected from halogen, -OH, oxo, amino, -NO2, CN, C1-6 alkyl, C1-6 alkoxy, and
+C1-6 haloalkyl.
+[0077] In some embodiments of the compounds of Formulas (I), (la), and (lb), each of R8 and
+R9 is independently selected from hydrogen, -CN, optionally substituted C1-6 alkyl, optionally
+substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl, and optionally substituted C2-6
+alkynyl; or R8 and R9 taken together form an oxo; or R8 and R9 taken together with the carbon to
+which they are attached form an optionally substituted 3-6 membered cycloalkyl or
+heterocycloalkyl.
+[0078] In some embodiments of the compounds of Formulas (I), (la), and (lb), X1 is N. In
+some embodiments, X1 is CR1. In some embodiments, X3 is N. In some dementsents, X3 is CR3.
+In some embodiments, X7 is N. In some embodiments, X7 is CR7.
+[0079] In some embodiments of the compounds of Formulas (I), (la), and (lb), each of R1, R3,
+and R7 is independently selected from hydrogen, -CN, optionally substituted C1-6 alkyl,
+optionally substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl, and optionally
+substituted C2-6 alkynyl. In some embodiments of the compounds of Formulas (I), (la), and (lb),
+each of R1, R3, and R7 is independently selected from hydrogen and C1-C6 alkyl.
+In one aspect, the disclosure provides a compound represented by Formula (II), or a
+pharmaceutically acceptable salt or solvate thereof:
+Formula (II)
+wherein,
+X1 is N or CR1;
+X2 is N or CR2;
+X3 is N or CR3;
+X5 is N or C;
+X6 is N, NR6, CR6, C(R6)2, S(=0)2, C(=0), or C(=S);
+X7 is N, NR7, O, S, CR7, S(=0)2, C(=0), or C(=S);
+provided that: (i) when X2, X3 and X5 are N, and X6 is C(=0), then X7 is O, S, CR7,
+C(=0), or C(=S), and (ii) when X2, X3 and X5 are N, then at least one of X6 and X7 is
+selected from O, S, S(=0)2, C(=0), or C(=S);
+-----is a single bond or a double bond;
+each of R1, R2, R3, R6, and R7 is independently selected from hydrogen, halo, -CN, -
+OR11, -SR11, -N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted Ci-6
+heteroalkyl, optionally substituted C2-6 alkenyl, and optionally substituted C2-6
+alkynyl;
+each of R8 and R9 is independently selected from hydrogen, -CN, optionally substituted
+Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl, optionally substituted C2-6 alkenyl,
+and optionally substituted C2-6 alkynyl; or R8 and R9 taken together form an oxo; or
+R8 and R9 taken together with the carbon to which they are attached form an
+optionally substituted 3-6 membered cycloalkyl or heterocycloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, -CN, optionally
+substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6
+alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted C3-8 cycloalkyl,
+optionally substituted C2-7 heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -
+C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Ru),-
+N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -N(R12)2S(O)2(R12)5 -
+S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Ru);
+R11 is hydrogen, optionally substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6alkynyl, optionally substituted C1-6 heteroalkyl, optionally
+substituted C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, optionally
+substituted phenyl, optionally substituted heteroaryl, optionally substituted -C1-4
+alkylene-C3-s cycloalkyl, optionally substituted -Ci-4alkylene-C2-7 heterocycloalkyl,
+optionally substituted -C1-4 alkylene-phenyl, or optionally substituted -C1-4 alkyIene-heteroaryl;
+each of R12 is independently selected from hydrogen, -NO2, -CN, C1-6 alkyl, C1-6
+aminoalkyl, Ci-6hydroxyalkyl, Ci-6haloalkyl, and C3-6 carbocycle, 3- to 6-membered
+heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered heterocycle is
+optionally substituted with one or more substituents independently selected from
+halogen, -OH, oxo, amino, -NO2, -CN, C1-6 alkyl, Ci-6alkoxy, and Ci-6haloalkyl;
+B is 6 membered heteroaryl, phenyl or a phenyl isostere;
+Rb1 is halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally substituted C2-6
+alkenyl, optionally substituted C2-6alkynyl, optionally substituted C1-6 heteroalkyl, -
+OR11, -SR11, -N(R12)(Ru), -C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -
+C(O)N(R12)(Ru), -N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -
+N(R12)S(O)2(R12)5 -S(O)R12, -S(O)2R12, -S(O)2N(R12)(Ru), optionally substituted C3-8
+cycloalkyl, optionally substituted C2-9 heterocycloalkyl, optionally substituted
+naphthyl, optionally substituted phenyl, optionally substituted monocyclic heteroaryl,
+or optionally substituted bicyclic heteroaryl;
+each RBis independently halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally
+substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6
+heteroalkyl, -OR11, -SR11, -N(R12)(Ru), -C(O)R12, -C(O)OR12, -OC(O)R12, -
+OC(O)N(R12)(Ru), -C(O)N(R12)(Ru), -N(R12)C(O)R12 -N(R12)C(O)OR12, -
+N(R12)C(O)N(R12)(Ru), -N(R12)S(O)2(R12)5 -S(O)R125 -S(O)2R12, -S(O)2N(R12)(R11)5
+optionally substituted C3-8 cycloalkyl, optionally substituted C2-9 heterocycloalkyl,
+optionally substituted naphthyl, optionally substituted phenyl, optionally substituted
+monocyclic heteroaryl, or optionally substituted bicyclic heteroaryf or
+Rb1 and one of Rb on adjacent atoms are taken together with the atoms to which they are
+attached to form an optionally substituted phenyl, optionally substituted naphthyl,
+optionally substituted monocyclic heteroaryl, optionally substituted bicyclic
+heteroaryl, optionally substituted C3-8 cycloalkyl, or optionally substituted C2-9
+heterocycloalkyl; or
+Rb1 and one of Rb on the same atom are taken together with the atom to which they are
+attached to form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-
+9 heterocycloalkyl; or
+two of Rb on the same atom are taken together with the atom to which they are attached
+to form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-9
+heterocycloalkyl;
+m is O, 1, 2, 3, or 4;
+n is O, 1, 2, 3 or 4; and
+p is O or 1.
+[0080] In some embodiments of Formula (II) or (IF), each of R1, R2, R3, R6, and R7 is
+independently selected from hydrogen, -CN, optionally substituted C1-6 alkyl, optionally
+substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl, and optionally substituted C2-6
+alkynyl. In some embodiments ofFormula (II) or (IF), each of R1, R3, R6, and R7 is
+independently selected from hydrogen and C1-6 alkyl. In some embodiments of Formula (II) or
+(IF), each of R1, R3, R6, and R7 is hydrogen. In some embodiments of Formula (II) or (IF), R6
+(of NR6) is hydrogen, -CN, optionally substituted C1-6 alkyl, optionally substituted C1-6
+heteroalkyl, optionally substituted C2-6 alkenyl, or optionally substituted C2-6 alkynyl. In some
+embodiments of Formula (II) or (IF), X6 is N, NRn6, CR6, C(R6)2, S(=0)2, C(=0), or C(=S),
+wherein Rn6 is hydrogen, -CN, optionally substituted C1-6 alkyl, optionally substituted C1-6
+heteroalkyl, optionally substituted C2-6 alkenyl, or optionally substituted C2-6 alkynyl. In some
+embodiments of Formula (II) or (IF), X6 is NRn6 and Rn6 is hydrogen, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl,
+or optionally substituted C2-6 alkynyl.
+[0081] In some embodiments of Formula (II) or (IF), R7 (of NR7) is hydrogen, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl,
+or optionally substituted C2-6 alkynyl. In some embodiments of Formula (II) or (IF), X7 is N,
+NRn7, O, S, CR7, S(=0)2, C(=0), or C(=S), wherein Rn7 is hydrogen, -CN, optionally substituted
+C1-6 alkyl, optionally substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl, or
+optionally substituted C2-6 alkynyl. In some embodiments of Formula (II) or (IF), X7 is NRn7
+and RN7is hydrogen, -CN, optionally substituted C1-6 alkyl, optionally substituted C1-6
+heteroalkyl, optionally substituted C2-6 alkenyl, or optionally substituted C2-6 alkynyl.
+[0082] In some embodiments of Formula (II) or (IF), each of R12 is independently selected
+from hydrogen, -NO2, CN, C1-6 alkyl, C1-6 aminoalkyl, C1-6 hydroxyalkyl, C1-6 haloalkyl, C1-6
+heteroalkyl, C3-6 carbocycle, and 3- to 6-membered heterocycle, wherein the C3-6 carbocycle and
+3- to 6-membered heterocycle is optionally substituted with one or more substituents
+independently selected from halogen, -OH, oxo, amino, -NO2, CN, C1-6 alkyl, C1-6 alkoxy, and
+C1-6 haloalkyl. In some embodiments of Formula (II) or (IF), each of R12 is independently
+selected from hydrogen, halogen, -OH, -NO2, CN, C1-6 alkyl, C1-6 aminoalkyl, C1-6
+hydroxyalkyl, C1-6 haloalkyl, C1-6 heteroalkyl, C3-6 carbocycle, and 3- to 6-membered
+heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered heterocycle is optionally
+substituted with one or more substituents independently selected from halogen, -OH, oxo,
+amino, -NO2, CN, C1-6 alkyl, C1-6 alkoxy, and C1-6 haloalkyl.
+[0083] In some embodiments of the compounds of Formulas (II) or (IF), each of R8 and R9 is
+independently selected from hydrogen, -CN, optionally substituted C1-6 alkyl, optionally
+substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl, and optionally substituted C2-6
+alkynyl; or R8 and R9 taken together form an oxo; or R8 and R9 taken together with the carbon to
+which they are attached form an optionally substituted 3-6 membered cycloalkyl or
+heterocycloalkyl.
+[0084] In some embodiments of the compounds of Formulas (II) or (IF), X2 is N.
+[0085] In some embodiments, a compound ofFormula (II) has a structure of Formula (IF),
+Formula (IF).
+[0086] In some embodiments of Formula (IF), X5 is N.
+[0087] In one aspect, the disclosure provides a compound represented by Formula (IF), or a
+pharmaceutically acceptable salt or solvate thereof:
+Formula (IF)
+wherein,
+X1 is N or CR1;
+X2 is N or CR2;
+X3 is N or CR3;
+X5 is N;
+X6 is N, NRn6, CR6, C(R6)2, S(=0)2, C(=0), or C(=S);
+X7 is N, NRn7, O, S, CR7, S(=0)2, C(=0), or C(=S);
+provided that: (i) when X2, X3 and X5 are N, and X6 is C(=0), then X7 is O, S, CR7, C(=0), or
+C(=S), and (ii) when X2, X3 and X5 are N, then at least one of X6 and X7 is selected from
+0,S,S(=0)2, C(=0), or C(=S);
+-----is a single bond or a double bond;
+each of R1, R2, R3, R6, and R7 is independently selected from hydrogen, halo, -CN, -OR11, -SR11,
+-N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl,
+optionally substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl;
+each of Rn6 and Rn7 is independently selected from hydrogen, -CN, optionally substituted Ci-6
+alkyl, optionally substituted Ci-6 heteroalkyl, optionally substituted C2-6 alkenyl, and
+optionally substituted C2-6 alkynyl;
+each of R8 and R9 is independently selected from hydrogen, -CN, optionally substituted Ci-6
+alkyl, optionally substituted Ci-6 heteroalkyl, optionally substituted C2-6 alkenyl, and
+optionally substituted C2-6 alkynyl; or R8 and R9 taken together form an oxo; or R8 and R9
+taken together with the carbon to which they are attached form an optionally substituted
+3-6 membered cycloalkyl or heterocycloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, -CN, optionally substituted Ci-6
+alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl, optionally
+substituted Ci-6 heteroalkyl, optionally substituted C3-8 cycloalkyl, optionally substituted
+C2-T heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -C(O)R12, -C(O)OR12, -OC(O)R12, -
+OC(O)N(R12)(Ru), -C(O)N(R12)(Ru), -N(R12)C(O)R12 -N(R12)C(O)OR12, -
+N(R12)C(O)N(R12)(Ru), -N(R12)2S(O)2(R12)5 -S(O)R12, -S(O)2R12, and -
+S(O)2N(R12)(Ru);
+R11 is hydrogen, optionally substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl, optionally
+substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted C3-
+8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, optionally substituted phenyl,
+optionally substituted heteroaryl, optionally substituted -Ci-4alkylene-C3-8 cycloalkyl,
+optionally substituted -C14 alkylene-C2-7 heterocycloalkyl, optionally substituted -C1-4
+alkylene-phenyl, or optionally substituted -Ci-4alkylene-heteroaryl;
+each of R12 is independently selected from -NO2, -CN, Ci-6 alkyl, Ci-6aminoalkyl, Ci-6
+hydroxyalkyl, Ci-6haloalkyl, and C3-6 carbocycle, 3- to 6-membered heterocycle, wherein
+the C3-6 carbocycle and 3- to 6-membered heterocycle is optionally substituted with one
+or more substituents independently selected from halogen, -OH, oxo, amino, -NO2, -CN,
+C1-6 alkyl, Ci-6alkoxy, and Ci-6haloalkyl;
+B is 6 membered heteroaryl, phenyl or a phenyl isostere;
+Rb1 is halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6alkynyl, optionally substituted C1-6 heteroalkyl, -OR11, -SR11, -
+N(R12)(Ru), -C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Ru)5-
+N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -N(R12)S(O)2(R12)5 -
+S(O)R12, -S(O)2R125-S(O)2N(R12)(Ru), optionally substituted C3-8 cycloalkyl, optionally
+substituted C2-9 heterocycloalkyl, optionally substituted naphthyl, optionally substituted
+phenyl, optionally substituted monocyclic heteroaryl, or optionally substituted bicyclic
+heteroaryl;
+each RBis independently halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally
+substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6
+heteroalkyl, -OR11, -SR11, -N(R12)(R11)5 -C(O)R125 -C(O)OR125 -OC(O)R125 -
+OC(O)N(R12)(R11)5 -C(O)N(R12)(R11)5 -N(R12)C(O)R12 -N(R12)C(O)OR125 -
+N(R12)C(O)N(R12)(R11)5 -N(R12)S(O)2(R12)5 -S(O)R125 -S(O)2R125 -S(O)2N(R12)(R11)5
+optionally substituted C3-8 cycloalkyl, optionally substituted C2-9 heterocycloalkyl,
+optionally substituted naphthyl, optionally substituted phenyl, optionally substituted
+monocyclic heteroaryl, or optionally substituted bicyclic heteroaryl· or
+Rb1 and one of Rb on adjacent atoms are taken together with the atoms to which they are
+attached to form an optionally substituted phenyl, optionally substituted naphthyl,
+optionally substituted monocyclic heteroaryl, optionally substituted bicyclic heteroaryl,
+optionally substituted C3-8 cycloalkyl, or optionally substituted C2-9 heterocycloalkyl; or
+Rb1 and one of Rb on the same atom are taken together with the atom to which they are attached
+to form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-9
+heterocycloalkyl; or
+two of Rb on the same atom are taken together with the atom to which they are attached to form
+an optionally substituted C3-8 cycloalkyl or optionally substituted C2-9 heterocycloalkyl;
+m is 1, 2, 3, or 4;
+n is O, 1, 2, 3, or 4; and
+p is O or 1.
+[0088] In some embodiments of Formula (II) and Formula (IF),
+X1 is N or CR1;
+X2 is N or CR2;
+X3 is N or CR3;
+X5 is N;
+X6 is N, NR6, CR6, S(=0)2, C(=0), or C(=S);
+X7 is N, NR7, O, S, CR7, S(=0)2, C(=0), or C(=S);
+provided that: (i) when X2, X3 and X5 are N, and X6 is C(=0), then X7 is O, S, CR7,
+C(=0), or C(=S), and (ii) when X2, X3 and X5 are N, then at least one of X6 and X7 is selected
+from O, S, S(=0)2, C(=0), or C(=S);
+-----is a single bond or a double bond;
+each of R1, R2, R3, R6, and R7 is independently selected from hydrogen, halo, -CN, -
+OR11, -SR11, -N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted C1-6 heteroalkyl,
+optionally substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl,
+wherein the alkyl, heteroalkyl, alkenyl, or alkynyl is optionally substituted with one or
+more substituents independently selected from: halogen, amino, oxo, -OH, -NO2, -CN, and C1-3
+alkoxyl;
+each of R8 and R9 is independently selected from hydrogen, halo, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl,
+and optionally substituted C2-6 alkynyl; or R8 and R9 taken together form an oxo; or R8 and R9
+taken together with the carbon to which they are attached form an optionally substituted 3-6
+membered cycloalkyl or heterocycloalkyl,
+Wherein the alkyl, alkenyl, alkynyl, cycloalkyl or heterocycloalkyl is optionally
+substituted with one or more substituents independently selected from: halogen, amino, -OH, -
+NO2, oxo, -CN, C1-3 alkoxyl, C1-3 alkyl and Ci-3haloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl,
+optionally substituted C1-6 heteroalkyl, optionally substituted C3-8 cycloalkyl, optionally
+substituted C2-7 heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -C(O)R12, -C(O)OR12, -OC(O)R12,
+-OC(O)N(R12)(Ru), -C(O)N(R12)(Ru), -N(R12)C(O)R12 -N(R12)C(O)OR12, -
+N(R12)C(O)N(R12)(Ru), -N(R12)2S(O)2(R12)5 -S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Ru),
+wherein the alkyl, alkenyl, alkynyl, heteroalkyl, cycloalkyl, or heterocycloalkyl is
+optionally substituted with one or more substituents independently selected from: halogen, -OH,
+-NO2, oxo, amino, -CN, C1-6 alkoxyl, C1-6 alkyl, Ci-6haloalkyl, C3-6 carbocycle, and 3- to 6-
+membered heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered heterocycle is
+optionally substituted with one or more substituents independently selected from halogen, -OH,
+amino, -NO2, oxo, -CN, C1-6 alkyl, C1-6 alkoxy, and Ci-6haloalkyl;
+R11 is hydrogen, optionally substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted
+C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, optionally substituted phenyl,
+optionally substituted heteroaryl, optionally substituted -C1-4 alkylene-C3-8 cycloalkyl, optionally
+substituted -Ci-4alkylene-C2-7 heterocycloalkyl, optionally substituted -Ci-4alkylene-phenyl, or
+optionally substituted -Ci-4alkylene-heteroaryl,
+wherein the alkyl, alkenyl, alkynyl, heteroalkyl, alkylene, cycloalkyl, heterocycloalkyl,
+phenyl, or 5 or 6 membered heteroaryl is optionally substituted with one or more substituents
+independently selected from: halogen, -OH, amino, -NO2, oxo, Ci-6alkoxy, -CN, C1-6 alkyl, C1-6
+haloalkyl;
+each of R12 is independently selected from hydrogen, -NO2, -CN, C1-6 alkyl, C1-6
+aminoalkyl, Ci-6hydroxyalkyl, C1-6haloalkyl, and C3-6 carbocycle, 3- to 6-membered
+heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered heterocycle is optionally
+substituted with one or more substituents independently selected from halogen, -OH, oxo,
+amino, -NO2, -CN, C1-6 alkyl, Ci-6alkoxy, and C1-6haloalkyl;
+B is 6 membered heteroaryl, phenyl or a phenyl isostere;
+Rb1 is halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally substituted C2-6
+alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, -OR11, -SR11,
+-N(R12)(Rn), -C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Rn), -C(O)N(R12)(Rn),-
+N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Rn), -N(R12)S(O)2(R12)5 -S(O)R12, -
+S(O)2R12, -S(O)2N(R12)(Rn), optionally substituted C3-8 cycloalkyl, optionally substituted C2-9
+heterocycloalkyl, optionally substituted naphthyl, optionally substituted phenyl, optionally
+substituted monocyclic heteroaryl, or optionally substituted bicyclic heteroaryl,
+wherein each of the alkyl, alkenyl, alkynyl, heteroalkyl, cycloalkyl, heterocycloalkyl,
+naphthyl, phenyl or heteroaryl is optionally substituted with one or more substituents
+independently selected from: halogen, -NO2, oxo, -CN, optionally substituted C1-6 alkyl,
+optionally substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6
+heteroalkyl, optionally substituted C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, -
+OR11, -SR11, -N(R12)(Rn), -C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Rn), -
+C(O)N(R12)(Rn), -N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Rn), -
+N(R12)S(O)2(R12)5 -S(O)R12, -S(O)2R12, and -S(O)2N(R12)(R11)5 wherein the alkyl, alkenyl,
+alkynyl, heteroalkyl, cycloalkyl, or heterocycloalkyl is optionally substituted with one or more
+substituents independently selected from: halogen, -OH, -NO2, amino, oxo, -CN, C1-3 alkoxyl,
+C1-3 alkyl and C1-3 haloalkyl;
+each RBis independently halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally
+substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6
+heteroalkyl, -OR11, -SR11, -N(R12)(Rn), -C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Rn),
+-C(O)N(R12)(Rn), -N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Rn), -
+N(R12)S(O)2(R12)5 -S(O)R12, -S(O)2R12, -S(O)2N(R12)(Rn), optionally substituted C3-8 cycloalkyl,
+optionally substituted C2-9 heterocycloalkyl, optionally substituted naphthyl, optionally
+substituted phenyl, optionally substituted monocyclic heteroaryl, or optionally substituted
+bicyclic heteroaryl,
+wherein each of the alkyl, alkenyl, alkynyl, heteroalkyl, cycloalkyl, heterocycloalkyl,
+naphthyl, phenyl or heteroaryl is optionally substituted with one or more substituents
+independently selected from: halogen, -OH, -NO2, amino, oxo, -CN, C1-3 alkoxyl, C1-3 alkyl and
+Ci-3haloalkyl; or
+Rb1 and one of Rb on adjacent atoms are taken together with the atoms to which they are
+attached to form an optionally substituted phenyl, optionally substituted naphthyl, optionally
+substituted monocyclic heteroaryl, optionally substituted bicyclic heteroaryl, optionally
+substituted C3-8 cycloalkyl, or optionally substituted C2-9 heterocycloalkyl,
+wherein the phenyl, naphthyl, heteroaryl, cycloalkyl, or heterocycloalkyl is optionally
+substituted with one or more substituents independently selected from: halogen, -OH, amino, -
+NO2, oxo, Ci-6alkoxy, -CN, C1-6 alkyl, Ci-6haloalkyl; or
+Rb1 and one of Rb on the same atom are taken together with the atom to which they are
+attached to form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-9
+heterocycloalkyl,
+wherein the cycloalkyl or heterocycloalkyl is optionally substituted with one or more
+substituents independently selected from: halogen, -OH, amino, -NO2, oxo, Ci-6alkoxy, -CN, Ci-6 alkyl, Ci-6haloalkyl; or
+two of Rb on the same atom are taken together with the atom to which they are attached
+to form an optionally substituted C3-8 cycloalkyl or optionally substituted C2-9 heterocycloalkyl,
+wherein the cycloalkyl or heterocycloalkyl is optionally substituted with one or more
+substituents independently selected from: halogen, -OH, amino, -NO2, oxo, Ci-6alkoxy, -CN, Ci-6 alkyl, Ci-6haloalkyl;
+m is O, 1, 2, 3, or 4;
+n is O, 1, 2, 3 or 4; and
+p is O or 1.
+[0089] In some embodiments of Formula (II) and (IF), X6 is NRn6 and Rn6 is hydrogen, -CN,
+optionally substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl, optionally substituted
+C2-6 alkenyl, or optionally substituted C2-6 alkynyl. In some embodiments of Formula (II) and
+(IF), X7 is NRn7 and Rn7 is hydrogen, -CN, optionally substituted C1-6 alkyl, optionally
+substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl, or optionally substituted C2-6
+alkynyl.
+[0090] In some embodiments of Formula (II) and (IF), each of R12 is independently selected
+from hydrogen, halogen, OH, -NO2, -CN, C1-6 alkyl, C1-6 aminoalkyl, Ci-6hydroxyalkyl, C1-6
+haloalkyl, and C3-6 carbocycle, 3- to 6-membered heterocycle, wherein the C3-6 carbocycle and -
+ίο 6-membered heterocycle is optionally substituted with one or more substituents independently
+selected from halogen, -OH, oxo, amino, -NO2, -CN, C1-6 alkyl, Ci-6alkoxy, and C1-6 haloalkyl
+[0091] In some embodiments, at least two of X1, X2, X3 is N. In some embodiments, at least
+one of X6 or X7 is N.
+[0092] In some embodiments, when X2 is N and X5 is N, and each of R1, R3, R6, and R7 is
+independently hydrogen or C1-C6 alkyl.
+[0093] In some embodiments of Formulas (I), (la), (lb), (II) or (IF)
+rB1
+Rb)
+'n ;
+IS
+Y2-Y1
+l~i /V-rbi
+γ3__γ4
+Y1 is N or CRY1;
+Y2 is N or CRy2;
+Y3 is N or CRy3;
+Y4 is N or CRy4; and
+each of RY1, Ry2, Ry3 and Ry4 is independently selected from hydrogen, halo, -CN, -OR11, -
+SR11, -N(R12)2, optionally substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl,
+optionally substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl.
+[0094] In some embodiments of Formulas (I), (la), (lb), (II) or (IF), X1 is N. In some
+embodiments, X2 is N. In some embodiments, X3 is N. In some embodiments, X5 is N. In some
+embodiments, X6 is N. In some embodiments, X7 is N.
+[0095] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(Ha):
+Rb)
+'I
+Formula (IIa)
+[0096] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(IIa-1):
+Y2=Y1
+R9 Y3 —γ4
+Formula (IIa-I)
+wherein,
+X1 is N or CR1;
+X2 is N or CR2;
+X3 is N or CR3;
+X7 is NR7, O, S, S(=0)2, C(=0), or C(=S);
+each of R1, R2, R3, and R7 is independently selected from hydrogen, halo, -CN, -OR11, -
+SR11, -N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted Ci-6
+heteroalkyl, optionally substituted C2-6 alkenyl, and optionally substituted C2-6
+alkynyl;
+Y1 is N or CRY1;
+Y2 is N or CRy2;
+Y3 is N or CRy3;
+Y4 is N or CRy4;
+each of RY1, Ry2, Ry3 and Ry4 is independently selected from hydrogen, halo, -CN, -
+OR11, -SR11, -N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted Ci-6
+heteroalkyl, optionally substituted C2-6 alkenyl, and optionally substituted C2-6
+alkynyl;
+each of R8 and R9 is independently selected from hydrogen, halo, -CN, optionally
+substituted Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl, optionally substituted
+C2-6 alkenyl, and optionally substituted C2-6 alkynyl; or R8 and R9 taken together form
+an oxo; or R8 and R9 taken together with the carbon to which they are attached form
+an optionally substituted 3-6 membered cycloalkyl or heterocycloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6
+alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted C3-8 cycloalkyl,
+optionally substituted C2-7 heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -
+C(O)R12, -C(O)OR12, -OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Ru),-
+N(R12)C(O)R12 -N(R12)C(O)OR12, -N(R12)C(O)N(R12)(Ru), -N(R12)2S(O)2(R12)5 -
+S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Ru);
+R11 is hydrogen, optionally substituted C1-6 alkyl, optionally substituted C2-6
+alkenyl,optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl,
+optionally substituted C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl,
+optionally substituted phenyl, optionally substituted heteroaryl, optionally substituted
+-C1-4 alkylene-C3-s cycloalkyl, optionally substituted -C1-4 alkylene-C2-7
+heterocycloalkyl, optionally substituted -Ci-4alkylene-phenyl, or optionally
+substituted -C1-4 alkylene-heteroaryl;
+each of R12 is independently selected from hydrogen, -NO2, -CN, C1-6 alkyl, C1-6
+aminoalkyl, Ci-6hydroxyalkyl, Ci-6haloalkyl, and C3-6 carbocycle, 3- to 6-membered
+heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered heterocycle is
+optionally substituted with one or more substituents independently selected from
+halogen, -OH, oxo, amino, -NO2, -CN, C1-6 alkyl, Ci-6alkoxy, and Ci-6haloalkyl;
+RB1is optionally substituted C3-8 cycloalkyl, optionally substituted C2-9 heterocycloalkyl,
+optionally substituted naphthyl, optionally substituted phenyl, optionally substituted
+monocyclic heteroaryl, or optionally substituted bicyclic heteroaryl;
+m is 1, 2, 3, or 4; and
+p is O or 1.
+[0097] In some embodiments of Formula (IIa-I) and (IF), X7 is NRn7 and Rn7 is hydrogen, -
+CN, optionally substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl, optionally
+substituted C2-6 alkenyl, or optionally substituted C2-6 alkynyl.
+[0098] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(Da-la):
+I
+Y2=Y1
+N
+R9 Y3 —Y4
+Formula (Ila-la).
+[0099] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(IIb):
+Formula (IIb).
+[0100] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(IIb-1):
+R9 Y3-Y4
+Formula (IIb-I)
+wherein,
+X1 is N or CR1;
+X2 is N or CR2;
+X3 is N or CR3;
+provided that at least one of X1, X2, X3 is N;
+each of R1, R2, and R3 is independently selected from hydrogen, halo, -CN, -OR11, -
+SR11, -N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted Ci-6
+heteroalkyl, optionally substituted C2-6 alkenyl, and optionally substituted C2-6
+alkynyl;
+Y1 is N or CRY1;
+Y2 is N or CRy2;
+Y3 is N or CRy3;
+Y4 is N or CRy4;
+each of RY1, Ry2, Ry3 and Ry4 is independently selected from hydrogen, halo, -CN, -
+OR11, -SR11, -N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted Ci-6
+heteroalkyl, optionally substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl;
+each of R8 and R9 is independently selected from hydrogen, halo, -CN, optionally
+substituted Ci-6 alkyl, optionally substituted Ci-6 heteroalkyl, optionally substituted C2-6
+alkenyl, and optionally substituted C2-6 alkynyl; or R8 and R9 taken together form an oxo; or
+R8 and R9 taken together with the carbon to which they are attached form an optionally
+substituted 3-6 membered cycloalkyl or heterocycloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, -CN, optionally
+substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl,
+optionally substituted C1-6 heteroalkyl, optionally substituted C3-8 cycloalkyl, optionally
+substituted C2-7 heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -C(O)R12, -C(O)OR12, -
+OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Rll)5-N(R12)C(O)R12 -N(R12)C(O)OR12,-
+N(R12)C(O)N(R12)(Ru), -N(R12)2S(O)2(R12)5 -S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Ru);
+R11 is hydrogen, optionally substituted Ci-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, optionally
+substituted C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, optionally
+substituted phenyl, optionally substituted heteroaryl, optionally substituted -Ci-4alkylene-C3-
+8 cycloalkyl, optionally substituted -Ci-4alkylene-C2-7 heterocycloalkyl, optionally
+substituted -Ci-4alkylene-phenyl, or optionally substituted -Ci-4alkylene-heteroaryl;
+each of R12 is independently selected from hydrogen, -NO2, -CN, Ci-6 alkyl, Ci-6
+aminoalkyl, Ci-6hydroxyalkyl, Ci-6haloalkyl, and C3-6 carbocycle, 3- to 6-membered
+heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered heterocycle is optionally
+substituted with one or more substituents independently selected from halogen, -OH, oxo,
+amino, -NO2, -CN, Ci-6 alkyl, Ci-6alkoxy, and Ci-6haloalkyl;
+Rb1 is halo, -CN, -NO2, optionally substituted C1-6 alkyl, optionally substituted C2-6
+alkenyl, optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, -OR11, -
+SR11, -N(R12)(R11)5 -C(O)R125 -C(O)OR125 -OC(O)R125 -OC(O)N(R12)(Ru)5 -
+C(O)N(R12)(R11)5 -N(R12)C(O)R12 -N(R12)C(O)OR125 -N(R12)C(O)N(R12)(Ru)5 -
+N(R12)S(O)2(R12)5 -S(O)R125 -S(O)2R125 -S(O)2N(R12)(R11)5 optionally substituted C3-8
+cycloalkyl, optionally substituted C2-9 heterocycloalkyl, optionally substituted naphthyl,
+optionally substituted phenyl, optionally substituted monocyclic heteroaryl, or optionally
+substituted bicyclic heteroaryl;
+m is 1, 2, 3, or 4; and
+p is O or 1.
+[0101] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(IIb-Ia)
+Formula (Db-la).
+[0102] In some embodiments, the compound of Formula (II) has a structure of Formula (lie):
+R1
+Formula (lie).
+[0103] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(He’):
+R1
+Formula (He’).
+[0104] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(IIc-1):
+R1 R7
+γ3__γ4
+Formula (lie-1),
+wherein,
+each of R1, R3, and R7 is independently selected from hydrogen, halo, -CN, -OR11, -
+SR11, -N(R12)2, optionally substituted Ci-6 alkyl, optionally substituted C1-6heteroalkyl,
+optionally substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl;
+Y1 is N or CRY1;
+Y2 is N or CRy2;
+Y3 is N or CRy3;
+Y4 is N or CRy4;
+each of RY1, Ry2, Ry3 and Ry4 is independently selected from hydrogen, halo, -CN, -
+OR11, -SR11, -N(R12)2, optionally substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl,
+optionally substituted C2-6 alkenyl, and optionally substituted C2-6 alkynyl;
+each of R8 and R9 is independently selected from hydrogen,, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C1-6 heteroalkyl, optionally substituted C2-6 alkenyl,
+and optionally substituted C2-6 alkynyl; or R8 and R9 taken together form an oxo; or R8 and R9
+taken together with the carbon to which they are attached form an optionally substituted 3-6
+membered cycloalkyl or heterocycloalkyl;
+ring A is phenyl, naphthyl, monocyclic heteroaryl, or bicyclic heteroaryl;
+each of Ra is independently selected from halogen, -NO2, oxo, -CN, optionally
+substituted C1-6 alkyl, optionally substituted C2-6 alkenyl, optionally substituted C2-6 alkynyl,
+optionally substituted C1-6 heteroalkyl, optionally substituted C3-8 cycloalkyl, optionally
+substituted C2-7 heterocycloalkyl, -OR11, -SR11, -N(R12)(Ru), -C(O)R12, -C(O)OR12, -
+OC(O)R12, -OC(O)N(R12)(Ru), -C(O)N(R12)(Rll)5-N(R12)C(O)R12 -N(R12)C(O)OR12,-
+N(R12)C(O)N(R12)(Ru), -N(R12)2S(O)2(R12)5 -S(O)R12, -S(O)2R12, and -S(O)2N(R12)(Ru);
+R11 is hydrogen, optionally substituted C1-6 alkyl, optionally substituted C2-6 alkenyl,
+optionally substituted C2-6 alkynyl, optionally substituted C1-6 heteroalkyl, optionally substituted
+C3-8 cycloalkyl, optionally substituted C2-7 heterocycloalkyl, optionally substituted phenyl,
+optionally substituted heteroaryl, optionally substituted -C1-4 alkylene-C3-8 cycloalkyl,
+optionally substituted -Ci-4alkylene-C2-7 heterocycloalkyl, optionally substituted -C1-4 alkyIene-phenyl, or optionally substituted -Ci-4alkylene-heteroaryl;
+each of R12 is independently selected from hydrogen, -NO2, -CN, C1-6 alkyl, C1-6
+aminoalkyl, Ci-6hydroxyalkyl, Ci-6haloalkyl, and C3-6 carbocycle, 3- to 6-membered
+heterocycle, wherein the C3-6 carbocycle and 3- to 6-membered heterocycle is optionally
+substituted with one or more substituents independently selected from halogen, -OH, oxo,
+amino, -NO2, -CN, C1-6 alkyl, Ci-6alkoxy, and Ci-6haloalkyl;
+Rb1 is optionally substituted C3-8 cycloalkyl, optionally substituted C2-9
+heterocycloalkyl, optionally substituted naphthyl, optionally substituted phenyl, optionally
+substituted monocyclic heteroaryl, or optionally substituted bicyclic heteroaryl;
+m is 1, 2, 3, or 4; and
+p is O or 1.
+[0105] In some embodiments, the compound of Formula (II) has a structure of Formula (IId):
+Formula (IId).
+[0106] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(Hd’):
+Formula (lid’).
+[0107] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(IId-1):
+Formula (IId-1).
+[0108] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(He):
+O
+Formula (He).
+[0109] In some embodiments, the compound of Formula (II) has a structure of Formula (Ilf):
+I
+Formula (Ilf).
+[0110] In some embodiments, the compound of Formula (II) or (IF) has a structure of Formula
+(Hg):
+Formula (Hg).
+[0111] In some embodiments of Formulas (I), (la), (lb), (II), (IF), (He’), (Hd’), (IIa), (IIa-1),
+(Da-la), (IIb), (Db-I), (Db-la), (lie), (IIc-1), (lid), (IId-1), (He), (Ilf), or (Hg), ring A is phenyl.
+In some embodiments,
+(raF-O^X
+IS , or
+In some embodiments, ring A is naphthyl. In some embodiments, ring A is 5 or 6 membered
+monocyclic heteroaryl. In some embodiments, ring A is pyridine, pyrimidine, pyrazine,
+pyridazine, triazine, imidazole, pyrazole, triazole, oxazole, isoxazole, or thiophene. In some
+embodiments, ring A is a 6 membered monocyclic heteroaryl containing 1-3 heteroatoms. In
+some embodiments, ring A is pyridine. In some embodiments, ring A is pyrimidine. In some
+Fr Fr Rp
+embodiments,
+N.

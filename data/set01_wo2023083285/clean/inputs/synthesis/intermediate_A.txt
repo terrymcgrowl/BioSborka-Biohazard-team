@@ -1,0 +1,13 @@
+Intermediate A
+
+4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-chloro-6-methoxypyrimidine (150.00 g, 1.04 mol) in dioxane (1500 mL) and fhO (300 mL) were added cyclopropylboronic acid (178.27 g, 2.08 mol), K2CO3 (286.82 g, 2.08 mol) and Pd(dppf)Cl2 (75.92 g, 0.10 mol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with water (500 mL) and extracted with EtOAc (400 mL x 3). The combined organic layers were washed with brine (500 mL), dried over Na2S04, filtered and concentrated. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 20/1 to afford desired product (82.10 g, 0.55 mol, 53 %) as a yellow oil. LCMS: Retention time: 1.157min, (M+H)+ =151.1, method A.
+
+5-bromo-4-cyclopropyl-6-methoxypyrimidine
+
+To a solution of 4-cyclopropyl-6-methoxypyrimidine (82.00 g, 546.01 mmol) in EtOH (900 mL) was added Br2 (30.85 mL, 600.61 mmol) at 0 0C. The reaction mixture was stirred at room temperature for 16 h. The suspension was filtered and washed with MeOH (200 mL). The solid was dried to afford desired product (99.70 g, 435.22 mmol, 80%) as a white solid. LCMS: Retention time: 1.707min, (M+H)+ =229.1, method A.
+
+4-cyclopropyl-6-methoxy-5-(4,4,5,5-tetramethyl-1,3,2-dioxaborolan-2-yl)pyrimidine
+
+To a solution of 5-bromo-4-cyclopropyl-6-methoxypyrimidine (50.00 g, 218.26 mmol) in DMSO (500 mL) were added 4,4,5,5-tetramethyl-2-(tetramethyl-1,3,2-dioxaborolan-2-yl)-1,3,2-dioxaborolane (110.88 g, 436.53 mmol), KOAc (64.26 g, 654.79 mmol) and Pd(dppf)Cl2 (15.97 g, 21.83 mmol). The mixture was stirred at 100 0C for 16 h under Ar atmosphere. Then the mixture was diluted with 600 mL of water and extracted with EtOAc (500 mL x 3). The combined organic layers were washed with brine (200 mL x 3), dried over Na2S04, filtered and concentrated under vacuum. The residue was purified by column chromatography on silica gel eluted with PE/EtOAc = 10:1 to afford desired product (28.00 g, 101.40 mmol, 46%) as a white solid. LCMS: Retention time: 1.627min, (M+H)+ =277.2, method A. 1H NMR (400 MHz, DMSO-J6) : = 8.59 (s, 1 H), 3.86 (s, 3 H), 2.05- 2.02 (m, 1H), 1.32 (s, 12 H), 1.04- 1.00 (m, 4 H).
