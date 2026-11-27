@@ -6,27 +6,6 @@
   "ocr_name_tokens_fixed": 125,
   "issues": [
     {
-      "severity": "warning",
-      "code": "ambiguous_single_value",
-      "example": "12",
-      "value": "B",
-      "message": "row 12 has 1 value(s) for 2 assay columns; the OCR text does not say which column; left empty - check the original table or use --single-value-column"
-    },
-    {
-      "severity": "warning",
-      "code": "ambiguous_single_value",
-      "example": "4",
-      "value": "C",
-      "message": "row 4 has 1 value(s) for 2 assay columns; the OCR text does not say which column; left empty - check the original table or use --single-value-column"
-    },
-    {
-      "severity": "warning",
-      "code": "ambiguous_single_value",
-      "example": "6",
-      "value": "D",
-      "message": "row 6 has 1 value(s) for 2 assay columns; the OCR text does not say which column; left empty - check the original table or use --single-value-column"
-    },
-    {
       "severity": "info",
       "code": "assay_names_derived",
       "message": "assay names read from OCR header: ['USP1', 'MDA-MB-436']; verify or use --assay-names"

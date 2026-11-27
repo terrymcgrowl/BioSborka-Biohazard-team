@@ -36,7 +36,7 @@
       "MDA-MB-436": "C"
     },
     "4": {
-      "USP1": null,
+      "USP1": "C",
       "MDA-MB-436": null
     },
     "5": {
@@ -44,7 +44,7 @@
       "MDA-MB-436": "D"
     },
     "6": {
-      "USP1": null,
+      "USP1": "D",
       "MDA-MB-436": null
     },
     "7": {
@@ -68,7 +68,7 @@
       "MDA-MB-436": "A"
     },
     "12": {
-      "USP1": null,
+      "USP1": "B",
       "MDA-MB-436": null
     }
   },
