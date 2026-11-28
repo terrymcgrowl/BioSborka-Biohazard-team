@@ -1,0 +1,1 @@
+"""patentgen.registry package."""

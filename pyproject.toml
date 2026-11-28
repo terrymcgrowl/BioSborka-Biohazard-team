@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patentgen"
+version = "0.1.0"
+description = "Draft international patent application generator for bioactive small molecules"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+    "jsonschema>=4",
+    "pandas",
+    "rdkit",
+    "python-docx",
+    "openpyxl",
+    "rapidfuzz",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "scikit-learn", "matplotlib", "streamlit"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
