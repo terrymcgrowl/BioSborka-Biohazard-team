@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: patentgen
+Version: 0.1.0
+Summary: Draft international patent application generator for bioactive small molecules
+Requires-Python: >=3.11
+Requires-Dist: pydantic>=2
+Requires-Dist: jsonschema>=4
+Requires-Dist: pandas
+Requires-Dist: rdkit
+Requires-Dist: python-docx
+Requires-Dist: openpyxl
+Requires-Dist: rapidfuzz
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: scikit-learn; extra == "dev"
+Requires-Dist: matplotlib; extra == "dev"
+Requires-Dist: streamlit; extra == "dev"
+Requires-Dist: beautifulsoup4; extra == "dev"
+Requires-Dist: lxml; extra == "dev"
+Provides-Extra: opsin
+Requires-Dist: py2opsin; extra == "opsin"

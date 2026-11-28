@@ -87,3 +87,25 @@ complete_json('give n', {'type':'object','properties':{'n':{'type':'integer'}},'
 ```
 
 Known limitations: stdlib HTTP only (no streaming, no backoff on 429); no cache expiry (delete `.cache/` to refresh). Python 3.11+ required by pyproject (tested on 3.12).
+
+
+## patentgen.ingest (A2, готово)
+```
+ingest_folder(root, *, llm: LLMClient | None = None) -> IngestResult      # обходит папку; 'gold' никогда не читается
+IngestResult: compounds, sdf_records, syntheses, protocols, results, issues, tables, files; .to_draft() -> PatentDraft
+read_sdf(path, *, root=None) -> (list[SdfRecord], list[ValidationIssue])
+read_table_file(path, *, root=None, llm=None) -> (list[AssayResult], list[ValidationIssue], list[TableReport])
+read_text_file(path, *, kind='synthesis'|'protocol'|None, root=None, llm=None, header_re=None)
+    -> (list[SynthesisRecord], list[AssayProtocol], list[ValidationIssue])
+parse_value(cell, default_unit=None, decimal_comma=False) -> ParsedValue   # patentgen.ingest.values
+classify_text(text) -> 'synthesis' | 'protocol' | 'unknown'
+```
+Что ингест гарантирует (A3, A4, A5 на это опираются):
+- **Ссылки на соединения не нормализуются.** В `SynthesisRecord`/`AssayResult` стоит `compound_ref` ровно как в источнике («CPD-007», «Example 12», «Соединение 1», химическое название), `compound_id` = None до A3. Пробелы по краям обрезаются.
+- **Соединения** из SDF: `Compound.id = "sdf:<имя файла>:<n>"`, `smiles` канонический, `inchikey`, `source_codes` из названия записи и свойств вида code/id/label, `names` из свойств name/iupac. Название записи, совпадающее с именем файла или одинаковое у всех записей, кодом не считается (info `sdf_title_not_a_code`). Солей не склеивает (info `sdf_multi_fragment`). Нечитаемая запись пропускается с error `sdf_unparsable`.
+- **Значения:** `>10 uM` -> relation '>', value 10, unit 'uM'; `12 ± 3` -> '=' 12 (SD отбрасывается, info `sd_dropped`); `50-1000` -> relation 'range', value 50, value_max 1000; `>=`/`<=` -> '>'/'<' с предупреждением `ge_approximated`/`le_approximated`; `ND`, `n.d.`, `NT` -> value None, raw сохранён; пустая ячейка -> результата нет; непонятное -> value None, raw, warning `value_unparsed`; единственная буква (A, B) -> value None, `category` = буква, raw = буква, info `class_without_bounds`. Единицы приводятся к виду nM/uM/mM/pM/%.
+- **Таблицы:** строки заголовка в несколько строк, объединённые ячейки, строка-заголовок над шапкой, колонка n (повторы) привязывается к колонке слева, `assay_id` = slug заголовка без единиц («USP1 IC50 (nM)» -> `usp1_ic50`). Колонки определяются эвристикой; LLM спрашивается только если эвристика не справилась, и его ответ проверяется по данным (единица должна быть в таблице). Иначе error `table_columns_unresolved`, ничего не импортируется. `Source.location` = адрес ячейки (`Sheet!B5`).
+- **Тексты:** блок на соединение по заголовку (стиль Heading в docx или одиночная строка вида «CPD-007», «Example 12», «Соединение 1», «Intermediate A»). `text` = дословный текст блока без заголовка. Блоки промежуточных соединений: `analytics["block_kind"] = "intermediate"`. `analytics["mh"]` = список [M+H]+ из текста (детерминированно). Выход и прочая аналитика из LLM принимаются, только если значение найдено в тексте блока (`yield_not_verified`, `analytics_not_verified`, `yield_out_of_range` -> поле None + warning). Файл `.docx`, который на самом деле текст, читается как текст (info `docx_is_plain_text`).
+- Протокол: `AssayProtocol.id` = slug имени файла (плюс заголовок, если файлов с несколькими протоколами), `units` только из проверенных LLM, иначе None. Файл с двумя методиками без заголовков остаётся одним протоколом.
+
+Для A3: интервалы и классы надо сопоставлять с `ActivityBin` в A4; в наборе №1 `assay_id` у результатов (`usp1_ic50`, `mda_mb_436_ic50`) нужно связывать с протоколами отдельно, ингест этого не делает.
