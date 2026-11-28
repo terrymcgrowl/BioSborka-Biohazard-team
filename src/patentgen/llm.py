@@ -29,18 +29,24 @@ class Provider(Protocol):
 class HttpProvider:
     """OpenAI-compatible /chat/completions over HTTP (stdlib only)."""
 
-    def __init__(self, base_url: str, api_key: str, timeout: float = 120.0) -> None:
+    def __init__(self, base_url: str, api_key: str, timeout: float = 120.0,
+                 extra_headers: dict[str, str] | None = None) -> None:
         self._url = base_url.rstrip("/") + "/chat/completions"
         self._key = api_key
         self._timeout = timeout
+        self._extra = dict(extra_headers or {})  # e.g. {"OpenAI-Project": <Yandex folder id>}
 
     def chat(self, messages: list[Message], model: str, temperature: float) -> str:
         body = json.dumps({"model": model, "messages": messages, "temperature": temperature}).encode()
         req = urllib.request.Request(self._url, data=body, method="POST", headers={
-            "Content-Type": "application/json", "Authorization": f"Bearer {self._key}"})
+            "Content-Type": "application/json", "Authorization": f"Bearer {self._key}",
+            "User-Agent": "patentgen/0.1", **self._extra})
         try:
             with urllib.request.urlopen(req, timeout=self._timeout) as r:
-                return json.loads(r.read())["choices"][0]["message"]["content"]
+                content = json.loads(r.read())["choices"][0]["message"]["content"]
+            if not isinstance(content, str) or not content.strip():
+                raise LLMError("LLM returned an empty reply")
+            return content
         except urllib.error.HTTPError as e:
             raise LLMError(f"LLM HTTP error {e.code}") from None
         except (urllib.error.URLError, OSError, KeyError, IndexError, ValueError) as e:
@@ -66,6 +72,10 @@ class FakeProvider:
 
 
 def _strip_fences(text: str) -> str:
+    """Drop reasoning blocks (<think>...</think>, as emitted by Qwen3 / gpt-oss) and ```json fences."""
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+    if "</think>" in text:  # opening tag was cut off by the server
+        text = text.rsplit("</think>", 1)[1]
     m = re.fullmatch(r"\s*```(?:json)?\s*(.*?)\s*```\s*", text, re.S)
     return m.group(1) if m else text.strip()
 
@@ -145,12 +155,16 @@ class LLMClient:
 
 
 def client_from_env(cache_dir: str | Path = ".cache") -> LLMClient:
-    """Build a client from LLM_BASE_URL, LLM_API_KEY, LLM_MODEL."""
+    """Build a client from LLM_BASE_URL, LLM_API_KEY, LLM_MODEL.
+    Optional LLM_PROJECT (or YANDEX_FOLDER_ID) is sent as the OpenAI-Project header (Yandex AI Studio folder)."""
     env = {k: os.environ.get(k) for k in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")}
     missing = [k for k, v in env.items() if not v]
     if missing:
         raise LLMError("Missing environment variables: " + ", ".join(missing))
-    return LLMClient(HttpProvider(env["LLM_BASE_URL"], env["LLM_API_KEY"]), env["LLM_MODEL"], cache_dir)
+    project = os.environ.get("LLM_PROJECT") or os.environ.get("YANDEX_FOLDER_ID")
+    headers = {"OpenAI-Project": project} if project else None
+    return LLMClient(HttpProvider(env["LLM_BASE_URL"], env["LLM_API_KEY"], extra_headers=headers),
+                     env["LLM_MODEL"], cache_dir)
 
 
 def complete_json(prompt: str, schema: dict[str, Any] | type[BaseModel], system: str | None = None,

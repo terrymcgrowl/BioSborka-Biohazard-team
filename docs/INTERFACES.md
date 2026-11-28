@@ -26,7 +26,7 @@ OpsinConverter().to_smiles(name) -> str | None ; opsin_available() -> bool ; rea
 - активность в наборе №1 записана интервалами-квалификаторами (`<50`, `50-1000`, `>10000`), чисел в патенте нет;
 - в `--messy` часть соединений названа в таблице только по имени, часть записей SDF без названия;
 - в SDF организаторов у соединения 10 вместо 1-метил-4-CF3-имидазол-2-ила на кубане стоит 5-метил-3-CF3-пиразол-1-ил (формула та же, структура другая); в SDF также 3 соединения без синтеза и данных (13-15 из Table 1);
-- строки 4, 6, 12 таблицы 2 содержат одно значение без указания колонки: ячейки пустые (см. `gold/qa_report.json`).
+- в строках 4, 6, 12 таблицы 2 значение есть только в колонке USP1 (подтверждено по оригиналу, набор собран с `--single-value-column usp1`); пустая ячейка MDA-MB-436 = не определялось.
 
 ## models.py
 
@@ -36,10 +36,11 @@ Status: done. All models are pydantic v2, `extra='forbid'`, `validate_assignment
 
 - `Source(file: str, location: str | None = None)` - where a fact came from (file + location); every fact-bearing record carries one
 - `Compound(id: str, smiles: str | None = None, inchikey: str | None = None, source_codes: list[str] = [], names: list[str] = [], patent_number: int | None = None)` - one compound; `id` is internal, `patent_number` (>=1) is set only at final render
-- `SynthesisRecord(compound_id: str, text: str, yield_pct: float | None = None, analytics: dict[str, typing.Any] = {}, source: Source)` - synthesis text of one compound; `yield_pct` in 0..100 or None
+- `SynthesisRecord(compound_id: str | None = None, compound_ref: str | None = None, text: str, yield_pct: float | None = None, analytics: dict[str, Any] = {}, source: Source)` - synthesis text of one compound; ingest (A2) sets `compound_ref` exactly as written in the source, the registry (A3) sets `compound_id`; at least one of the two is required; `yield_pct` in 0..100 or None
 - `AssayProtocol(id: str, name: str, text: str, units: str | None = None, source: Source)` - assay description
-- `AssayResult(compound_id: str, assay_id: str, value: float | None = None, unit: str | None = None, relation: Literal['=', '<', '>'] = '=', n_replicates: int | None = None, source: Source)` - one measured value; value None = missing (warn elsewhere); relation in '=','<','>'
+- `AssayResult(compound_id: str | None = None, compound_ref: str | None = None, assay_id: str, value: float | None = None, unit: str | None = None, relation: Literal['=', '<', '>', 'range'] = '=', value_max: float | None = None, n_replicates: int | None = None, raw: str | None = None, category: str | None = None, source: Source)` - one measured value; `relation='range'` = interval [value, value_max] (a class published as '50-1000'); `raw` = original cell text ('>10 uM', 'ND'); `category` is set by binning (A4); value None = missing; at least one of compound_id/compound_ref is required
 - `ActivityBin(label: str, min: float | None = None, max: float | None = None, unit: str = 'nM', assay_id: str)` - activity category; min/max None = open end; raises ValueError if min > max
+- `CompoundLink(compound_ref: str, compound_id: str | None = None, method: Literal['code','structure','fuzzy','manual','none'], confidence: float (0..1), status: Literal['linked','review'] = 'linked', source: Source)` - how a source reference was matched to a compound (A3); status 'review' = manual review queue; 'linked' requires compound_id; stored in `PatentDraft.links`
 - `SubstituentClass(name: str, smarts: str, description: str | None = None)` - named substituent class defined by SMARTS
 - `Variable(name: str, classes: list[str] = [], allowed_atoms: list[str] = [], description: str | None = None)` - Markush variable with allowed classes/atoms
 - `RingClosureRule(variables: list[str], ring_sizes: list[int] = [], ring_types: list[str] = [], description: str | None = None)` - rule that variables may close a ring
@@ -47,7 +48,7 @@ Status: done. All models are pydantic v2, `extra='forbid'`, `validate_assignment
 - `MarkushVariant(name: str, spec: MarkushSpec, metrics: dict[str, float] = {})` - named spec variant with metrics (coverage, ...)
 - `Claim(number: int, text: str, depends_on: list[int] = [])` - claim; depends_on may reference only earlier claims (ValueError otherwise)
 - `ValidationIssue(severity: Literal['info', 'warning', 'error'], code: str, message: str, refs: list[str] = [])` - validator finding; severity in 'info','warning','error'
-- `PatentDraft(title: str = '', compounds: list[patentgen.models.Compound] = [], syntheses: list[patentgen.models.SynthesisRecord] = [], protocols: list[patentgen.models.AssayProtocol] = [], results: list[patentgen.models.AssayResult] = [], activity_bins: list[patentgen.models.ActivityBin] = [], markush: patentgen.models.MarkushSpec | None = None, variants: list[patentgen.models.MarkushVariant] = [], claims: list[patentgen.models.Claim] = [], sections: dict[str, str] = {}, issues: list[patentgen.models.ValidationIssue] = [])` - whole draft container (text uses {{cmpd:ID}} placeholders)
+- `PatentDraft(title: str = '', compounds: list[patentgen.models.Compound] = [], syntheses: list[patentgen.models.SynthesisRecord] = [], protocols: list[patentgen.models.AssayProtocol] = [], results: list[patentgen.models.AssayResult] = [], links: list[patentgen.models.CompoundLink] = [], activity_bins: list[patentgen.models.ActivityBin] = [], markush: patentgen.models.MarkushSpec | None = None, variants: list[patentgen.models.MarkushVariant] = [], claims: list[patentgen.models.Claim] = [], sections: dict[str, str] = {}, issues: list[patentgen.models.ValidationIssue] = [])` - whole draft container (text uses {{cmpd:ID}} placeholders)
 
 Example:
 ```python
@@ -62,7 +63,7 @@ Known limitations: SubstituentClass/Variable/RingClosureRule fields are a first 
 
 Last updated: 2026-11-28, task A0, commit see git log
 
-Status: done. Env: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. temperature 0. Cache: `.cache/<sha256(model, system, prompt, schema)>.json`; only validated replies are cached.
+Status: done. Env: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`; optional `LLM_PROJECT` or `YANDEX_FOLDER_ID` (sent as `OpenAI-Project` header). Reasoning blocks `<think>...</think>` are stripped before JSON parsing; an empty reply raises `LLMError`. temperature 0. Cache: `.cache/<sha256(model, system, prompt, schema)>.json`; only validated replies are cached.
 
 - `complete_json(prompt: 'str', schema: 'dict[str, Any] | type[BaseModel]', system: 'str | None' = None, client: 'LLMClient | None' = None) -> 'Any'`
 - `complete_text(prompt: 'str', system: 'str | None' = None, client: 'LLMClient | None' = None) -> 'str'`
@@ -72,7 +73,7 @@ Status: done. Env: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. temperature 0. Ca
   - `LLMClient.complete_text(prompt: 'str', system: 'str | None' = None) -> 'str'`
 - `class FakeProvider(responses: 'list[str] | Callable[[list[Message]], str]') -> 'None'`
   - `FakeProvider.chat(messages: 'list[Message]', model: 'str', temperature: 'float') -> 'str'`
-- `class HttpProvider(base_url: 'str', api_key: 'str', timeout: 'float' = 120.0) -> 'None'`
+- `class HttpProvider(base_url: 'str', api_key: 'str', timeout: 'float' = 120.0, extra_headers: 'dict[str, str] | None' = None) -> 'None'`
   - `HttpProvider.chat(messages: 'list[Message]', model: 'str', temperature: 'float') -> 'str'`
 - `LLMError(RuntimeError)`, `Provider` (Protocol: `chat(messages, model, temperature) -> str`), `MAX_RETRIES = 3`
 
