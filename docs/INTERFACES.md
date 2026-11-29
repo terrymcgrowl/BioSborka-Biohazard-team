@@ -109,3 +109,29 @@ classify_text(text) -> 'synthesis' | 'protocol' | 'unknown'
 - Протокол: `AssayProtocol.id` = slug имени файла (плюс заголовок, если файлов с несколькими протоколами), `units` только из проверенных LLM, иначе None. Файл с двумя методиками без заголовков остаётся одним протоколом.
 
 Для A3: интервалы и классы надо сопоставлять с `ActivityBin` в A4; в наборе №1 `assay_id` у результатов (`usp1_ic50`, `mda_mb_436_ic50`) нужно связывать с протоколами отдельно, ингест этого не делает.
+
+
+## patentgen.registry (A3, готово)
+```
+build_from_ingest(ingest_result, *, converter=None, config=None) -> Registry   # OPSIN по умолчанию, если есть Java
+build_registry(compounds, refs: list[RefOcc], *, converter=None, config: RegistryConfig | None = None) -> Registry
+Registry: compounds, links: list[CompoundLink], review_queue: list[ReviewItem], issues, merged, aliases, numbering
+    .by_id(id) .compound_for(file, ref) .attach(syntheses, results) -> (syntheses, results) с заполненным compound_id
+    .code_to_number() -> {исходный код: номер в патенте}
+assign_numbers(reg, order='source'|'synthesis'|'series'|'activity', *, only=None, activity_keys=None) -> {compound_id: n}
+render_placeholders(text, numbering, *, code_to_number=None) -> RenderResult(text, unresolved, leftover)
+resolve_manually(reg, ref, compound_id, *, file=None) -> int      # ручное решение для очереди проверки (UI B5)
+accept_candidates(reg, why='number', *, file=None) -> int          # подтвердить одним действием все пункты с единственной подсказкой
+norm_code(code) -> str ; OpsinConverter().to_smiles(name) ; opsin_available() ; bio.units.to_nM(value, unit)
+```
+Каскад связывания (каждая связь `CompoundLink` хранит метод и уверенность; неоднозначное не связывается молча):
+1. **code** (1.0 точное совпадение, 0.95 после нормализации): регистр, пробелы, общие префиксы (Example/Compound/Cmpd/Cpd/Соединение/№), нули в начале. Префиксы проекта вроде `ISM-` не обобщаются: `ISM-007` != `7`. То же название, дословно: 1.0.
+2. **structure** (1.0): название -> OPSIN -> InChIKey; для блока синтеза берётся название продукта из его текста.
+3. **code** через **alias** (0.9): коды, выученные по связям `structure` (анонимная запись SDF получает коды из других файлов). Конфликт кодов = error `code_conflict`.
+4. **fuzzy** (score/100): только по названиям, только при одинаковых цифрах, уникальном и чётком лидере (порог 92, отрыв 5).
+5. **review**: `ReviewItem(compound_ref, file, location, reason, candidates)`; причины: `ambiguous_code`, `form_mismatch` (та же структура в другой форме: соль/стереоизомер), `structure_not_in_sdf`, `ambiguous_fuzzy`, `no_match`. Кандидаты: `code`, `form`, `fuzzy`, `mass` ([M+H]+ из текста совпал с одним соединением), `number` (то же число в коде другого семейства, например `ISM-037` и `Example 37`; сам по себе не связывает).
+- Дубликаты: одинаковый InChIKey = слияние с warning `duplicate_structure`; соли (`salt_form`) и стереоизомеры (`stereo_variants`) не сливаются, только warning.
+- `Compound.source_codes` = объединение всех кодов, связанных с соединением; `names` пополняются названиями из ссылок.
+- Промежуточные соединения (`analytics['block_kind']=='intermediate'`) в реестр не попадают.
+- Нумерация: `source` = порядок в реестре (порядок SDF), `synthesis` = порядок первого блока синтеза, `series` = по каркасу Мерка, `activity` = по возрастанию `activity_keys` (IC50 в нМ). Номера 1..N без пропусков, `Compound.patent_number` пишется в реестр.
+- `render_placeholders` ничего не знает про `PatentDraft`: B4 вызывает его при экспорте. В `leftover` попадают исходные коды, оставшиеся в тексте; коды, равные новому номеру («Example 12» у соединения 12), и коды из одних цифр не отслеживаются.
