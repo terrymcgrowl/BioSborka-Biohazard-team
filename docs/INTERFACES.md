@@ -87,3 +87,79 @@ complete_json('give n', {'type':'object','properties':{'n':{'type':'integer'}},'
 ```
 
 Known limitations: stdlib HTTP only (no streaming, no backoff on 429); no cache expiry (delete `.cache/` to refresh). Python 3.11+ required by pyproject (tested on 3.12).
+
+## markush/core.py
+Last updated: 2026-11-29, task B1, commit: B1 (этот коммит; хэш см. `git log`)
+Status: done
+
+Общее ядро (MCS), разложение на R-группы, классы заместителей, проверка покрытия. **Без LLM**: всё считает RDKit.
+Важно: `SubstituentClass`, `Variable`, `MarkushSpec` здесь — собственные pydantic-модели модуля, НЕ `patentgen.models.*` (там другая, плоская форма). Конвертер: `to_models_spec`.
+
+Конвейер: `standardize_mol` → `find_common_core` → `decompose` → `build_spec` → `covers`. Одной командой: `build_markush`.
+
+### Функции
+```python
+def standardize_mol(mol: Chem.Mol, ref: str = '', *, canonical_tautomer: bool = True) -> tuple[Chem.Mol | None, list[ValidationIssue]]
+def prepare_series(mols: Sequence[Chem.Mol | None], ids: Sequence[str] | None = None, *, canonical_tautomer: bool = True) -> tuple[list[Chem.Mol | None], list[str], list[ValidationIssue]]
+def find_common_core(mols: Sequence[Chem.Mol], *, timeout: int = 30) -> CoreResult
+def decompose(mols: Sequence[Chem.Mol | None], core: str | CoreResult | None = None, ids: Sequence[str] | None = None, *, canonical_tautomer: bool = True, timeout: int = 30) -> DecompositionResult
+def build_spec(decomp: DecompositionResult) -> MarkushSpec
+def build_markush(mols: Sequence[Chem.Mol | None], ids: Sequence[str] | None = None, *, canonical_tautomer: bool = True, timeout: int = 30) -> MarkushResult
+def classify_group(fragment: str | Chem.Mol) -> SubstituentClass
+def covers(spec: MarkushSpec, mol: Chem.Mol, ref: str = '') -> tuple[bool, list[str]]
+def validate_spec(spec: MarkushSpec) -> list[ValidationIssue]
+def to_models_spec(spec: MarkushSpec) -> pg_models.MarkushSpec
+```
+
+| Функция | Назначение | Вход / выход | Ошибки и предупреждения |
+|---|---|---|---|
+| `standardize_mol` | рабочая копия: Cleanup, наибольший органический фрагмент (соли), нейтрализация, канонический таутомер, снятие стереохимии, без явных H | `Mol` → `(Mol \| None, issues)`; вход не меняется | не бросает; issues: `SALT_STRIPPED` (info), `STEREO_IGNORED` (info, только для заданной стереохимии), `TAUTOMER_FAILED` (warning), `STANDARDIZE_FAILED` (error → `None`) |
+| `prepare_series` | `standardize_mol` для списка; `None` и сбои остаются `None` | → `(mols, ids, issues)`; ids по умолчанию `m1, m2…` | `MOLECULE_MISSING` (error); `ValueError` при разной длине mols и ids |
+| `find_common_core` | MCS: сравнение по элементам и порядку связей, `ringMatchesRingOnly` + `completeRingsOnly`; одиночные атомы колец, чьё кольцо не вошло в ядро, отсекаются (иначе кольцо в R-группе оказалось бы разрезанным) | `[Mol]` → `CoreResult(smarts, num_atoms, num_bonds, canceled)` | `ValueError` при < 2 молекул; нет общего ядра → `smarts=''`; `canceled=True` при тайм-ауте |
+| `decompose` | стандартизация + (поиск) ядра + `RGroupDecomposition`; ядро с точками присоединения `[*:n]`; для каждого соединения группа на каждой позиции, **включая H** (`'[H][*:n]'`) | `core`: `None` (искать), `CoreResult` или SMARTS без точек → `DecompositionResult` | не бросает; `CORE_NOT_FOUND` (warning, соединение в `unmatched`), `NO_COMMON_CORE`, `RGD_FAILED`, `TOO_FEW_MOLECULES` (error), `CORE_TOO_SMALL`, `CORE_SEARCH_TIMEOUT` (warning) |
+| `build_spec` | `DecompositionResult` → `MarkushSpec`: по переменной объединённые классы всех групп (мин/макс число C, флаг замещённости), замыкания колец, глоссарий из классов (код, не LLM) | → `MarkushSpec` | — |
+| `build_markush` | всё сразу | → `MarkushResult(spec, decomposition, core, issues)` | `ValueError` если валидных молекул < 2 |
+| `classify_group` | класс одного фрагмента с `[*]`/`[*:n]` по SMARTS и числу атомов; стереохимия игнорируется | `str \| Mol` → `SubstituentClass` (`min_c == max_c` = число C) | `ValueError`: не разбирается или нет точки присоединения |
+| `covers` | покрывает ли спецификация молекулу: стандартизация, разложение по `core_smarts` (группа в позиции без переменной — отказ), проверка каждой группы по `allowed` | → `(bool, reasons)`; причина начинается с имени переменной: `'R2: group O=[N+]([O-])[*:2] (nitro) is not allowed: class not allowed; allowed: …'` | не бросает: плохой SMARTS/молекула → `(False, [причина])` |
+| `validate_spec` | проверка спецификации | → `list[ValidationIssue]` | `CORE_SMARTS_INVALID`, `CLASS_SMARTS_INVALID` (error); `ATTACHMENT_WITHOUT_VARIABLE`, `VARIABLE_WITHOUT_ATTACHMENT`, `NO_ALLOWED_CLASSES` (warning); `VARIABLE_KIND_NOT_CHECKED` (info) |
+| `to_models_spec` | перевод в `patentgen.models.MarkushSpec` | → `models.MarkushSpec` | с потерями: диапазоны размеров и флаги — только в имени/описании класса; у классов без SMARTS он пустой; kind и position теряются |
+
+### Классы данных
+```python
+class SubstituentClass(BaseModel)  # fields: type: <class 'str'>, min_c: <class 'int'> = 0, max_c: int | None, optionally_substituted: <class 'bool'> = False, smarts: str | None
+class Variable(BaseModel)  # fields: name: <class 'str'>, kind: typing.Literal['substituent', 'ring', 'atom', 'index'] = 'substituent', allowed: list[patentgen.markush.core.SubstituentClass], position: int | None, description: str | None
+class Closure(BaseModel)  # fields: variables: list[str], ring_sizes: list[int], description: str | None
+class MarkushSpec(BaseModel)  # fields: core_smarts: <class 'str'>, variables: dict[str, patentgen.markush.core.Variable], closures: list[patentgen.markush.core.Closure], glossary: dict[str, str]
+class CoreResult  # dataclass(smarts: str, num_atoms: int, num_bonds: int, canceled: bool)
+class CompoundDecomposition  # dataclass(index: int, compound_id: str, smiles: str, groups: dict[str, str], classes: dict[str, SubstituentClass])
+class DecompositionResult  # dataclass(core_query_smarts: str, core_smarts: str, positions: list[str], rows: list[CompoundDecomposition], unmatched: list[str], closures: dict[tuple[str, ...], set[int]], issues: list[ValidationIssue])
+class MarkushResult  # dataclass(spec: MarkushSpec, decomposition: DecompositionResult, core: CoreResult, issues: list[ValidationIssue])
+```
+- `SubstituentClass`: `type` (hydrogen, halo, hydroxy, oxo, thioxo, cyano, nitro, amino, alkoxy, aryloxy, sulfanyl, sulfonyl, carboxy, carbamoyl, acyl, alkyl, haloalkyl, heteroalkyl, alkenyl, alkynyl, cycloalkyl, heterocycloalkyl, aryl, heteroaryl, arylalkyl, heteroarylalkyl, cycloalkylalkyl, heterocycloalkylalkyl, closure, other, literal), `min_c`/`max_c` — число атомов C, `optionally_substituted`, `smarts` (якорь — атом `[#0]`; для `literal` — точная группа). Свойство `.label` даёт текст вида `C1-6 alkyl`. Допускается `alkyl` с флагом замещённости для `haloalkyl`.
+- `Variable`: `kind` ∈ substituent | ring | atom | index; `position` — номер `[*:n]` в `core_smarts`. `ring` проверяется как `substituent`; `atom` и `index` только хранятся (см. ограничения).
+- `MarkushSpec` валидируется: ключ = имя переменной, замыкания ссылаются на существующие переменные. JSON: `model_dump_json()` / `model_validate_json()`.
+
+### Пример
+```python
+from rdkit import Chem
+from patentgen.markush.core import build_markush, covers
+mols = [Chem.MolFromSmiles(s) for s in ("Cn1ncc2cc(Cl)ccc12", "CCn1ncc2cc(F)ccc12", "c1ccc2[nH]ncc2c1")]
+res = build_markush(mols, ["a", "b", "c"])
+res.spec.core_smarts          # ядро с [*:1] [*:2]
+res.spec.glossary             # {'R1': 'hydrogen; C1-2 alkyl', 'R2': 'hydrogen; halo'}
+ok, reasons = covers(res.spec, Chem.MolFromSmiles("Cn1ncc2cc([N+](=O)[O-])ccc12"))
+# ok == False; reasons[0].startswith('R2:') and 'nitro' in reasons[0]
+```
+
+Приватные помощники (не API): `_trim_partial_rings`, `_attach_points`, `_strip_attachments`, `_smiles_keep_h`, `_ring_systems`, `_arylalkyl_type`, `_merge_classes`, `_class_accepts`, `_why_not`, `_explain_no_match`, `_check_closure`, `_closure_ring_size`, `_rgd_params`, `_norm_fragment`, `_canon`.
+
+Known limitations:
+- **Стереохимия не моделируется**: из рабочей копии она удаляется (info `STEREO_IGNORED`); энантиомеры и E/Z-изомеры неразличимы при разложении и проверке покрытия.
+- Ядро — строгий MCS по элементам: если в серии меняется элемент в кольце (C/N в бицикле), общее ядро получается малым, а варьирующийся бицикл целиком попадает в одну R-группу (так на примере ISM_mols: ядро — 4-циклопропил-6-метоксипиримидин, 11 атомов, одна переменная R1). Переменные `atom` (X = C или N) автоматически не выводятся.
+- Флаги `R`/`!R` из SMARTS MCS остаются в `core_smarts` — ядро жёсткое: лишняя группа на атоме ядра без переменной отвергается.
+- Виды `atom` и `index` в `covers` не проверяются (только `validate_spec` сообщает об этом); `ring` проверяется как `substituent`.
+- Замыкания колец: размер кольца считается как число атомов группы по кратчайшему пути + число атомов ядра по кратчайшему пути; поддержаны замыкания по двум точкам присоединения.
+- Класс — по числу атомов C всей группы; группы вне таблицы типов получают `other` и в спецификации становятся `literal` (точное совпадение). Каркасы типа кубана классифицируются как `cycloalkyl` (без учёта мостиков).
+- Канонизация таутомеров RDKit может менять форму записи (например, NH-таутомер) — одинаково для всей серии, но структура в спецификации может отличаться от нарисованной.
+- Имена позиций `R1…Rn` задаёт RGroupDecomposition (порядок обнаружения), а не химик; в пределах одного запуска они стабильны.
+- Покрытие считается по классам и диапазонам размеров, а не по перечислению: спецификация, построенная из серии, может покрывать молекулы, которых в серии не было.
