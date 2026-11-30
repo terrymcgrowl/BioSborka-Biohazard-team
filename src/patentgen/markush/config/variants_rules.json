@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "note": "Rules for markush/variants.py. Edit this file to change how observed substituents are generalized. Nothing here is chemical data about the examples: the examples always come from the R-group table.",
+  "min_distinct_groups_to_vary": 2,
+  "ring_smarts": {
+    "aryl": "[#0]-[a;r6]",
+    "heteroaryl": "[#0]-[a;r5,r6]",
+    "cycloalkyl": "[#0]-[C;!a;r3,r4,r5,r6,r7,r8]",
+    "heterocycloalkyl": "[#0]-[!a;r3,r4,r5,r6,r7,r8]"
+  },
+  "medium": {
+    "min_distinct_groups_to_generalize": 2,
+    "size_rules": {
+      "alkyl": {
+        "min_c": 1,
+        "upper_buckets": [
+          4,
+          6
+        ]
+      },
+      "haloalkyl": {
+        "min_c": 1,
+        "upper_buckets": [
+          4,
+          6
+        ]
+      },
+      "alkoxy": {
+        "min_c": 1,
+        "upper_buckets": [
+          4,
+          6
+        ]
+      },
+      "alkenyl": {
+        "min_c": 2,
+        "upper_buckets": [
+          4,
+          6
+        ]
+      },
+      "alkynyl": {
+        "min_c": 2,
+        "upper_buckets": [
+          4,
+          6
+        ]
+      }
+    }
+  },
+  "broad": {
+    "classes": {
+      "alkyl": {
+        "type": "alkyl",
+        "min_c": 1,
+        "max_c": 6,
+        "optionally_substituted": true,
+        "wording": "C1-6 alkyl, optionally substituted"
+      },
+      "haloalkyl": {
+        "type": "alkyl",
+        "min_c": 1,
+        "max_c": 6,
+        "optionally_substituted": true,
+        "wording": "C1-6 alkyl, optionally substituted"
+      },
+      "alkoxy": {
+        "type": "alkoxy",
+        "min_c": 1,
+        "max_c": 6,
+        "optionally_substituted": true,
+        "wording": "C1-6 alkoxy, optionally substituted"
+      },
+      "heteroalkyl": {
+        "type": "heteroalkyl",
+        "min_c": 1,
+        "max_c": 6,
+        "optionally_substituted": true,
+        "wording": "C1-6 heteroalkyl, optionally substituted"
+      },
+      "alkenyl": {
+        "type": "alkenyl",
+        "min_c": 2,
+        "max_c": 6,
+        "optionally_substituted": true,
+        "wording": "C2-6 alkenyl, optionally substituted"
+      },
+      "alkynyl": {
+        "type": "alkynyl",
+        "min_c": 2,
+        "max_c": 6,
+        "optionally_substituted": true,
+        "wording": "C2-6 alkynyl, optionally substituted"
+      },
+      "cycloalkyl": {
+        "type": "cycloalkyl",
+        "min_c": 3,
+        "max_c": null,
+        "optionally_substituted": true,
+        "wording": "C3-8 cycloalkyl, optionally substituted"
+      },
+      "heterocycloalkyl": {
+        "type": "heterocycloalkyl",
+        "min_c": 2,
+        "max_c": null,
+        "optionally_substituted": true,
+        "wording": "3-8 membered heterocycloalkyl, optionally substituted"
+      },
+      "aryl": {
+        "type": "aryl",
+        "min_c": 6,
+        "max_c": null,
+        "optionally_substituted": true,
+        "wording": "C6-10 aryl, optionally substituted"
+      },
+      "heteroaryl": {
+        "type": "heteroaryl",
+        "min_c": 1,
+        "max_c": null,
+        "optionally_substituted": true,
+        "wording": "5-10 membered heteroaryl, optionally substituted"
+      },
+      "arylalkyl": {
+        "type": "arylalkyl",
+        "min_c": 7,
+        "max_c": null,
+        "optionally_substituted": true,
+        "wording": "arylalkyl, optionally substituted"
+      },
+      "heteroarylalkyl": {
+        "type": "heteroarylalkyl",
+        "min_c": 2,
+        "max_c": null,
+        "optionally_substituted": true,
+        "wording": "heteroarylalkyl, optionally substituted"
+      },
+      "cycloalkylalkyl": {
+        "type": "cycloalkylalkyl",
+        "min_c": 4,
+        "max_c": null,
+        "optionally_substituted": true,
+        "wording": "cycloalkylalkyl, optionally substituted"
+      },
+      "heterocycloalkylalkyl": {
+        "type": "heterocycloalkylalkyl",
+        "min_c": 3,
+        "max_c": null,
+        "optionally_substituted": true,
+        "wording": "heterocycloalkylalkyl, optionally substituted"
+      }
+    },
+    "companions": {}
+  },
+  "estimate": {
+    "note": "Heuristic weights, not chemical data. Classes whose membership can be enumerated exactly (hydrogen, halo, alkyl, alkoxy, ...) are counted exactly; all other classes get open_class_unit * (number of carbon sizes, at most span_cap) * (substitution_factor if optionally substituted).",
+    "open_class_unit": 10,
+    "span_cap": 10,
+    "substitution_factor": 10,
+    "max_alkyl_carbons": 8
+  }
+}
