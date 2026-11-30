@@ -135,3 +135,22 @@ norm_code(code) -> str ; OpsinConverter().to_smiles(name) ; opsin_available() ; 
 - Промежуточные соединения (`analytics['block_kind']=='intermediate'`) в реестр не попадают.
 - Нумерация: `source` = порядок в реестре (порядок SDF), `synthesis` = порядок первого блока синтеза, `series` = по каркасу Мерка, `activity` = по возрастанию `activity_keys` (IC50 в нМ). Номера 1..N без пропусков, `Compound.patent_number` пишется в реестр.
 - `render_placeholders` ничего не знает про `PatentDraft`: B4 вызывает его при экспорте. В `leftover` попадают исходные коды, оставшиеся в тексте; коды, равные новому номеру («Example 12» у соединения 12), и коды из одних цифр не отслеживаются.
+
+
+## patentgen.bio (A4, готово)
+```
+bin_results(results: Iterable[AssayResult], bins: Iterable[ActivityBin], *, key='compound_id'|'compound_ref',
+            aggregate='geomean'|'mean'|'median' | {assay_id: method}, default_unit=None) -> BinningResult
+BinningResult: .table (pandas, строки = соединения, колонки = MultiIndex (assay_id, category|value_nM|raw|n|warning)),
+               .cells {(compound, assay): Cell(category, status, value_nM, raw, n, warnings)}, .issues, .category(compound, assay)
+legend_text(bins_of_one_assay, measure='IC50') -> 'A: IC50 < 100 nM; B: 100 nM ≤ IC50 < 1000 nM; C: IC50 ≥ 1000 nM'
+parse_bins_spec('A: <100; B: 100-1000; C: >=1000', assay_id, unit='nM') -> list[ActivityBin]   # для --bins / UI
+to_nM(value, unit) -> float | None        # patentgen.bio.units; None, если единица не известна (никогда не угадывается)
+```
+Правила (A5, B3 и K4 на них опираются):
+- **Границы:** нижняя включена, верхняя исключена (`min <= v < max`): ровно 100 нМ при бинах `<100` и `100-1000` даёт B. Бины могут быть заданы в разных единицах, всё приводится к нМ.
+- **Квалификаторы и диапазоны** превращаются в интервалы: `>X`, `<X`, диапазон `a-b`. Категория присваивается, только если ВЕСЬ интервал лежит внутри одного бина (`>10 uM` при открытом верхнем бине C, начинающемся с 1000 нМ, это C). Иначе `unclassified` + warning (`qualifier_ambiguous`, `range_spans_bins`), ничего не угадывается. Несколько квалификаторов пересекаются; пустое пересечение = `conflicting_results`.
+- **Повторы:** точки `=` агрегируются (по умолчанию геометрическое среднее, для IC50/Ki; значения <= 0 = warning `geomean_nonpositive`), `n` сохраняется. Число, противоречащее квалификатору того же соединения, = `qualifier_conflict`.
+- **Нет данных:** `ND` даёт ячейку без категории (`status='nd'`), а не категорию. Единица не указана = `unit_missing` (подставляется только явным `default_unit`). Класс, опубликованный буквой (`category='B'`, без числа), принимается, только если такой бин существует (`class_label_unknown` иначе).
+- Бины: пересечение, дубликаты меток и неизвестная единица = `ValueError`; дыры между бинами = warning `bins_gap`. Для ассая без бинов: `no_bins_for_assay`.
+- Результаты без `compound_id` ключуются по `compound_ref` с warning `unlinked_result`; для таблицы Examples вызывайте после `Registry.attach`.
