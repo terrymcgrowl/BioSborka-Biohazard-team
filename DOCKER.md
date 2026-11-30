@@ -1,0 +1,227 @@
+# patentgen в Docker: руководство пользователя
+
+`patentgen` превращает разнородные исходные файлы по химии и биологии (SDF, таблицы активности, тексты
+синтезов и протоколов) в материалы для черновика международной патентной заявки. Docker-образ содержит всё
+нужное для работы: Python 3.12, RDKit, Java (для OPSIN: перевод химических названий в структуры) и
+зависимости для тестов. Ставить что-то ещё на компьютер не требуется.
+
+> Сейчас в проекте готовы этапы A1–A4 и B1–B3: разбор входных файлов, реестр соединений с нумерацией,
+> классы активности и формула Маркуша в трёх вариантах. Сборки DOCX ещё нет, поэтому образ выдаёт
+> отчёт в JSON и таблицы CSV. Когда появится рендер, его можно будет добавить в ту же обёртку.
+
+## 1. Что нужно
+
+- Docker 20.10+ (Docker Desktop на Windows и macOS, Docker Engine на Linux) с плагином `docker compose`.
+- Около 2 ГБ места на диске под образ.
+- Ключ LLM нужен только для флага `--llm`. Без него всё работает детерминированно.
+
+## 2. Сборка образа
+
+Из корня репозитория:
+
+```bash
+docker build -t patentgen .
+# или
+docker compose build
+```
+
+Первая сборка занимает 1–3 минуты (скачиваются базовые образы и колёса RDKit). Повторные сборки после
+правок кода идут быстро, потому что зависимости лежат в отдельном кэшируемом слое.
+
+**Если вы за корпоративным прокси с подменой TLS-сертификата**, передайте корневой сертификат как секрет
+сборки. В образ он не попадёт:
+
+```bash
+docker build --secret id=ca,src=/путь/к/corp-ca.crt \
+  --build-arg HTTPS_PROXY=$HTTPS_PROXY -t patentgen .
+```
+
+## 3. Быстрая проверка
+
+```bash
+docker run --rm patentgen
+```
+
+Без аргументов образ прогоняет встроенный набор `data/set01_wo2023083285/clean` (12 соединений из
+WO2023083285) и печатает сводку:
+
+```
+[ingest] files=23 compounds=12 syntheses=18 protocols=3 results=21
+[registry] compounds=12 numbered=12 links={'linked': 24} review_queue=0
+[markush] core=...
+Three variants of the Markush formula were built from 12 example compounds. ...
+[done] issues={} -> /work/out/report.json
+```
+
+Прогнать тесты проекта внутри образа:
+
+```bash
+docker run --rm --entrypoint python -w /app patentgen -m pytest -q
+# или
+docker compose --profile test run --rm tests
+```
+
+Ожидаемый результат: `367 passed, 1 skipped`.
+
+## 4. Запуск на своих данных
+
+### 4.1. Как разложить файлы
+
+Положите исходники в одну папку, например `./input`:
+
+```
+input/
+├── structures.sdf               # структуры (одна или несколько SDF)
+├── activity.csv | *.xlsx        # таблицы активности (csv, tsv, xlsx)
+├── synthesis/                   # тексты синтезов: .txt, .docx, .md, .pdf
+│   └── ...
+└── bio_protocols/               # биологические методики: .txt, .docx, .md, .pdf
+    └── ...
+```
+
+- Папки `synthesis/` (также `syntheses`, `chemistry`) и `bio_protocols/` (также `protocols`, `bio`,
+  `biology`) задают тип текста. Тексты вне этих папок классифицируются по содержанию.
+- Папка `gold/` никогда не читается: это эталон для проверки, а не вход.
+
+### 4.2. Запуск через docker run
+
+```bash
+mkdir -p out
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  -v "$PWD/input:/work/input:ro" \
+  -v "$PWD/out:/work/out" \
+  patentgen /work/input --out /work/out
+```
+
+Флаг `--user` нужен, чтобы файлы в `out/` принадлежали вам, а не root. На Windows (PowerShell) его можно
+опустить и писать `${PWD}` вместо `$PWD`.
+
+### 4.3. Запуск через docker compose
+
+```bash
+mkdir -p input out          # положите файлы в input/
+HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm patentgen
+```
+
+Дополнительные параметры дописываются после имени сервиса. Путь к входу и `--out` тогда нужно указать явно:
+
+```bash
+docker compose run --rm patentgen /work/input --out /work/out --accept-suggestions --numbering synthesis
+```
+
+## 5. Параметры
+
+| Параметр | Что делает |
+|---|---|
+| `input` (обязательный) | Папка с исходниками внутри контейнера, например `/work/input` |
+| `--out DIR` | Куда писать результаты (по умолчанию `/work/out`) |
+| `--numbering source\|synthesis\|series` | Порядок нумерации соединений: как в SDF, по первому синтезу, по сериям (каркас Мурко) |
+| `--bins 'ASSAY=SPEC'` | Классы активности для ассая. Повторяется для каждого ассая |
+| `--accept-suggestions` | Принять все пункты очереди проверки, у которых ровно одна подсказка по номеру |
+| `--llm` | Использовать LLM для разбора сложных таблиц и текстов (нужны переменные из раздела 6) |
+| `--no-markush` | Не строить формулу Маркуша |
+| `--verbose` | Показывать сообщения RDKit |
+
+Формат `--bins`: `идентификатор_ассая=МЕТКА: условие; МЕТКА: условие; ...`. Нижняя граница включается,
+верхняя нет. Единица по умолчанию нМ. Идентификатор ассая равен заголовку колонки в нижнем регистре без
+единиц, например `USP1 IC50 (nM)` превращается в `usp1_ic50`. Список найденных ассаев есть в
+`report.json`.
+
+```bash
+--bins 'usp1_ic50=A: <50; B: 50-1000; C: 1000-10000; D: >10000' \
+--bins 'mda_mb_436_ic50=A: <100; B: 100-1000; C: >=1000'
+```
+
+## 6. Конфигурация LLM (необязательно)
+
+LLM подключается через любой OpenAI-совместимый API и вызывается только для извлечения данных из текста
+и шлифовки формулировок. Ответы проверяются по исходным данным и кэшируются.
+
+1. Скопируйте `.env.example` в `.env` и заполните:
+   ```
+   LLM_BASE_URL=https://api.example.com/v1
+   LLM_API_KEY=...
+   LLM_MODEL=...
+   # LLM_PROJECT=... или YANDEX_FOLDER_ID=...   (уходит в заголовок OpenAI-Project)
+   ```
+2. Запустите с флагом `--llm`:
+   ```bash
+   docker compose run --rm patentgen /work/input --out /work/out --llm
+   # или
+   docker run --rm --env-file .env -v "$PWD/input:/work/input:ro" -v "$PWD/out:/work/out" \
+     patentgen /work/input --llm
+   ```
+
+Файл `.env` добавлен в `.gitignore`, не коммитьте его. Кэш ответов в compose лежит в томе `llm-cache`.
+Чтобы сбросить кэш, выполните `docker volume rm <проект>_llm-cache`.
+
+## 7. Что получается на выходе
+
+| Файл | Содержимое |
+|---|---|
+| `out/report.json` | Какие файлы и как прочитаны, реестр соединений (номер в патенте, SMILES, InChIKey, исходные коды), таблица «код → номер», очередь ручной проверки, формула Маркуша и все замечания (`issues`) |
+| `out/activity.csv` | Только с `--bins`: таблица соединение × ассай с категорией, значением в нМ, исходной записью, числом повторов и предупреждениями |
+| `out/markush_comparison.csv` | Сравнение вариантов формулы Маркуша: узкий, средний, широкий |
+
+**Очередь проверки (`review_queue`)**: ссылки на соединения, которые инструмент не связал сам, например
+`ISM-037` в таблице при `Example 37` в синтезе. Если у пункта одна подсказка, её можно принять флагом
+`--accept-suggestions`. Остальные пункты нужно разобрать вручную.
+
+## 8. Примеры
+
+**Шумный встроенный набор: подтвердить подсказки, нумеровать по синтезу, классы активности по патенту:**
+
+```bash
+mkdir -p out
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/out:/work/out" patentgen \
+  /app/data/set01_wo2023083285/messy/inputs --accept-suggestions --numbering synthesis \
+  --bins 'usp1_ic50=A: <50; B: 50-1000; C: 1000-10000; D: >10000' \
+  --bins 'mda_mb_436_ic50=A: <50; B: 50-1000; C: 1000-10000; D: >10000'
+```
+
+**Собрать тестовый набор из опубликованного патента (`tools/split_patent.py`):**
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/data" --entrypoint python patentgen \
+  /app/tools/split_patent.py --patent /data/patent.txt --out /data/set02 --patent-id WO2023XXXXXX
+```
+
+**Интерактивная работа с библиотекой (Python REPL или bash внутри образа):**
+
+```bash
+docker run --rm -it --entrypoint python patentgen
+>>> from patentgen.ingest import ingest_folder
+>>> res = ingest_folder("/app/data/set01_wo2023083285/clean/inputs")
+>>> len(res.compounds)
+12
+
+docker run --rm -it --entrypoint bash patentgen
+```
+
+**Разработка без пересборки:** смонтируйте исходники поверх `/app`. Пакет установлен в режиме `-e`, поэтому
+правки видны сразу:
+
+```bash
+docker run --rm -v "$PWD/src:/app/src" -v "$PWD/tests:/app/tests" \
+  --entrypoint python -w /app patentgen -m pytest -q
+```
+
+## 9. Частые проблемы
+
+| Симптом | Причина и решение |
+|---|---|
+| `PermissionError: ... /work/out/...` | Папку `out` создал Docker от root. Создайте её заранее (`mkdir -p out`) и запускайте с `--user "$(id -u):$(id -g)"` (для compose задайте `HOST_UID`/`HOST_GID`) |
+| `LLMError: Missing environment variables` | Указан `--llm`, но нет `.env` или `--env-file` |
+| Много пунктов в `review_queue` | Коды в таблицах и текстах не совпадают с SDF. Попробуйте `--accept-suggestions`; остальное проверьте вручную |
+| `unclassified` и `no_bins_for_assay` в `activity.csv` | Для этого ассая не передан `--bins`, или идентификатор ассая написан иначе |
+| Сборка падает на `pip install` с ошибкой SSL | Корпоративный прокси: см. раздел 2 про `--secret id=ca` |
+
+## 10. Что лежит в репозитории
+
+- `Dockerfile`: образ на `python:3.12-slim-bookworm`, JRE 17 из `eclipse-temurin`, пользователь `app` (uid 1000).
+- `docker-compose.yml`: сервис `patentgen` (монтирует `./input` и `./out`) и сервис `tests` (профиль `test`).
+- `docker/pipeline.py`: тонкая обёртка над публичным API из `docs/INTERFACES.md`
+  (ingest, registry, bio, markush). Своей логики не добавляет.
+- `.env.example`: шаблон настроек LLM.
+- `.dockerignore`: в образ не попадают `.git`, `.cache`, `.env` и результаты.

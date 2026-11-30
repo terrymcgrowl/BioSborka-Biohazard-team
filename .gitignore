@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .cache/
 *.egg-info/
+.env
+out/
+input/
