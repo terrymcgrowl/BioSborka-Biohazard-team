@@ -163,3 +163,95 @@ Known limitations:
 - Канонизация таутомеров RDKit может менять форму записи (например, NH-таутомер) — одинаково для всей серии, но структура в спецификации может отличаться от нарисованной.
 - Имена позиций `R1…Rn` задаёт RGroupDecomposition (порядок обнаружения), а не химик; в пределах одного запуска они стабильны.
 - Покрытие считается по классам и диапазонам размеров, а не по перечислению: спецификация, построенная из серии, может покрывать молекулы, которых в серии не было.
+
+## markush/variants.py
+Last updated: 2026-11-30, task B2-3, commit: B2-3 (этот коммит; хэш см. `git log`)
+Status: done
+
+Три варианта формулы Маркуша (NARROW / MEDIUM / BROAD) из одной таблицы R-групп + метрики, таблица сравнения и текстовое резюме. Зависит от `markush/core.py` (B1): `covers`, `classify_group`, `SubstituentClass`, `MarkushSpec`. **LLM по умолчанию не используется**; если включён, он только предлагает классы, а каждое предложение проверяется кодом (`covers()` на всех соединениях + вложенность в BROAD).
+
+Правила обобщения лежат в `src/patentgen/markush/config/variants_rules.json` (JSON, т.к. `pyyaml` нет в зависимостях): размерные «корзины» (alkyl C1-3 → C1-4), широкие классы BROAD и их формулировки («5-10 membered heteroaryl, optionally substituted»), ограничения размера колец (SMARTS), параметры оценки размера.
+
+Определения: позиция *варьирует*, если в примерах ≥ `min_distinct_groups_to_vary` (по умолчанию 2) различных групп (H считается группой). На не варьирующих позициях все три варианта одинаковы (= NARROW).
+- NARROW: класс `hydrogen` + по одному `literal` на каждую наблюдаемую группу.
+- MEDIUM: группы одного типа объединяются в класс; для типов из `medium.size_rules` при ≥ `min_distinct_groups_to_generalize` различных группах верхняя граница округляется вверх до корзины; остальные — диапазон наблюдаемых размеров; F/Cl/Br → `halo`.
+- BROAD: наблюдаемый тип → широкий класс из `broad.classes` (границы расширяются до наблюдаемых, если нужно); необязательные `broad.companions` добавляют классы без примеров.
+
+### Функции
+```python
+def default_rules_path() -> Path
+def load_rules(path: str | Path | None = None) -> VariantRules
+def table_from_frame(core_smarts: str, frame: pd.DataFrame, closures: Sequence[mk.Closure] = ()) -> RGroupTable
+def table_from_decomposition(decomp: mk.DecompositionResult) -> RGroupTable
+def group_key(fragment: str) -> str
+def observations(frame: pd.DataFrame, position: str, issues: list[ValidationIssue]) -> list[Obs]
+def class_subsumes(outer: mk.SubstituentClass, inner: mk.SubstituentClass) -> bool
+def ring_smarts_for(typ: str, obs: Sequence[Obs], rules: VariantRules, variable: str, issues: list[ValidationIssue], explicit: str | None = None) -> str | None
+def build_narrow(table: RGroupTable) -> mk.MarkushSpec
+def build_medium(table: RGroupTable, rules: VariantRules | None = None) -> tuple[mk.MarkushSpec, list[ValidationIssue]]
+def build_broad(table: RGroupTable, rules: VariantRules | None = None) -> tuple[mk.MarkushSpec, list[ValidationIssue]]
+def alkyl_radical_counts(max_carbons: int) -> list[int]
+def count_alkyl_radicals(n_carbons: int) -> int
+def estimate_class_size(cls: mk.SubstituentClass, rules: VariantRules, *, alkyl_counts: list[int] | None = None) -> tuple[int, bool]
+def estimate_spec_size(spec: mk.MarkushSpec, rules: VariantRules) -> tuple[int, int]
+def check_estimate_order(estimates: dict[str, int]) -> list[ValidationIssue]
+def evaluate_variant(name: str, spec: mk.MarkushSpec, table: RGroupTable, rules: VariantRules) -> VariantMetrics
+def check_nesting(narrow: mk.MarkushSpec, medium: mk.MarkushSpec, broad: mk.MarkushSpec) -> NestingReport
+def propose_generalizations(table: RGroupTable, medium: mk.MarkushSpec, client: llm_mod.LLMClient | None = None) -> list[Proposal]
+def apply_proposals(table: RGroupTable, medium: mk.MarkushSpec, broad: mk.MarkushSpec, proposals: Sequence[Proposal]) -> tuple[mk.MarkushSpec, list[ProposalOutcome]]
+def comparison_table(metrics: dict[str, VariantMetrics], nesting: NestingReport) -> pd.DataFrame
+def support_table(metrics: dict[str, VariantMetrics]) -> pd.DataFrame
+def summarize_tradeoff(metrics: dict[str, VariantMetrics], nesting: NestingReport) -> str
+def build_variants(table: RGroupTable, rules: VariantRules | None = None, *, use_llm: bool = False, client: llm_mod.LLMClient | None = None) -> VariantSet
+```
+
+| Функция | Назначение | Вход / выход | Ошибки и предупреждения |
+|---|---|---|---|
+| `load_rules` | чтение и проверка файла правил | путь или `None` (файл пакета) → `VariantRules` | `ValueError` (pydantic) на неверный SMARTS/лишние ключи, `OSError` |
+| `table_from_decomposition` | таблица R-групп из `build_markush(...).decomposition` | → `RGroupTable` | не бросает кроме `ValueError` при пустой таблице; `COMPOUND_NOT_IN_TABLE` (warning) для не совпавших с ядром |
+| `table_from_frame` | таблица из DataFrame | → `RGroupTable` | `ValueError`: пусто / нет `smiles` / нет колонок `R<n>` / дубли id |
+| `build_narrow`, `build_medium`, `build_broad` | один вариант | → `MarkushSpec` (medium/broad ещё и `issues`) | `RING_RESTRICTION_DROPPED` (warning), `BROAD_CLASS_EXTENDED` (info), `MISSING_GROUP`/`GROUP_UNPARSABLE` (warning) |
+| `class_subsumes` | лежит ли класс `inner` целиком в `outer` (консервативно) | → `bool` | не бросает |
+| `estimate_class_size` / `estimate_spec_size` | оценка числа соединений: точный счёт для hydrogen/halo/unsubstituted alkyl, alkoxy (перебор RDKit), cycloalkyl; прочие классы — эвристический вес из правил (`is_open=True`) | → `(count, is_open)` / `(total, n_open)` | оценка — верхняя грубая граница (классы одной переменной не пересекаются, переменные независимы) |
+| `evaluate_variant` | покрытие (через `covers`), оценка, поддержка классами | → `VariantMetrics` | не бросает; `COVERAGE_LOSS` (error) если покрытие < 100 % |
+| `check_nesting` | NARROW ⊆ MEDIUM ⊆ BROAD по классам | → `NestingReport` | нарушения в `violations` |
+| `propose_generalizations` | запрос предложений у LLM через `llm.complete_json` (в LLM уходят только имена переменных, наблюдаемые фрагменты SMILES и метки классов) | → `list[Proposal]` | `llm.LLMError` |
+| `apply_proposals` | проверка и применение предложений к копии MEDIUM | → `(spec, outcomes)` | отклоняет: неизвестная переменная/тип, класс вне BROAD, несуществующая метка в `replaces`, уже покрыт, потеря покрытия (`covers`) |
+| `comparison_table` / `support_table` | таблицы сравнения / поддержки по классам | → `DataFrame` | — |
+| `summarize_tradeoff` | резюме «ширина vs поддержка» по шаблону, только вычисленные числа | → `str` | — |
+| `build_variants` | всё сразу | `use_llm=False` по умолчанию → `VariantSet` | не бросает на данных; `LLM_FAILED` (warning), `NESTING_VIOLATION`, `COVERAGE_LOSS` (error), `ESTIMATE_NOT_MONOTONE` (warning) |
+
+Колонки `VariantSet.comparison` (индекс narrow/medium/broad): `n_input, n_covered, coverage, est_covered_compounds, breadth_vs_narrow, est_open_classes, example_density, n_classes, n_supported_classes, support_share, n_weak_classes, weak_classes, nested_in_next`.
+
+### Классы данных
+- `RGroupTable` — dataclass: core_smarts: str, frame: DataFrame (индекс = id соединения; колонки `smiles`, `R1`…), closures: list[Closure], issues; свойство `positions`
+- `VariantRules` — pydantic (extra=forbid): min_distinct_groups_to_vary, ring_smarts, medium (MediumRules), broad (BroadRules), estimate (EstimateRules); также `ClassSpec`, `SizeRule`
+- `VariantMetrics` — dataclass: name, n_input, n_covered, coverage, uncovered{id→причины}, est_compounds, est_open_classes, example_density, n_classes, n_supported, support_share, weak_classes ['R1: C1-2 alkoxy'], class_support[ClassSupport], issues
+- `ClassSupport` — dataclass: variant, variable, label, n_examples, compound_ids, weak
+- `NestingReport` — dataclass: narrow_in_medium, medium_in_broad, violations; свойство `ok`
+- `Proposal / GeneralizationProposals` — pydantic-схема ответа LLM: variable, type, min_c, max_c, optionally_substituted, replaces (метки заменяемых классов), rationale
+- `ProposalOutcome` — dataclass: variable, label, accepted, reason
+- `VariantSet` — dataclass: specs{'narrow','medium','broad'→MarkushSpec}, metrics, nesting, comparison (DataFrame), support (DataFrame), summary (str), proposals, issues
+- `Obs` — dataclass: одна наблюдаемая группа (compound_id, fragment, key, cls, mol)
+
+### Пример
+```python
+from rdkit import Chem
+from patentgen.markush import core as mk, variants as vr
+res = mk.build_markush(mols, ids)                       # B1
+table = vr.table_from_decomposition(res.decomposition)
+vs = vr.build_variants(table)                           # vs = vr.build_variants(table, use_llm=True, client=client) — с проверкой предложений
+print(vs.comparison); print(vs.summary)
+assert vs.nesting.ok and all(m.coverage == 1.0 for m in vs.metrics.values())
+medium_spec = vs.specs["medium"]                        # markush.core.MarkushSpec
+```
+
+Known limitations:
+- Опирается на приватные помощники `markush/core.py` (`_class_accepts`, `_smiles_keep_h`, `_canon`, `_SUBSUMES`, `_RING_TYPES`, `_NO_SIZE_TYPES`, `_HALOGENS`); при их изменении в B1 тесты `test_support_matches_covers_probe` и `test_class_subsumes_*` это покажут. Желательно сделать их публичными в core.
+- Размер кольца в `SubstituentClass` не моделируется; формулировки «5-10 membered» / «C3-8 cycloalkyl» обеспечиваются SMARTS-ограничением по наименьшему кольцу присоединённого атома (`ring_smarts`); если наблюдаемая группа его нарушает, ограничение снимается с предупреждением. Это приближение, оно не подсчитывает ring members всей системы.
+- Оценка числа соединений — порядок величины: «открытые» классы получают эвристический вес из правил (не химические данные); пересечения классов, стереохимия, замыкания колец и химическая реализуемость не учитываются. Абсолютные числа для BROAD нельзя цитировать в тексте заявки.
+- Проверка вложенности консервативна (по классам, не по множествам соединений): класс, лежащий в объединении нескольких внешних классов, может быть признан нарушением.
+- «Поддержка» — наличие ≥ 1 примера у класса; её дополняет `example_density` (доля примеров от оценки охвата). Классы без примеров возникают только из `broad.companions` и принятых предложений LLM.
+- Названия групп (метил и т. п.) здесь не генерируются: глоссарий NARROW содержит SMILES групп; имена — задача рендера.
+- Файл правил находится внутри пакета; для установки не в режиме `-e` в `pyproject.toml` нужно добавить package-data для `markush/config/*.json` (не входит в эту задачу).
+- Стереохимия не моделируется (ограничение `core`).
