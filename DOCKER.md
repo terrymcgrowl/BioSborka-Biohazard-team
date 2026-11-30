@@ -180,6 +180,18 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/out:/work/out" patentgen \
   --bins 'mda_mb_436_ic50=A: <50; B: 50-1000; C: 1000-10000; D: >10000'
 ```
 
+**Второй встроенный набор (открытые данные ChEMBL, 24 соединения с IC50):**
+
+```bash
+docker run --rm patentgen /app/data/set02_chembl3638592/clean/inputs \
+  --bins 'pi3k_ic50=A: <50; B: 50-200; C: >=200'
+# «грязный» вариант тех же данных:
+docker run --rm patentgen /app/data/set02_chembl3638592/messy/inputs --accept-suggestions \
+  --bins 'ic50=A: <50; B: 50-200; C: >=200'
+```
+
+Описание набора: `data/set02_chembl3638592/README.md`.
+
 **Собрать тестовый набор из опубликованного патента (`tools/split_patent.py`):**
 
 ```bash
