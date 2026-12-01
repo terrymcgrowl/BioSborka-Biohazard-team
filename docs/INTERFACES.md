@@ -496,3 +496,36 @@ rt.add_docx_section(doc, rep)          # или rt.write_docx(rep, "objections.d
 ```
 
 Known limitations: (1) текстовая проверка детектора 5 понимает только шаблон `The compound of claim N, wherein R2 is ...` (как пишут B3 и K4); для точной проверки передавайте `restrictions`; (2) детектор 3 смотрит только цепочечные классы с закрытым диапазоном по числу атомов C (alkyl, alkoxy, ...); размер колец (5-10 membered) не проверяется; (3) список расплывчатых терминов фиксированный, настраивается через `RedTeamConfig.vague_terms`; (4) `docx_export.export_docx` пока не вызывает `add_docx_section` сам: приложение добавляется в пайплайне J1 (или в отдельный файл через `write_docx`).
+
+## validate/__init__.py (A5, готово)
+Last updated: 2026-12-01, task A5 (роль A). Status: done. Валидатор согласованности черновика с его же данными. Только предупреждает, никогда не бросает. Текст проверяется **до** рендера (с `{{cmpd:ID}}`).
+
+```python
+from patentgen import validate
+issues = validate.run_all(draft, registry=None, sources=(), *, spec=None) -> list[ValidationIssue]
+validate.to_markdown(issues, title="Validation report") -> str          # группировка error / warning / info
+validate.check_coverage(draft, spec) / check_numbering(draft) / check_examples_data(draft) / check_claim_refs(draft, spec)
+validate.check_definitions(draft, spec) / check_numbers(draft, sources, spec=None) / check_placeholders(draft) / check_citations(draft, sources)
+```
+- `draft`: `PatentDraft` после `sections.store_in_draft` (нужны `compounds` с `patent_number`, `syntheses`, `results` после `Registry.attach`, `activity_bins`, `claims`, `sections`). Если `draft.compounds` пуст, берутся `registry.compounds`.
+- `spec`: `markush.core.MarkushSpec` выбранного варианта (`vs.specs["medium"]`). Без него проверки 1 и 5 пропускаются (info `V0_SKIPPED`), проверка 4 смотрит только ссылки на соединения.
+- `sources`: дополнительные сырые тексты входов (например, background), к текстам синтеза/протоколов, значениям результатов и бинам из `draft`.
+
+| # | проверка | коды | severity |
+|---|---|---|---|
+| 1 | каждое соединение покрыто Маркушем (`markush.core.covers`) | `V1_NOT_COVERED`, `V1_BAD_STRUCTURE` | error / warning |
+| 2 | номера 1..N без дыр и повторов; нет `{{cmpd:}}`/`{{structure:}}` на несуществующие соединения | `V2_UNNUMBERED`, `V2_DUPLICATE_NUMBER`, `V2_NUMBERING_GAP`, `V2_DANGLING_REF` | error |
+| 3 | у каждого примера есть синтез и результат ассая (строка `ND` = явная пометка «нет данных») | `V3_NO_SYNTHESIS`, `V3_NO_ASSAY` | warning |
+| 4 | пункты ссылаются только на существующие переменные и соединения (`sections.check_claims`) | `CLAIM_*` | error |
+| 5 | строки определений в DETAILED DESCRIPTION равны `sections.variable_definitions(spec)` | `V5_DEFINITION_MISSING`, `V5_DEFINITION_EXTRA` | error |
+| 6 | каждое отдельно стоящее число в тексте есть в исходных данных (не считаются: плейсхолдеры, `C1-6`, `R1`, номера пунктов, заголовки, номера таблиц) | `V6_NUMBER_NOT_IN_SOURCE` | warning |
+| 7 | нет остатков шаблона: неизвестные `{{...}}`, `{name}`, `[INSERT ...]`, TODO/TBD/XXX | `V7_PLACEHOLDER` | error |
+| 8 | ссылки на литературу (`X et al.`, `WO 2023/083285`, DOI, PMID, J. Med. Chem.) есть во входах | `V8_CITATION_NOT_IN_INPUTS` | error |
+
+Пример:
+```python
+from patentgen import validate
+draft.issues = [*draft.issues, *validate.run_all(draft, reg, spec=vs.specs["medium"])]
+Path("validation.md").write_text(validate.to_markdown(draft.issues))
+```
+Known limitations: (1) проверка 6 сравнивает числа как значения (151.10 = 151.1) по всему корпусу источников, а не по конкретному месту; (2) проверка 8 ищет цитаты по шаблонам, свободный стиль ссылок может пройти мимо; (3) HTML-отчёта нет, только markdown.
