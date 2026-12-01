@@ -38,6 +38,9 @@ The run writes `draft.docx` (sections, claims, structures, activity tables, Revi
 Objections, Traceability), `claims.txt`, `sar_table.csv`, `activity.csv`, `markush_comparison.csv`,
 `report.json` and, with `--scope`, `scope_map.png`, `scope_curve.png`, `scope_slider.csv`, `holdout.csv`.
 Scope metrics are internal heuristics for drafting decisions, not a legal assessment.
+`report.json` also holds `input_sha256` (fingerprint of every input file). `MH_MISMATCH` names the compound(s) whose
+calculated [M+H]+ fits the found mass (likely swapped labels). Robustness checks: `tests/test_robustness.py`.
+Ideas taken from other teams' open solutions: [docs/IDEAS_FROM_OTHER_TEAMS.md](docs/IDEAS_FROM_OTHER_TEAMS.md).
 
 LLM access (only for text extraction and prose polishing, always through `patentgen.llm`):
 `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (OpenAI-compatible API). Responses are cached in `.cache/`.

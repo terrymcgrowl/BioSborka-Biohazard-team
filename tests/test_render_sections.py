@@ -625,6 +625,13 @@ def test_examples_mh_mismatch_warns(ctx):
     assert "MH_MISMATCH" in codes(sec.examples(ctx).issues)
 
 
+def test_examples_mh_mismatch_names_compound_whose_mass_fits(ctx):
+    other = next(c for c in ctx.compounds if c.id != ctx.syntheses[1].compound_id and c.smiles)
+    ctx.syntheses[1].analytics["mh"] = [sec._calc_mh(other.smiles)]
+    issue = next(i for i in sec.examples(ctx).issues if i.code == "MH_MISMATCH")
+    assert other.id in issue.message and other.id in issue.refs
+
+
 def test_examples_mh_ok_has_no_mismatch(ctx):
     assert "MH_MISMATCH" not in codes(sec.examples(ctx).issues)
 

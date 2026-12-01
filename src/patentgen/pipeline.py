@@ -8,6 +8,7 @@ Only glue: every step is a public function from docs/INTERFACES.md. Validators w
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -69,6 +70,9 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
 
     ing = ingest_folder(input_dir, llm=llm)
     report["files"] = ing.files
+    # input fingerprints make a run reproducible / comparable (idea from burokratin)
+    report["input_sha256"] = {rel: hashlib.sha256((Path(input_dir) / rel).read_bytes()).hexdigest()
+                              for rel in sorted(ing.files)}
     issues += ing.issues
     log(f"[ingest] files={len(ing.files)} compounds={len(ing.compounds)} syntheses={len(ing.syntheses)} "
         f"protocols={len(ing.protocols)} results={len(ing.results)}")

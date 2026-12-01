@@ -894,6 +894,11 @@ def _entry(rec: SynthesisRecord, ref: str, issues: list[ValidationIssue]) -> Exa
     return ExampleEntry(procedure=rec.text, yield_pct=rec.yield_pct, lines=lines, source=rec.source)
 
 
+def _calc_mh(smiles: str | None) -> float | None:
+    mol = Chem.MolFromSmiles(smiles) if smiles else None
+    return round(Descriptors.ExactMolWt(mol) + PROTON_MASS, 4) if mol is not None else None
+
+
 def build_example_blocks(ctx: SectionContext) -> tuple[list[ExampleBlock], list[ValidationIssue]]:
     """Examples blocks: intermediates first (records without compound_id), then one block per compound that has
     a synthesis record, in patent-number order if all numbers are assigned, else in input order. Formulas and
@@ -919,6 +924,7 @@ def build_example_blocks(ctx: SectionContext) -> tuple[list[ExampleBlock], list[
             blocks.append(ExampleBlock(heading=f"## {title}", compound_id=None, name=None, formula=None,
                                        calc_mh=None, entries=[_entry(rec, ref, issues)]))
     missing_syn: list[str] = []
+    calc_by_id = {c.id: _calc_mh(c.smiles) for c in ctx.compounds}
     for c in _ordered_compounds(ctx):
         recs = by_compound.get(c.id)
         if not recs:
@@ -926,7 +932,7 @@ def build_example_blocks(ctx: SectionContext) -> tuple[list[ExampleBlock], list[
             continue
         mol = Chem.MolFromSmiles(c.smiles) if c.smiles else None
         formula = rdMolDescriptors.CalcMolFormula(mol) if mol is not None else None
-        calc = round(Descriptors.ExactMolWt(mol) + PROTON_MASS, 4) if mol is not None else None
+        calc = calc_by_id[c.id]
         if mol is None:
             issues.append(_issue("warning", "NO_STRUCTURE", f"compound {c.id} has no valid structure; "
                                  "no formula is given", [c.id]))
@@ -936,9 +942,13 @@ def build_example_blocks(ctx: SectionContext) -> tuple[list[ExampleBlock], list[
         if calc is not None:
             found = [f for r in recs for f in _found_mh(r.analytics)]
             if found and not any(abs(f - calc) <= MH_TOLERANCE for f in found):
+                # idea from another Biosborka team (burokratin): match the found mass against every structure
+                fits = sorted(o for o, m in calc_by_id.items()
+                              if o != c.id and m is not None and any(abs(f - m) <= MH_TOLERANCE for f in found))
+                hint = f"; it fits compound(s) {', '.join(fits)} - check for swapped labels" if fits else ""
                 issues.append(_issue("warning", "MH_MISMATCH",
                                      f"compound {c.id}: found [M+H]+ {found} differs from the calculated "
-                                     f"{calc:.2f} by more than {MH_TOLERANCE}", [c.id]))
+                                     f"{calc:.2f} by more than {MH_TOLERANCE}{hint}", [c.id, *fits]))
         name = _display_name(c)
         heading = f"## Example {ph('cmpd', c.id)}" + (f": {name}" if name else "")
         blocks.append(ExampleBlock(heading=heading, compound_id=c.id, name=name, formula=formula,
