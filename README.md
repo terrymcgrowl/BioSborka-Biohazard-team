@@ -6,8 +6,8 @@ texts) into an editable DOCX draft of an international patent application (Engli
 Status (2026-12-01): ingest (A2), compound registry and numbering (A3), activity binning (A4), Markush
 core and three variants (B1-B2), patent sections and claims (B3), DOCX export (B4), SAR claim ladder (K4,
 `patentgen.scope.sar`) and Examiner Objections report (K5, `patentgen.validate.redteam`) are done.
-In progress: consistency validator (A5), end-to-end pipeline and CLI (J1), Streamlit UI (B5), Scope Engine
-K1-K3. Project rules: see the project's `CONTEXT.md`; public APIs: `docs/INTERFACES.md`.
+Also done: consistency validator (A5), end-to-end pipeline and CLI (J1), Scope Engine K1-K3
+(`patentgen.scope`), provenance and verified names (K6), benchmark (K7) and a minimal Streamlit UI (B5). Project rules: see the project's `CONTEXT.md`; public APIs: `docs/INTERFACES.md`.
 
 | Module | Task | What it does |
 |---|---|---|
@@ -16,13 +16,28 @@ K1-K3. Project rules: see the project's `CONTEXT.md`; public APIs: `docs/INTERFA
 | `patentgen.bio` | A4 | activity categories (A/B/C...) from IC50 values and qualifiers |
 | `patentgen.markush` | B1-B2 | common core, R-groups, `covers()`, narrow / medium / broad variants with metrics |
 | `patentgen.render` | B3-B4 | Summary, Detailed Description, Examples, Claims; DOCX |
+| `patentgen.pipeline` | J1 | one run from a folder of inputs to DOCX; CLI `patentgen run` |
+| `patentgen.scope.{fragments,sampler,metrics,slider}` | K1 | Scope Slider: sampling the claimed space and its metrics |
+| `patentgen.scope.map` / `patentgen.scope.holdout` | K2-K3 | chemical space map, scope-vs-support curve, hold-out check |
+| `patentgen.ui.app` | B5 | Streamlit interface over the pipeline |
+| `patentgen.validate` | A5 | eight consistency checks over the finished draft |
 | `patentgen.scope.sar` | K4 | SAR table, nested claim tiers, dependent claims, inactive-in-scope examples |
 | `patentgen.validate.redteam` | K5 | 'Examiner Objections': 7 deterministic checks, Markdown + DOCX (drafting aid, not legal advice) |
 
 ```
 pip install -e .[dev]
 pytest
+
+patentgen run --input data/set01_wo2023083285/clean/inputs --out out \
+              --bins "usp1_ic50=A: <50; B: 50-1000; C: 1000-10000; D: >=10000" \
+              --target USP1 --disease cancer --scope
+streamlit run src/patentgen/ui/app.py
 ```
+
+The run writes `draft.docx` (sections, claims, structures, activity tables, Review notes, Examiner
+Objections, Traceability), `claims.txt`, `sar_table.csv`, `activity.csv`, `markush_comparison.csv`,
+`report.json` and, with `--scope`, `scope_map.png`, `scope_curve.png`, `scope_slider.csv`, `holdout.csv`.
+Scope metrics are internal heuristics for drafting decisions, not a legal assessment.
 
 LLM access (only for text extraction and prose polishing, always through `patentgen.llm`):
 `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (OpenAI-compatible API). Responses are cached in `.cache/`.

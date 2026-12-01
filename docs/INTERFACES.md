@@ -558,3 +558,73 @@ Last updated: 2026-12-01, task K7 (роль A). Status: done (без LLM-баз�
 python tools/benchmark.py [--llm] [--out benchmark]     # results.md, results.json, results.png
 ```
 Прогоняет ingest -> registry -> binning -> Маркуш (3 варианта) -> sections -> A5 на set01/set02 (clean, messy и messy с `accept_candidates`) и сравнивает с золотом: `gold/mapping.json` + `gold/activity_classes.json` (set01), `activity_reference.csv` (set02). Метрики: `structures_found`, `link_accuracy`, `numbering_gapless`, `activity_accuracy` (set01: категория по золотым бинам; set02: IC50 в пределах 1 %), `coverage_<variant>`, `holdout_<variant>` (если есть K3 `scope.holdout.holdout_coverage(mols, ids) -> DataFrame[variant x mean]`, иначе n/a), `val_errors`/`val_warnings` (A5). Базовая линия `--llm`: один промпт со всеми входами, без реестра и валидации, оценивается по `activity_accuracy` по коду соединения. Пишутся только измеренные числа. Последний прогон лежит в `docs/benchmark/`.
+
+## pipeline.py (J1, готово)
+Last updated: 2026-12-01, task J1 (роль B). Status: done.
+```python
+from patentgen.pipeline import run, parse_bins, RunResult, summary_text
+bins = parse_bins(["usp1_ic50=A: <50; B: 50-1000; C: 1000-10000; D: >=10000"])   # или путь к файлу с такими строками
+res = run(input_dir, out_dir, *, bins=(), markush="medium", numbering="source", accept_suggestions=False,
+          llm=None, sar_assay=None, target=None, disease=None, polish=False, scope=False,
+          docx_name="draft.docx", title=None, no_markush=False, verbose=False, log=print) -> RunResult
+```
+`RunResult`: `draft: PatentDraft`, `registry`, `variants: VariantSet | None`, `variant: str`, `outputs: dict[str, Path]`, `report: dict`, `unmatched: int`, свойство `issues`.
+
+Порядок: ingest (A2) → registry + numbering (A3) → binning (A4, если `bins`) → Маркуш и варианты (B1-B2) → SAR-лестница (K4, если `bins`) → названия через OPSIN (K6b, только при `llm`) → секции и пункты (B3) → `validate.run_all` (A5) → Examiner Objections (K5) → Scope Engine (K1-K3, при `scope=True`) → DOCX (B4) + Traceability (K6a). Валидаторы только предупреждают. Если Маркуш не строится (`ValueError`/`RuntimeError`), пишется `MARKUSH_FAILED` и DOCX всё равно собирается.
+
+Ключи `outputs`: `activity`, `markush_comparison`, `sar_table`, `claims`, `examiner_objections`, `scope_slider`, `scope_curve`, `scope_map`, `holdout`, `docx`, `report`.
+
+CLI (entry point `patentgen`, он же `docker/pipeline.py`):
+```bash
+patentgen run --input DIR --out out --bins "usp1_ic50=A: <50; B: 50-1000; C: >=1000" \
+              --markush medium --target USP1 --disease cancer [--scope] [--llm --polish] [--no-markush]
+```
+`summary_text(res)` — экран итогов: соединения, очередь ручной проверки, покрытие по вариантам, счётчик замечаний, пути файлов.
+
+Known limitations: (1) `--polish` требует `--llm`; без ключей LLM шаг молча не выполняется; (2) ассаи для секций берутся из `--bins` (label = id ассая), отдельных подписей пока нет; (3) при `--no-markush` нет пунктов, SAR и red-team: DOCX содержит только данные и приложения.
+
+## scope/{fragments,sampler,metrics,slider}.py (K1, готово)
+Last updated: 2026-12-01, task K1 (роль B). Status: done. Метрики — внутренние эвристики, не юридическая оценка.
+```python
+from patentgen.scope import fragments as frg, sampler as sp, metrics as met, slider as sl
+frg.library() -> {тип класса: (фрагменты '*...',)};  frg.fragments_for(cls, limit=None) -> list[str]
+sp.observed_groups(table: RGroupTable) -> {переменная: ['*C(=O)N(C)C', '*[H]', ...]}
+sp.sample_space(spec, n=3000, seed=0, *, max_attempts=None, observed=None) -> SampleResult(molecules, smiles, n_attempts, n_failed, choices, issues)
+met.evaluate_scope(name, spec, table, *, n=500, seed=0, rules=None, examples=None, observed=None) -> ScopeMetrics
+met.plausible_share(mols, baseline=None) -> float;  met.alerts(mol) -> set[str];  met.max_similarities(sampled, examples) -> list[float]
+sl.build_steps(narrow, broad, rules=None, max_steps=8) -> (specs, labels)
+sl.run_slider(variants: VariantSet, table, *, n=300, seed=0, rules=None, max_steps=8) -> SliderResult
+sl.describe(res) -> str
+```
+`ScopeMetrics`: `log10_size`, `est_size` (оценка B2), `n_sampled`, `plausible_share` (санитизация + PAINS/Brenk, алерты самих примеров не считаются), `median_similarity` (медиана максимального Tanimoto Morgan r=2/2048 до примеров), `far_zone_share` (доля ниже `FAR_ZONE_THRESHOLD = 0.35`), `support_share`, `example_coverage`, `sampled_smiles`, `similarities`, `issues`; `.row()` — строка таблицы.
+`SliderResult`: `table` (DataFrame, индекс `step`, колонка `generalized`), `specs`, `metrics`, `knee` (индекс шага с максимальным приростом log10 размера на единицу прироста «далёкой зоны»), `issues`, `knee_step`.
+
+Сэмплирование детерминировано при фиксированном `seed`: фрагмент на каждую переменную, `Chem.molzip`, санитизация, дедупликация по InChIKey. Словарь фрагментов = библиотека по типам классов + наблюдаемые группы примеров (`observed`), иначе большие классы вроде `C17-21 heteroaryl` нечем сэмплировать.
+
+Known limitations: (1) сэмплирование равномерно по спискам фрагментов, это не химически взвешенный перебор пространства; абсолютные числа сравнимы только между вариантами одной серии; (2) библиотека фрагментов небольшая и ручная, «широкие» классы представлены лишь частично; (3) на сериях с большим общим ядром `far_zone_share` может быть 0 при любом варианте: отпечаток определяется ядром; (4) замыкания колец (`closures`) не сэмплируются; (5) `plausible_share` опирается на PAINS/Brenk, это грубый фильтр, а не оценка синтезируемости.
+
+## scope/map.py (K2, готово) и scope/holdout.py (K3, готово)
+Last updated: 2026-12-01, tasks K2/K3 (роль B). Status: done. Нужны `matplotlib` и `scikit-learn` (экстра `dev`).
+```python
+from patentgen.scope import map as smap, holdout as ho
+smap.categories_from_binning(binning, bins=(), assay=None) -> {compound_id: 'A'}
+smap.plot_scope_map(example_smiles, sampled_smiles, categories, out_png, *, ids=None, title=..., max_sampled=2000) -> Path
+smap.plot_scope_curve(slider_result, out_png, title=...) -> Path
+smap.add_docx_figures(doc, scope_map, scope_curve, *, holdout_text=None, slider_text=None, heading_level=1) -> None
+ho.run_holdout(table, *, n_splits=5, rules=None) -> HoldoutResult(table, per_fold, text, issues)
+ho.folds(ids, n_splits=5) -> list[list[str]]        # leave-one-out при <= 40 соединениях
+ho.holdout_coverage(mols, ids=None, *, n_splits=5) -> DataFrame[variant x mean_coverage]   # для K7
+```
+Карта: PCA (2 компоненты) по Morgan-отпечаткам; примеры — крупные маркеры по категориям активности, сэмплы — мелкие точки, цвет = `1 - max Tanimoto` до ближайшего примера. Кривая: `log10_size` против `far_zone_share` по шагам слайдера, колено обведено. PNG 300 dpi, подпись-дисклеймер на рисунке.
+`HoldoutResult.table`: индекс `narrow/medium/broad`, колонки `mean_coverage`, `min_coverage`, `n_folds`, `n_held_out`; `text` — абзац по шаблону (без LLM) с пометкой, что это внутренняя эвристика. Issues: `HOLDOUT_TOO_FEW`, `HOLDOUT_FOLD_FAILED`, `HOLDOUT_NOT_ORDERED`.
+
+Known limitations: (1) фолды детерминированы порядком ввода, без стратификации по активности; (2) при leave-one-out `min_coverage` почти всегда 0 (одно соединение в фолде) — смотреть на среднее; (3) PCA на бинарных отпечатках объясняет мало дисперсии (обычно 10-20 %), карта — качественная картинка, а не метрика.
+
+## ui/app.py (B5, готово)
+Last updated: 2026-12-01, task B5 (роль B). Status: done (минимальный интерфейс).
+```bash
+streamlit run src/patentgen/ui/app.py
+```
+Сайдбар: демо-набор или загрузка файлов, бины активности, вариант для пункта 1, нумерация, target/disease, галочки «Scope Engine» и «принимать однозначные подсказки реестра», кнопка Run. Вкладки: Data (соединения + очередь ручной проверки), Activity, Markush (сравнение вариантов, резюме, ядро, глоссарий), Sections (секции и пункты), Validation (замечания A5 + Examiner Objections), Scope (карта, кривая, holdout), Export (скачивание DOCX и всех CSV). Состояние — один `RunResult` в `st.session_state`; вся логика в `pipeline.run`, в UI вычислений нет.
+
+Known limitations: (1) правка секций и ручное связывание соединений пока не поддержаны (только просмотр и повторный прогон с другими параметрами); (2) загруженные файлы и выход кладутся во временные папки, проект не сохраняется; (3) интерфейс не тестируется автотестами, кроме проверки, что модуль компилируется.

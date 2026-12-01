@@ -51,3 +51,14 @@ def test_cli_run_and_bins_file(tmp_path: Path, capsys) -> None:
 def test_no_markush_still_writes_docx(tmp_path: Path) -> None:
     res = run(SET01, tmp_path, no_markush=True, log=lambda s: None)
     assert res.variants is None and res.outputs["docx"].exists()
+
+
+def test_ui_app_compiles_and_demo_folders_exist() -> None:
+    """B5 smoke test: the Streamlit app runs on import, so only compile it and check the demo paths."""
+    import ast
+
+    src = Path(__file__).resolve().parents[1] / "src/patentgen/ui/app.py"
+    tree = compile(src.read_text("utf-8"), str(src), "exec", ast.PyCF_ONLY_AST)
+    assert tree is not None
+    repo = src.resolve().parents[3]
+    assert (repo / "data/set01_wo2023083285/clean/inputs").is_dir()

@@ -113,3 +113,10 @@ def describe(res: HoldoutResult) -> str:
         reading += (" Even the broadest formula misses most compounds it was not built from, so the claim "
                     "rests largely on the examples themselves.")
     return (f"Hold-out check ({kind}, {n_folds} folds): " + "; ".join(parts) + ". " + reading + " " + DISCLAIMER)
+
+
+def holdout_coverage(mols, ids=None, *, n_splits: int = 5) -> pd.DataFrame:
+    """Convenience for K7: build the R-group table from molecules and return ``variant x mean_coverage``."""
+    res = mk.build_markush(list(mols), list(ids) if ids is not None else None)
+    out = run_holdout(vr.table_from_decomposition(res.decomposition), n_splits=n_splits)
+    return out.table[["mean_coverage"]] if not out.table.empty else out.table
