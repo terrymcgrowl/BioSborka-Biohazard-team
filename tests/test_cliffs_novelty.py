@@ -99,3 +99,16 @@ def test_redteam_skips_the_new_detectors_without_input():
     rep = rt.run_redteam(rt.RedTeamInput(claims=[], spec=mk.MarkushSpec(core_smarts="c1ccccc1", variables={},
                                                                        glossary={})))
     assert {"ACTIVITY_CLIFF", "KNOWN_SCAFFOLD"} <= set(rep.skipped)
+
+
+def test_claims_tree_parents_and_png(tmp_path):
+    from patentgen.models import Claim
+    from patentgen.render.claims_tree import parents, plot_claims_tree
+    claims = [Claim(number=1, text="A compound of Formula (I)."),
+              Claim(number=2, text="The compound of claim 1, wherein R1 is methyl."),
+              Claim(number=3, text="The compound of claim 2, wherein R2 is ethyl."),
+              Claim(number=4, text="A pharmaceutical composition comprising the compound of claim 1.",
+                    depends_on=[1])]
+    assert parents(claims) == {1: None, 2: 1, 3: 2, 4: 1}
+    out = plot_claims_tree(claims, tmp_path / "t.png")
+    assert out.exists() and out.stat().st_size > 1000

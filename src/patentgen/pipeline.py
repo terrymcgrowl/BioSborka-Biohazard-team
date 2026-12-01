@@ -166,6 +166,11 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
         issues = draft.issues
         res.outputs["claims"] = out / "claims.txt"
         res.outputs["claims"].write_text(render(bundle.claims.text) + "\n", "utf-8")
+        try:
+            from patentgen.render.claims_tree import plot_claims_tree
+            res.outputs["claims_tree"] = plot_claims_tree(bundle.claims.claims, out / "claims_tree.png")
+        except Exception as e:  # noqa: BLE001 - matplotlib is a dev extra; the figure is a reading aid
+            log(f"[claims-tree] skipped: {type(e).__name__}: {e}")
         log(f"[sections] {len(bundle.claims.claims)} claims from the {markush} variant")
 
         issues += _validate(draft, reg, spec, log)

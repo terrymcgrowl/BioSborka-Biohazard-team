@@ -132,6 +132,9 @@ def _show(res: RunResult) -> None:
             with st.expander(key.title(), expanded=False):
                 st.text(res.draft.sections.get(key, "(empty)"))
         claims = res.outputs.get("claims")
+        tree = res.outputs.get("claims_tree")
+        if tree and tree.exists():
+            st.image(str(tree))
         st.subheader("Claims")
         st.text(claims.read_text("utf-8") if claims and claims.exists() else "(none)")
 
