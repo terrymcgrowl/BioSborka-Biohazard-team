@@ -156,7 +156,7 @@ def _holdout(comps) -> dict:
     try:
         from rdkit import Chem
         df = holdout.holdout_coverage([Chem.MolFromSmiles(c.smiles) for c in comps], [c.id for c in comps])
-        return {f"holdout_{v}": float(df.loc[v, "mean"]) for v in df.index}
+        return {f"holdout_{v}": float(df.loc[v, "mean_coverage" if "mean_coverage" in df.columns else "mean"]) for v in df.index}
     except Exception as e:
         return {"holdout": f"n/a ({type(e).__name__}: {e})"}
 
