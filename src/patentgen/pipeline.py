@@ -58,7 +58,8 @@ def parse_bins(items: Sequence[str]) -> list[ActivityBin]:
 def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBin] = (), markush: str = "medium",
         numbering: str = "source", accept_suggestions: bool = False, llm: Any = None, sar_assay: str | None = None,
         target: str | None = None, disease: str | None = None, polish: bool = False, scope: bool = False,
-        docx_name: str = "draft.docx", title: str | None = None, no_markush: bool = False, verbose: bool = False,
+        docx_name: str = "draft.docx", title: str | None = None, no_markush: bool = False,
+        cliffs: bool = True, novelty: bool = True, verbose: bool = False,
         log: Callable[[str], None] = print) -> RunResult:
     from patentgen.ingest import ingest_folder
     from patentgen.registry import accept_candidates, assign_numbers, build_from_ingest, render_placeholders
@@ -168,7 +169,10 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
         log(f"[sections] {len(bundle.claims.claims)} claims from the {markush} variant")
 
         issues += _validate(draft, reg, spec, log)
-        appendices.append(_redteam(res, bundle, spec, rtable, sar_out, results, comps, render, out, log))
+        found_cliffs = _cliffs(res, rtable, comps, results, bins, sar_assay, out, log) if cliffs else None
+        nov_rep = _novelty(res, comps, log) if novelty else None
+        appendices.append(_redteam(res, bundle, spec, rtable, sar_out, results, comps, render, out, log,
+                                   cliffs=found_cliffs, novelty=nov_rep))
         if scope:
             appendices.append(_scope(res, vs, rtable, comps, br, bins, out, log))
     else:
@@ -214,6 +218,42 @@ def _sar(res: RunResult, rtable, vs, bins, br, sar_assay, out: Path, log):
     return s
 
 
+def _cliffs(res: RunResult, rtable, comps, results, bins, sar_assay, out: Path, log):
+    """Activity cliffs + Free-Wilson contributions for one assay (scope.cliffs)."""
+    from patentgen.scope import cliffs as cl
+    assays = [b.assay_id for b in bins] or sorted({r.assay_id for r in results})
+    assay = sar_assay or (assays[0] if assays else None)
+    if assay is None:
+        return []
+    values = cl.values_nM(results, assay)
+    if len(values) < 3:
+        log(f"[cliffs] skipped: {len(values)} numeric values for assay {assay!r}")
+        return []
+    found = cl.find_cliffs({c.id: c.smiles for c in comps}, values, table=rtable)
+    num = {c.id: c.patent_number for c in res.registry.compounds}
+    res.report["cliffs"] = {"assay": assay, "n": len(found),
+                            "pairs": [{"strong": num.get(c.strong, c.strong), "weak": num.get(c.weak, c.weak),
+                                       "similarity": c.similarity, "fold": c.fold,
+                                       "changed": sorted(c.changes)} for c in found[:10]]}
+    fw = cl.free_wilson(rtable, values) if rtable is not None else None
+    if fw is not None:
+        res.outputs["free_wilson"] = out / "free_wilson.csv"
+        fw.table.to_csv(res.outputs["free_wilson"], index=False)
+        res.report["free_wilson"] = {"baseline_pIC50": fw.baseline, "r2": fw.r2, "n_compounds": fw.n_compounds}
+    log(f"[cliffs] assay={assay} cliffs={len(found)}" + (f" free_wilson r2={fw.r2}" if fw else ""))
+    return found
+
+
+def _novelty(res: RunResult, comps, log):
+    """K9 offline: are the example scaffolds already in SureChEMBL?"""
+    from patentgen.novelty import check_novelty
+    rep = check_novelty({c.id: c.smiles for c in comps})
+    res.report["novelty"] = rep.summary() | ({"reason": rep.reason} if rep.reason else {})
+    log(f"[novelty] {rep.status}: " + (rep.reason or
+        f"{rep.n_scaffold_known}/{len(rep.hits)} scaffolds already in {rep.database}"))
+    return rep
+
+
 def _validate(draft: PatentDraft, reg, spec, log) -> list[ValidationIssue]:
     try:
         from patentgen.validate import run_all
@@ -225,16 +265,22 @@ def _validate(draft: PatentDraft, reg, spec, log) -> list[ValidationIssue]:
     return found
 
 
-def _redteam(res: RunResult, bundle, spec, rtable, sar_out, results, comps, render, out: Path, log):
+def _redteam(res: RunResult, bundle, spec, rtable, sar_out, results, comps, render, out: Path, log,
+             cliffs=None, novelty=None):
     from patentgen.validate import redteam as rt
     inp = rt.RedTeamInput(
         claims=bundle.claims.claims, spec=spec, table=rtable, selected=spec,
         restrictions=rt.restrictions_from_ladder(sar_out.ladder) if sar_out else {},
         inactive=sar_out.inactive_in_scope if sar_out else None, results=list(results),
-        compound_ids=[c.id for c in comps])
+        compound_ids=[c.id for c in comps], cliffs=cliffs, novelty=novelty)
     rep = rt.run_redteam(inp)
     res.outputs["examiner_objections"] = out / "examiner_objections.md"
-    res.outputs["examiner_objections"].write_text(rt.to_markdown(rep, render=render), "utf-8")
+    text = rt.to_markdown(rep, render=render)
+    if novelty is not None:
+        from patentgen import novelty as nov
+        num = {c.id: c.patent_number for c in res.registry.compounds}
+        text += "\n" + nov.to_markdown(novelty, numbers=num, order=[c.id for c in comps])
+    res.outputs["examiner_objections"].write_text(text, "utf-8")
     rt.write_docx(rep, out / "examiner_objections.docx", render=render)
     res.report["redteam"] = {"counts": rep.counts(), "skipped": rep.skipped}
     log(f"[redteam] findings={rep.counts()}")
@@ -320,6 +366,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--llm", action="store_true", help="use LLM_BASE_URL/LLM_API_KEY/LLM_MODEL")
     r.add_argument("--polish", action="store_true", help="let the LLM reword connecting paragraphs (needs --llm)")
     r.add_argument("--scope", action="store_true", help="Scope Engine K1-K3: slider, map, hold-out (needs dev extra)")
+    r.add_argument("--no-cliffs", action="store_true", help="skip activity cliffs and Free-Wilson")
+    r.add_argument("--no-novelty", action="store_true", help="skip the offline novelty radar (SureChEMBL)")
     r.add_argument("--no-markush", action="store_true", help="skip Markush, claims, SAR, red-team and scope")
     r.add_argument("--verbose", action="store_true", help="show RDKit log messages")
     a = ap.parse_args(argv)
@@ -329,7 +377,7 @@ def main(argv: list[str] | None = None) -> int:
     run(inp, a.out, bins=parse_bins(a.bins), markush=a.markush, numbering=a.numbering,
         accept_suggestions=a.accept_suggestions, llm=_client(a.llm), sar_assay=a.sar_assay, target=a.target,
         disease=a.disease, polish=a.polish, scope=a.scope, docx_name=a.docx, title=a.title,
-        no_markush=a.no_markush, verbose=a.verbose)
+        no_markush=a.no_markush, cliffs=not a.no_cliffs, novelty=not a.no_novelty, verbose=a.verbose)
     return 0
 
 

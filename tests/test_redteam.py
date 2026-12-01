@@ -177,7 +177,7 @@ def report(table, vset) -> rt.RedTeamReport:
 def test_run_redteam_sorted_and_issues(report: rt.RedTeamReport) -> None:
     sev = [f.severity for f in report.findings]
     assert sev == sorted(sev, key=["high", "medium", "low"].index)
-    assert report.skipped == []
+    assert report.skipped == ["ACTIVITY_CLIFF", "KNOWN_SCAFFOLD"]  # no cliffs/novelty input in this fixture
     codes = {i.code for i in report.issues}
     assert {"REDTEAM_BROADER_THAN_VARIANT", "REDTEAM_INACTIVE_IN_SCOPE", "REDTEAM_EXAMPLE_WITHOUT_ASSAY"} <= codes
     assert report.counts()["high"] == len(report.by_detector("BROADER_THAN_VARIANT"))

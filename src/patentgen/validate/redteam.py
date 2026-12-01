@@ -1,6 +1,6 @@
 """K5: Examiner red-team. An 'Examiner Objections' report on a draft claim set.
 
-Seven deterministic detectors look for what a patent examiner would object to:
+Nine deterministic detectors look for what a patent examiner would object to:
 
     1 UNSUPPORTED_CLASS     a substituent class of claim 1 with zero examples (written description / enablement)
     2 UNDEFINED_TERM        a vague term ('optionally substituted', 'about', ...) used without a definition (indefiniteness)
@@ -9,6 +9,8 @@ Seven deterministic detectors look for what a patent examiner would object to:
     5 NOT_NARROWING         a dependent claim that does not narrow its parent
     6 INACTIVE_IN_SCOPE     an example in the worst activity category inside the claimed scope (from K4)
     7 EXAMPLE_WITHOUT_ASSAY an example compound without any assay result
+    8 ACTIVITY_CLIFF        two near-identical examples with very different activity (scope.cliffs)
+    9 KNOWN_SCAFFOLD        an example scaffold already present in SureChEMBL/ChEMBL (novelty, offline)
 
 Every finding has a severity, a location (claim or paragraph), evidence with numbers and a suggested fix.
 An LLM may only rephrase a finding in examiner style (:func:`rephrase`); the rephrased text is accepted only
@@ -28,13 +30,14 @@ from patentgen import llm as llm_mod
 from patentgen.markush import core as mk
 from patentgen.markush import variants as vr
 from patentgen.models import AssayResult, Claim, ValidationIssue
+from patentgen.novelty import DISCLAIMER as DISCLAIMER_NOVELTY
 from patentgen.render.sections import check_preserved, class_phrase, join_list
 
 __all__ = [
     "DISCLAIMER", "DETECTORS", "VAGUE_TERMS", "RedTeamConfig", "Finding", "RedTeamInput", "RedTeamReport",
     "detect_unsupported_classes", "detect_undefined_terms", "detect_narrow_size_support",
     "detect_broader_than_variant", "detect_not_narrowing", "detect_inactive_in_scope",
-    "detect_examples_without_assay", "run_redteam", "rephrase", "to_markdown", "add_docx_section",
+    "detect_examples_without_assay", "detect_activity_cliffs", "detect_known_scaffolds", "run_redteam", "rephrase", "to_markdown", "add_docx_section",
     "write_docx", "to_issues", "restrictions_from_ladder",
 ]
 
@@ -49,6 +52,8 @@ DETECTORS: dict[str, str] = {
     "NOT_NARROWING": "Dependent claim does not further limit its parent",
     "INACTIVE_IN_SCOPE": "Utility / enablement: inactive example inside the claimed scope",
     "EXAMPLE_WITHOUT_ASSAY": "Utility: example without biological data",
+    "ACTIVITY_CLIFF": "Support: a near-identical example loses activity (scope generalises over a cliff)",
+    "KNOWN_SCAFFOLD": "Novelty hint: the scaffold already appears in the patent literature",
 }
 
 #: vague terms an examiner asks to define; key = term searched in the text (case-insensitive, whole words)
@@ -81,6 +86,7 @@ class RedTeamConfig(BaseModel):
     min_size_support: float = Field(0.5, gt=0.0, le=1.0)
     min_size_range: int = Field(3, ge=2)  # ranges spanning fewer carbon counts are not checked
     vague_terms: tuple[str, ...] = VAGUE_TERMS
+    max_cliffs: int = Field(5, ge=1)  # only the steepest cliffs become objections
     check_text_sections: bool = True
 
 
@@ -124,6 +130,8 @@ class RedTeamInput:
     inactive: Sequence[Any] | None = None
     results: Sequence[AssayResult] | None = None
     compound_ids: Sequence[str] | None = None
+    cliffs: Sequence[Any] | None = None   # scope.cliffs.Cliff (detector 8; None = skip)
+    novelty: Any | None = None            # novelty.NoveltyReport (detector 9; None = skip)
 
 
 @dataclass
@@ -461,9 +469,50 @@ def detect_examples_without_assay(inp: RedTeamInput) -> list[Finding]:
     return out
 
 
+# =============================================================================== detector 8
+def detect_activity_cliffs(inp: RedTeamInput, config: RedTeamConfig | None = None) -> list[Finding]:
+    """Pairs of nearly identical examples with very different activity (``scope.cliffs``)."""
+    cfg = config or RedTeamConfig()
+    c1 = _markush_claim(inp)
+    out: list[Finding] = []
+    for c in list(inp.cliffs or [])[:cfg.max_cliffs]:
+        where = ", ".join(f"{pos} = {_plain(a)} vs {_plain(b)}" for pos, (a, b) in c.changes.items())
+        out.append(Finding(
+            "ACTIVITY_CLIFF", "medium",
+            f"claim {c1}; EXAMPLES, compounds {{{{cmpd:{c.strong}}}}} and {{{{cmpd:{c.weak}}}}}",
+            f"Claim {c1} covers both compounds although a small change costs {c.fold:g}-fold activity; "
+            "an examiner may object that the activity is not predictable across the claimed scope.",
+            f"{{{{cmpd:{c.strong}}}}} and {{{{cmpd:{c.weak}}}}} are {c.similarity:.2f} similar (Tanimoto) and "
+            f"differ {c.fold:g}-fold in activity"
+            + (f"; they differ at {where}." if where else "."),
+            ("Narrow the affected position to the groups that keep the activity, or discuss the difference in "
+             "the description." if where else "Discuss the difference in the description."),
+            {"similarity": c.similarity, "fold": c.fold}, [c.strong, c.weak] + list(c.changes)))
+    return out
+
+
+# =============================================================================== detector 9
+def detect_known_scaffolds(inp: RedTeamInput) -> list[Finding]:
+    """Example scaffolds that a patent-literature database already knows (``novelty``)."""
+    rep = inp.novelty
+    if rep is None or getattr(rep, "status", "ok") != "ok":
+        return []
+    known = [h for h in rep.hits if h.scaffold_known]
+    if not known:
+        return []
+    ids = [h.compound_id for h in known]
+    return [Finding(
+        "KNOWN_SCAFFOLD", "low", f"claim {_markush_claim(inp)}",
+        f"The core scaffold of {len(known)} of {len(rep.hits)} examples already occurs in {rep.database}.",
+        "Compounds: " + ", ".join(f"{{{{cmpd:{i}}}}}" for i in ids[:10])
+        + (" ..." if len(ids) > 10 else "") + f" ({DISCLAIMER_NOVELTY})",
+        "Run a prior-art search on the core before filing and prepare novelty arguments for the substituents.",
+        {"n_known": len(known), "n_examples": len(rep.hits)}, ids)]
+
+
 # =============================================================================== run all
 def run_redteam(inp: RedTeamInput, config: RedTeamConfig | None = None) -> RedTeamReport:
-    """Run the seven detectors; findings sorted by severity, then detector order. Never raises on data."""
+    """Run the detectors; findings sorted by severity, then detector order. Never raises on data."""
     cfg = config or RedTeamConfig()
     skipped: list[str] = []
     if inp.table is None:
@@ -474,6 +523,10 @@ def run_redteam(inp: RedTeamInput, config: RedTeamConfig | None = None) -> RedTe
         skipped.append("INACTIVE_IN_SCOPE")
     if inp.results is None:
         skipped.append("EXAMPLE_WITHOUT_ASSAY")
+    if inp.cliffs is None:
+        skipped.append("ACTIVITY_CLIFF")
+    if inp.novelty is None or getattr(inp.novelty, "status", "ok") != "ok":
+        skipped.append("KNOWN_SCAFFOLD")
     findings: list[Finding] = []
     issues: list[ValidationIssue] = []
     runs: list[tuple[str, Callable[[], list[Finding]]]] = [
@@ -484,6 +537,8 @@ def run_redteam(inp: RedTeamInput, config: RedTeamConfig | None = None) -> RedTe
         ("NOT_NARROWING", lambda: detect_not_narrowing(inp)),
         ("INACTIVE_IN_SCOPE", lambda: detect_inactive_in_scope(inp)),
         ("EXAMPLE_WITHOUT_ASSAY", lambda: detect_examples_without_assay(inp)),
+        ("ACTIVITY_CLIFF", lambda: detect_activity_cliffs(inp, cfg)),
+        ("KNOWN_SCAFFOLD", lambda: detect_known_scaffolds(inp)),
     ]
     for name, fn in runs:
         try:
