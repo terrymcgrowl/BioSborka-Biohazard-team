@@ -551,3 +551,10 @@ verified_name(smiles, client: LLMClient, converter=None) -> (name | None, reason
 name_compounds(compounds, client, converter=None) -> (compounds, issues)   # только соединениям без names
 ```
 LLM предлагает IUPAC-название, OPSIN превращает его обратно в структуру; название принимается, только если InChIKey (родительского фрагмента) совпал. Иначе название пустое + warning `name_not_verified`. Без Java/OPSIN и без своего `converter`: шаг пропускается, info `names_skipped_no_opsin`. Кэш: ответы LLM в `.cache` (`LLMClient`), OPSIN в `OpsinConverter`.
+
+## tools/benchmark.py (K7, готово)
+Last updated: 2026-12-01, task K7 (роль A). Status: done (без LLM-базовой линии в облаке: ключа нет).
+```bash
+python tools/benchmark.py [--llm] [--out benchmark]     # results.md, results.json, results.png
+```
+Прогоняет ingest -> registry -> binning -> Маркуш (3 варианта) -> sections -> A5 на set01/set02 (clean, messy и messy с `accept_candidates`) и сравнивает с золотом: `gold/mapping.json` + `gold/activity_classes.json` (set01), `activity_reference.csv` (set02). Метрики: `structures_found`, `link_accuracy`, `numbering_gapless`, `activity_accuracy` (set01: категория по золотым бинам; set02: IC50 в пределах 1 %), `coverage_<variant>`, `holdout_<variant>` (если есть K3 `scope.holdout.holdout_coverage(mols, ids) -> DataFrame[variant x mean]`, иначе n/a), `val_errors`/`val_warnings` (A5). Базовая линия `--llm`: один промпт со всеми входами, без реестра и валидации, оценивается по `activity_accuracy` по коду соединения. Пишутся только измеренные числа. Последний прогон лежит в `docs/benchmark/`.
