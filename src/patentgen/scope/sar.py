@@ -267,6 +267,10 @@ def _prune(classes: Sequence[mk.SubstituentClass]) -> list[mk.SubstituentClass]:
     return keep
 
 
+def _is_literal(s: ClassStat) -> bool:
+    return s.cls.type in ("literal", "other")
+
+
 def _same(a: Sequence[mk.SubstituentClass], b: Sequence[mk.SubstituentClass]) -> bool:
     return sorted(c.label for c in a) == sorted(c.label for c in b)
 
@@ -346,9 +350,12 @@ def build_ladder(
     tiers.append(t_broad)
     parent = t_broad.effective
     if rated:
+        # preferred tiers are made of classes; single groups (literals) are the 'most preferred' tier
         rules = [
-            ("preferred", lambda s: s.n_with_data >= cfg.preferred_min_n and (s.active_rate or 0) >= cfg.preferred_min_rate),
-            ("more preferred", lambda s: s.n_with_data >= cfg.more_preferred_min_n and (s.active_rate or 0) >= cfg.more_preferred_min_rate),
+            ("preferred", lambda s: not _is_literal(s) and s.n_with_data >= cfg.preferred_min_n
+             and (s.active_rate or 0) >= cfg.preferred_min_rate),
+            ("more preferred", lambda s: not _is_literal(s) and s.n_with_data >= cfg.more_preferred_min_n
+             and (s.active_rate or 0) >= cfg.more_preferred_min_rate),
         ]
         for name, accept in rules:
             t = _narrow_tier(name, parent, stats, accept)
@@ -374,7 +381,8 @@ def build_ladder(
     kept: list[Tier] = []
     for t in tiers:
         if t.name == "species" and not t.species:
-            issues.append(_issue("info", "SAR_TIER_EMPTY", "no compound in the best category: no species tier"))
+            issues.append(_issue("info", "SAR_TIER_EMPTY", "no compound of the best category lies inside the "
+                                 "most preferred tier: no species tier"))
         elif t.name not in ("species", "broad") and not t.restrictions:
             issues.append(_issue("info", "SAR_TIER_EMPTY", f"tier '{t.name}' does not narrow its parent with the "
                                  "current thresholds and is left out"))

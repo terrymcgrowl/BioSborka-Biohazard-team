@@ -1,10 +1,12 @@
 """Run the finished stages of patentgen on one input folder and write a report.
 
-    ingest (A2) -> registry + numbering (A3) -> activity binning (A4, optional) -> Markush + variants (B1-B3)
+    ingest (A2) -> registry + numbering (A3) -> activity binning (A4, optional) -> Markush + variants (B1-B2)
+    -> claims (B3) -> SAR ladder (K4, needs --bins) -> Examiner Objections (K5)
 
 This is a thin wrapper around the public API in docs/INTERFACES.md for use inside the Docker image;
 it does not add any logic of its own. Output: <out>/report.json, <out>/activity.csv (if --bins),
-<out>/markush_comparison.csv, and a short summary on stdout.
+<out>/markush_comparison.csv, <out>/claims.txt, <out>/sar_table.csv (if --bins),
+<out>/examiner_objections.md and .docx, and a short summary on stdout.
 """
 from __future__ import annotations
 
@@ -33,7 +35,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--accept-suggestions", action="store_true",
                     help="accept every review item that has exactly one 'number' suggestion")
     ap.add_argument("--llm", action="store_true", help="use the LLM from LLM_BASE_URL/LLM_API_KEY/LLM_MODEL")
-    ap.add_argument("--no-markush", action="store_true", help="skip Markush / variants")
+    ap.add_argument("--no-markush", action="store_true", help="skip Markush / variants / claims / SAR / red-team")
+    ap.add_argument("--markush", default="medium", choices=["narrow", "medium", "broad"],
+                    help="Markush variant written in claim 1 (default medium)")
+    ap.add_argument("--sar-assay", default=None, metavar="ASSAY",
+                    help="assay for the SAR ladder (K4); default: the first assay given in --bins")
     ap.add_argument("--verbose", action="store_true", help="show RDKit log messages")
     a = ap.parse_args(argv)
 
@@ -93,13 +99,16 @@ def main(argv: list[str] | None = None) -> int:
         comps = [c for c in reg.compounds if c.smiles]
         try:
             mres = mk.build_markush([Chem.MolFromSmiles(c.smiles) for c in comps], [c.id for c in comps])
-            vs = vr.build_variants(vr.table_from_decomposition(mres.decomposition), use_llm=bool(llm), client=llm)
+            rtable = vr.table_from_decomposition(mres.decomposition)
+            vs = vr.build_variants(rtable, use_llm=bool(llm), client=llm)
             vs.comparison.to_csv(out / "markush_comparison.csv")
             issues += list(mres.issues) + list(vs.issues)
             report["markush"] = {"core_smarts": mres.spec.core_smarts, "glossary": mres.spec.glossary,
                                  "summary": vs.summary, "nesting_ok": vs.nesting.ok}
             print(f"[markush] core={mres.spec.core_smarts}")
             print(vs.summary)
+            issues += _claims_sar_redteam(a, out, report, reg, comps, results, rtable, vs,
+                                          bins if a.bins else [], br if a.bins else None)
         except ValueError as e:
             report["markush"] = {"error": str(e)}
             print(f"[markush] skipped: {e}")
@@ -109,6 +118,62 @@ def main(argv: list[str] | None = None) -> int:
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), "utf-8")
     print(f"[done] issues={dict(sev)} -> {out / 'report.json'}")
     return 0
+
+
+def _claims_sar_redteam(a, out: Path, report: dict, reg, comps, results, vs_table, vs, bins, br) -> list:
+    """B3 claims from the chosen variant, K4 SAR ladder (if bins), K5 Examiner Objections."""
+    from patentgen.registry import render_placeholders
+    from patentgen.render import sections as sec
+    from patentgen.scope import sar
+    from patentgen.validate import redteam as rt
+
+    def render(text: str) -> str:
+        return render_placeholders(text, reg.numbering, code_to_number=reg.code_to_number()).text
+
+    issues: list = []
+    sar_out = None
+    if bins and br is not None:
+        assays = list(dict.fromkeys(b.assay_id for b in bins))
+        assay = a.sar_assay or assays[0]
+        if assay not in assays:
+            print(f"[sar] skipped: no bins for assay {assay!r}")
+        else:
+            act = sar.categories_from_binning(br, assay)
+            order = sar.category_order(bins, assay)
+            sar_out = sar.build_sar(vs_table, vs, act, order, base=a.markush)
+            num = {c.id: c.patent_number for c in reg.compounds}
+            df = sar_out.table.copy()
+            df["best_compound"] = [num.get(x, x) for x in df["best_compound"]]
+            df["compounds"] = [", ".join(str(num.get(i.strip(), i.strip())) for i in v.split(",") if i.strip())
+                               for v in df["compounds"]]
+            df.to_csv(out / "sar_table.csv", index=False)
+            issues += sar_out.issues
+            report["sar"] = {
+                "assay": assay, "order": order,
+                "tiers": [{"name": t.name, "restrictions": {k: [c.label for c in v] for k, v in t.restrictions.items()},
+                           "species": [num.get(i) for i in t.species]} for t in sar_out.ladder.tiers],
+                "inactive_in_scope": [render(f.sentence()) for f in sar_out.inactive_in_scope],
+            }
+            print(f"[sar] assay={assay} tiers={[t.name for t in sar_out.ladder.tiers]} "
+                  f"inactive_in_scope={len(sar_out.inactive_in_scope)} -> {out / 'sar_table.csv'}")
+    narrowings = sar_out.ladder.to_narrowings() if sar_out else []
+    ctx = sec.SectionContext(spec=vs.specs[a.markush], compounds=list(comps), narrowings=narrowings)
+    cres = sec.claims(ctx)
+    issues += cres.issues
+    (out / "claims.txt").write_text(render(cres.text) + "\n", "utf-8")
+    print(f"[claims] {len(cres.claims)} claims from the {a.markush} variant -> {out / 'claims.txt'}")
+    inp = rt.RedTeamInput(
+        claims=cres.claims, spec=vs.specs[a.markush], table=vs_table, selected=vs.specs[a.markush],
+        restrictions=rt.restrictions_from_ladder(sar_out.ladder) if sar_out else {},
+        inactive=sar_out.inactive_in_scope if sar_out else None, results=list(results),
+        compound_ids=[c.id for c in comps])
+    rep = rt.run_redteam(inp)
+    issues += rep.issues
+    (out / "examiner_objections.md").write_text(rt.to_markdown(rep, render=render), "utf-8")
+    rt.write_docx(rep, out / "examiner_objections.docx", render=render)
+    report["redteam"] = {"counts": rep.counts(), "skipped": rep.skipped}
+    print(f"[redteam] findings={rep.counts()} -> {out / 'examiner_objections.md'}")
+    return issues
 
 
 if __name__ == "__main__":
