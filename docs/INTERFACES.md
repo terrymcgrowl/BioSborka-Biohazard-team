@@ -255,3 +255,80 @@ Known limitations:
 - Названия групп (метил и т. п.) здесь не генерируются: глоссарий NARROW содержит SMILES групп; имена — задача рендера.
 - Файл правил находится внутри пакета; для установки не в режиме `-e` в `pyproject.toml` нужно добавить package-data для `markush/config/*.json` (не входит в эту задачу).
 - Стереохимия не моделируется (ограничение `core`).
+
+## render/sections.py
+Last updated: 2026-12-01, task B3, commit: B3 (этот коммит; хэш см. `git log`)
+Status: done
+
+Английский текст патентной заявки из структурированных данных: `summary()`, `detailed_description()`, `examples()`, `claims()`. Весь текст = детерминированные шаблоны + данные (`MarkushSpec`, соединения, синтез, протоколы, категории активности). Структуры, формулы, покрытие Маркуша (`markush.core.covers`) и категории считает код; номера соединений нигде не пишутся, только `{{cmpd:ID}}`. **LLM** (`llm.complete_text`) может только перефразировать «связующие» абзацы (`polish=True`); ответ принимается лишь если `check_preserved` не нашёл расхождений, иначе остаётся текст шаблона. Пункты формулы, определения переменных, процедуры, таблицы и легенды в LLM не уходят никогда. Зависимости: `markush.core`, `markush.variants.class_subsumes`, `models`, `llm`. Модули A (`registry`, `bio.binning`) не импортируются: их результаты принимаются через `activity_from_results` / `activity_from_binning` (duck typing).
+
+### Плейсхолдеры и разметка текста
+`{{cmpd:ID}}` номер соединения; `{{structure:ID}}` рисунок соединения (отдельная строка); `{{formula:I}}` рисунок формулы Маркуша (отдельная строка); `{{group:SMILES}}` рисунок группы (`*` = точка присоединения; для классов `literal`). Строка `## ...` = заголовок, строки `|...|` = таблица (pipe), абзацы разделены пустой строкой. Номер таблицы активности: `ACTIVITY_TABLE_NUMBER = 1`.
+
+### Входные данные
+```python
+@dataclass AssayInfo(id: str, label: str, measure: str = "IC50", protocol_id: str | None = None)
+@dataclass ActivityCell(category: str | None, sources: list[Source] = [])
+@dataclass UseSpec(target: str | None = None, disease: str | None = None)      # задаёт пользователь, из данных не угадывается
+@dataclass Narrowing(restrictions: dict[str, list[mk.SubstituentClass]], depends_on: int | None = None)
+    # depends_on: 1 = пункт Маркуша (по умолчанию), i + 2 = narrowings[i]
+@dataclass SectionContext(spec: mk.MarkushSpec, compounds: list[Compound], syntheses=[], protocols=[], assays=[],
+                          bins: list[ActivityBin]=[], activity: dict[(compound_id, assay_id), ActivityCell]={},
+                          use=UseSpec(), narrowings=[], formula_label="I", check_coverage=True,
+                          include_intermediates=True, include_formula_line=True)
+```
+Соединения сортируются по `patent_number`, если он задан у всех, иначе остаётся порядок ввода. Контекст не изменяется.
+
+### Результаты
+```python
+@dataclass SectionResult(text: str, issues: list[ValidationIssue], sources: list[Source], polished: int, rejected: int)
+@dataclass ClaimsResult(claims: list[models.Claim], text: str, issues: list[ValidationIssue])
+@dataclass SectionsBundle(summary, detailed_description, examples: SectionResult; claims: ClaimsResult)
+    .sections -> {"SUMMARY", "DETAILED DESCRIPTION", "EXAMPLES": str};  .issues -> list (без дублей)
+@dataclass ExampleBlock(heading, compound_id, name, formula, calc_mh, entries: list[ExampleEntry]); .sources
+@dataclass ExampleEntry(procedure, yield_pct, lines, source)
+@dataclass PolishOutcome(text, used, problems, failed)
+```
+
+### Функции
+```python
+def summary(ctx: SectionContext, *, polish: bool = False, client: llm.LLMClient | None = None) -> SectionResult
+def detailed_description(ctx: SectionContext, *, polish: bool = False, client: llm.LLMClient | None = None) -> SectionResult
+def examples(ctx: SectionContext, *, polish: bool = False, client: llm.LLMClient | None = None) -> SectionResult
+def claims(ctx: SectionContext) -> ClaimsResult
+def build_sections(ctx: SectionContext, *, polish: bool = False, client: llm.LLMClient | None = None) -> SectionsBundle
+def store_in_draft(draft: PatentDraft, bundle: SectionsBundle) -> None
+def check_claims(claim_list: Sequence[Claim], spec: mk.MarkushSpec, known_ids: set[str] | None = None) -> list[ValidationIssue]
+def build_example_blocks(ctx: SectionContext) -> tuple[list[ExampleBlock], list[ValidationIssue]]
+def variable_definitions(spec: mk.MarkushSpec, restrictions: Mapping[str, Sequence[mk.SubstituentClass]] | None = None) -> list[str]
+def class_phrase(cls: mk.SubstituentClass, kind: str = "substituent") -> str
+def join_list(items: Sequence[str], conj: str = "and") -> str
+def format_legend(bins: Sequence[ActivityBin], measure: str = "IC50") -> str
+def narrowings_from_spec(base: mk.MarkushSpec, narrow: mk.MarkushSpec) -> tuple[list[Narrowing], list[ValidationIssue]]
+def activity_from_results(results: Sequence[AssayResult]) -> tuple[dict[tuple[str, str], ActivityCell], list[ValidationIssue]]
+def activity_from_binning(binning: Any, results: Sequence[AssayResult] | None = None) -> tuple[dict[tuple[str, str], ActivityCell], list[ValidationIssue]]
+def check_preserved(original: str, polished: str) -> list[str]
+def polish_paragraph(text: str, client: llm.LLMClient | None = None) -> PolishOutcome
+def ph(kind: str, value: str) -> str          # '{{kind:value}}'; не входит в __all__, но стабилен
+POLISH_SYSTEM: str;  ISSUE_CODES: frozenset[str]
+```
+Назначение и правила:
+- `claims`: п. 1 `A compound of Formula (I), or a pharmaceutically acceptable salt thereof, {{formula:I}} wherein: each R1 is independently selected from ...;`; зависимые пункты только сужают (`The compound of claim 1, wherein R3 is halo or C1 alkyl.`), каждый класс проверяется на вложение в родителя (`class_subsumes`), иначе пункт не пишется + `NARROWING_NOT_WITHIN_PARENT`; соединения, покрытые п. 1 (`covers`), идут одним зависимым пунктом `... selected from the group consisting of compound {{cmpd:a}}, compound {{cmpd:b}}, and ...`, непокрытые или без структуры — отдельным независимым пунктом + warning; затем композиция (`any one of claims 1 to K`) и методы (`inhibiting <target>`, `treating <disease>`; без `UseSpec` — общий метод + `USE_NOT_SPECIFIED`). Пункты никогда не уходят в LLM; `claims()` сам прогоняет `check_claims`.
+- `variable_definitions`: переменные с одинаковым списком классов объединяются (`each of R1 and R3 is ...`), одно-классовые: `R2 is C1-3 alkyl`, атомные: `X1 is N or C`, замыкания колец: `R1 and R2 may be taken together ... to form a 5- or 6-membered ring`. Одни и те же строки идут в п. 1, в SUMMARY и в DETAILED DESCRIPTION.
+- `examples`: процедуры и протоколы дословно из источников; формула и расчётный [M+H]+ из RDKit; найденный [M+H]+ сравнивается с расчётным (допуск 0.5, иначе `MH_MISMATCH`); таблица `| Example No. | <assay> ... |` с буквами категорий (пустая ячейка = нет категории, `ACTIVITY_MISSING`), легенда `A: IC50 < 50 nM; B: 50 nM ≤ IC50 < 1000 nM; ...` (формат как `bio.binning.legend_text`; одна легенда, если бины ассаев совпадают). Промежуточные продукты (записи без `compound_id`) идут первыми.
+- `check_preserved(original, polished)` → список проблем (пусто = ок): одинаковые мультимножества плейсхолдеров, токенов с цифрами и аббревиатур, меток `Formula (X)` и `category X`; нет новых ссылок (`et al`, `doi`, URL); то же число строк; длина 0.4–2.5×.
+- `store_in_draft`: пишет `draft.sections` (3 ключа), `draft.claims`, заменяет прежние issues с кодами из `ISSUE_CODES`.
+- Коды issues: `VARIABLE_UNDEFINED`(error), `CLAIM_*`(error), остальные warning: `NARROWING_*`, `COMPOUND_NOT_COVERED`, `COVERAGE_UNKNOWN`, `COMPOUND_BAD_SMILES`, `USE_NOT_SPECIFIED`, `RESULT_NOT_LINKED`, `ACTIVITY_*`, `NO_BINS`, `NO_SYNTHESIS`, `NO_STRUCTURE`, `SYNTHESIS_COMPOUND_UNKNOWN`, `PROCEDURE_NOT_ENGLISH`, `MH_MISMATCH`, `ANALYTICS_UNRENDERABLE`, `ASSAY_PROTOCOL_MISSING`, `POLISH_REJECTED`, `POLISH_FAILED`.
+
+Пример:
+```python
+from patentgen.render import sections as sec
+ctx = sec.SectionContext(spec=result.spec, compounds=compounds, syntheses=syn, protocols=prots,
+                         assays=[sec.AssayInfo("usp1", "USP1 IC50", protocol_id="A1")], bins=bins,
+                         activity=cells, use=sec.UseSpec(disease="cancer"))
+bundle = sec.build_sections(ctx)               # без LLM; polish=True, client=... включает перефразирование
+sec.store_in_draft(draft, bundle)
+print(bundle.claims.text)                      # '1. A compound of Formula (I), ...'
+```
+
+Known limitations: (1) названия групп и соединений не генерируются (нет IUPAC-неймера): группы-литералы выводятся как `{{group:SMILES}}`, имя в заголовке примера берётся только из `Compound.names`; (2) тексты процедур и протоколов воспроизводятся как в источнике, перевод не делается: не-английский текст даёт `PROCEDURE_NOT_ENGLISH`; (3) в DETAILED DESCRIPTION нет общего определительного текста (alkyl, salts, дозировки): он не выводится из данных; (4) цель и заболевание для method-пунктов берутся только из `UseSpec`; (5) переменные вида `X1`, `m`, `n` поддержаны минимально: атомные классы задаются как `literal` с SMARTS одного атома (`[#7]`), индексы — только через `Variable.description`; (6) имена переменных, совпадающие с `C<digits>`, не проверяются `check_claims` (конфликт с размерами классов); (7) «самый активный» бин считается только для мер IC50/EC50/Ki/Kd/GI50/CC50 (меньше = сильнее); (8) легенда сортирует бины с учётом единиц pM/nM/uM/mM, неизвестная единица считается нМ.
