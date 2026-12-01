@@ -268,7 +268,7 @@ def write_report(rows: dict, base: dict, out: Path) -> None:
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("share")
     ax.set_title("patentgen pipeline, measured")
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(1.01, 1))
     fig.tight_layout()
     fig.savefig(out / "results.png", dpi=150)
 
