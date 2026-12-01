@@ -21,7 +21,8 @@ dependencies = [
 patentgen = "patentgen.pipeline:main"
 
 [project.optional-dependencies]
-dev = ["pytest", "scikit-learn", "matplotlib", "streamlit", "beautifulsoup4", "lxml"]
+dev = ["pytest", "scikit-learn", "matplotlib", "streamlit", "beautifulsoup4", "lxml", "chembl-gen-check"]
+novelty = ["chembl-gen-check"]  # offline SureChEMBL/ChEMBL scaffold filters (K9)
 opsin = ["py2opsin"]  # name -> structure (A3, K6); needs Java on PATH
 
 [tool.setuptools.packages.find]

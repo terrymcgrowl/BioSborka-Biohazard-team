@@ -54,6 +54,7 @@ def _sidebar() -> dict:
         "target": st.sidebar.text_input("Target (method claims)", ""),
         "disease": st.sidebar.text_input("Disease (method claims)", ""),
         "scope": st.sidebar.checkbox("Scope Engine figures (K1-K3, slower)", False),
+        "novelty": st.sidebar.checkbox("Novelty radar (offline SureChEMBL)", True),
         "accept": st.sidebar.checkbox("Accept single-candidate review suggestions", False),
     }
 
@@ -63,11 +64,12 @@ def _run(opts: dict) -> RunResult:
     bins = parse_bins([b for b in opts["bins"].splitlines() if b.strip()]) if opts["bins"].strip() else []
     return run(opts["folder"], out, bins=bins, markush=opts["markush"], numbering=opts["numbering"],
                accept_suggestions=opts["accept"], target=opts["target"] or None,
-               disease=opts["disease"] or None, scope=opts["scope"], log=lambda s: None)
+               disease=opts["disease"] or None, scope=opts["scope"], novelty=opts["novelty"],
+               log=lambda s: None)
 
 
 def _show(res: RunResult) -> None:
-    tabs = st.tabs(["Data", "Activity", "Markush", "Sections", "Validation", "Scope", "Export"])
+    tabs = st.tabs(["Data", "Activity", "Markush", "SAR", "Sections", "Validation", "Scope", "Export"])
 
     with tabs[0]:
         st.subheader("Compounds")
@@ -101,6 +103,31 @@ def _show(res: RunResult) -> None:
                 st.write(f"**{name}**: {text}")
 
     with tabs[3]:
+        sar = res.outputs.get("sar_table")
+        if sar and sar.exists():
+            st.subheader("SAR table (K4)")
+            st.dataframe(pd.read_csv(sar), width="stretch")
+        fw = res.outputs.get("free_wilson")
+        if fw and fw.exists():
+            st.subheader("Free-Wilson contributions")
+            st.dataframe(pd.read_csv(fw), width="stretch")
+            st.caption(f"pIC50 units, + = more active. Fit quality r2={res.report.get('free_wilson', {}).get('r2')}; "
+                       "a ranking hint on few compounds, not a predictive model.")
+        pairs = res.report.get("cliffs", {}).get("pairs", [])
+        if pairs:
+            st.subheader("Activity cliffs")
+            st.dataframe(pd.DataFrame(pairs), width="stretch")
+            st.caption("Near-identical examples with very different activity: do not generalise those positions.")
+        nov = res.report.get("novelty")
+        if nov:
+            st.subheader("Novelty radar (offline)")
+            st.json(nov)
+            st.caption("Bloom-filter lookup of scaffolds in SureChEMBL. A hint for a prior-art search, "
+                       "not a patent search and not a novelty opinion.")
+        if not (sar and sar.exists()) and not pairs and not nov:
+            st.info("Give activity bins in the sidebar to get the SAR ladder and the activity cliffs.")
+
+    with tabs[4]:
         for key in ("SUMMARY", "DETAILED DESCRIPTION", "EXAMPLES"):
             with st.expander(key.title(), expanded=False):
                 st.text(res.draft.sections.get(key, "(empty)"))
@@ -108,7 +135,7 @@ def _show(res: RunResult) -> None:
         st.subheader("Claims")
         st.text(claims.read_text("utf-8") if claims and claims.exists() else "(none)")
 
-    with tabs[4]:
+    with tabs[5]:
         issues = pd.DataFrame([{"severity": i.severity, "code": i.code, "message": i.message,
                                 "refs": ", ".join(i.refs)} for i in res.issues])
         counts = issues["severity"].value_counts().to_dict() if not issues.empty else {}
@@ -120,7 +147,7 @@ def _show(res: RunResult) -> None:
             with st.expander("Examiner Objections (drafting aid)"):
                 st.markdown(md.read_text("utf-8"))
 
-    with tabs[5]:
+    with tabs[6]:
         if "scope_map" in res.outputs:
             st.image(str(res.outputs["scope_map"]))
             st.image(str(res.outputs["scope_curve"]))
@@ -129,7 +156,7 @@ def _show(res: RunResult) -> None:
         else:
             st.info("Enable 'Scope Engine figures' in the sidebar and re-run.")
 
-    with tabs[6]:
+    with tabs[7]:
         docx = res.outputs.get("docx")
         if docx and docx.exists():
             st.download_button("Download draft.docx", docx.read_bytes(), file_name="draft.docx",
