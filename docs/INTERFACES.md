@@ -529,3 +529,25 @@ draft.issues = [*draft.issues, *validate.run_all(draft, reg, spec=vs.specs["medi
 Path("validation.md").write_text(validate.to_markdown(draft.issues))
 ```
 Known limitations: (1) проверка 6 сравнивает числа как значения (151.10 = 151.1) по всему корпусу источников, а не по конкретному месту; (2) проверка 8 ищет цитаты по шаблонам, свободный стиль ссылок может пройти мимо; (3) HTML-отчёта нет, только markdown.
+
+## render/provenance.py (K6a, готово)
+Last updated: 2026-12-01, task K6a (роль A). Status: done. B4 (`docx_export.py`) не меняется: готовый DOCX переоткрывается.
+```python
+from patentgen.render.provenance import trace_rows, add_traceability
+rows = trace_rows(draft) -> list[TraceRow(compound_id | None, statement, source: Source)]; TraceRow.where() -> "file, location"
+add_traceability(docx_path, draft, registry=None, *, comments=True) -> Path   # сохраняет на месте
+```
+- Строки: процедура синтеза, выход, каждый найденный [M+H]+, каждый результат ассая (`usp1_ic50: 23 nM (category A)`, `ND`), каждый протокол. Источник = `Source` из ингеста (файл + ячейка/блок).
+- Приложение «Traceability appendix» в конце DOCX: таблица `Compound No. | Statement | Source` (номер из `registry.numbering`).
+- Word-комментарии `Source: file, location` на каждом значении в таблицах активности (`ACTIVITY_HEADER`, python-docx >= 1.2; на старой версии пропускаются).
+- Для J1: `add_traceability(export_docx(draft, reg, out), draft, reg)`.
+
+Known limitations: комментарии привязываются к таблицам активности по порядку (как их пишет `_add_activity_tables`); если B4 поменяет шапку таблицы, комментарии молча не ставятся.
+
+## registry/names.py: проверенные названия (K6b, готово)
+Last updated: 2026-12-01, task K6b (роль A). Status: done. Java + py2opsin в Docker-образе есть.
+```python
+verified_name(smiles, client: LLMClient, converter=None) -> (name | None, reason | None)
+name_compounds(compounds, client, converter=None) -> (compounds, issues)   # только соединениям без names
+```
+LLM предлагает IUPAC-название, OPSIN превращает его обратно в структуру; название принимается, только если InChIKey (родительского фрагмента) совпал. Иначе название пустое + warning `name_not_verified`. Без Java/OPSIN и без своего `converter`: шаг пропускается, info `names_skipped_no_opsin`. Кэш: ответы LLM в `.cache` (`LLMClient`), OPSIN в `OpsinConverter`.

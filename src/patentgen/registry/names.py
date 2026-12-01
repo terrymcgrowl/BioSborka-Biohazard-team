@@ -99,3 +99,53 @@ def product_name_from_text(text: str) -> Optional[str]:
     """Last paragraph of a synthesis block that looks like a chemical name (None if there is none)."""
     names = [p.strip() for p in re.split(r"\n\s*\n", text) if looks_like_name(" ".join(p.split()))]
     return " ".join(names[-1].split()) if names else None
+
+
+# ----------------------------------------------------------------------------------- K6b: verified names
+NAME_SYSTEM = ("You are a chemical nomenclature assistant. Reply with the IUPAC name of the given structure only: "
+               "one line, no explanation, no quotes.")
+
+
+def verified_name(smiles: str, client, converter: Optional[Converter] = None) -> tuple[Optional[str], Optional[str]]:
+    """Ask the LLM for an IUPAC name and accept it only if OPSIN turns it back into the same InChIKey (parent
+    fragment). Returns (name, None) or (None, reason). LLM answers are cached by llm.LLMClient, OPSIN by the converter."""
+    mol = mol_from_smiles(smiles)
+    if mol is None:
+        return None, "unreadable structure"
+    try:
+        name = client.complete_text(f"SMILES: {Chem.MolToSmiles(mol)}", system=NAME_SYSTEM).strip().strip("\"'`.").strip()
+    except Exception as e:  # LLM down or misconfigured: no name, never a guess
+        return None, f"LLM error: {e}"
+    if not name or "\n" in name:
+        return None, f"LLM answer is not a single name: {name[:80]!r}"
+    back = mol_from_smiles((converter or OpsinConverter()).to_smiles(name))
+    if back is None:
+        return None, f"OPSIN cannot parse {name!r}"
+    if parent_key(back) != parent_key(mol):
+        return None, f"{name!r} is a different structure"
+    return name, None
+
+
+def name_compounds(compounds: list, client, converter: Optional[Converter] = None) -> tuple[list, list]:
+    """Add a verified IUPAC name to every compound without names. Returns (compounds, issues); without OPSIN/Java
+    and without an explicit converter the step is skipped with an info issue."""
+    from patentgen.models import ValidationIssue
+
+    if converter is None:
+        if not opsin_available():
+            return list(compounds), [ValidationIssue(severity="info", code="names_skipped_no_opsin",
+                                                     message="OPSIN/Java not available: names were not generated")]
+        converter = OpsinConverter()
+    out, issues = [], []
+    for c in compounds:
+        if c.names or not c.smiles:
+            out.append(c)
+            continue
+        name, why = verified_name(c.smiles, client, converter)
+        if name:
+            out.append(c.model_copy(update={"names": [name]}))
+        else:
+            out.append(c)
+            issues.append(ValidationIssue(severity="warning", code="name_not_verified",
+                                          message=f"{c.id}: name left empty ({why})", refs=[c.id]))
+    return out, issues
