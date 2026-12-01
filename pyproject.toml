@@ -17,6 +17,9 @@ dependencies = [
     "rapidfuzz",
 ]
 
+[project.scripts]
+patentgen = "patentgen.pipeline:main"
+
 [project.optional-dependencies]
 dev = ["pytest", "scikit-learn", "matplotlib", "streamlit", "beautifulsoup4", "lxml"]
 opsin = ["py2opsin"]  # name -> structure (A3, K6); needs Java on PATH

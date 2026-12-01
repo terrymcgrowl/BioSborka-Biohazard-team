@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Sequence
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -24,11 +24,14 @@ def export_docx(
     *,
     include_review_notes: bool = False,
     title: str | None = None,
+    appendices: Sequence[Callable[[Any], None]] = (),
 ) -> Path:
     """Build and save an editable patent draft DOCX.
 
     ``registry`` is the compound Registry used by the pipeline. It must expose
     ``numbering`` and ``code_to_number()``; placeholders are rendered only here.
+    ``appendices``: callables ``f(doc)`` that append their own section at the end (e.g.
+    ``lambda d: redteam.add_docx_section(d, report)``), called in order after Review notes.
     """
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -79,6 +82,10 @@ def export_docx(
             p.add_run(issue.message)
             if issue.refs:
                 p.add_run(f" (references: {', '.join(issue.refs)})")
+
+    for add in appendices:
+        doc.add_page_break()
+        add(doc)
 
     _add_page_numbers(doc)
     doc.save(out)
