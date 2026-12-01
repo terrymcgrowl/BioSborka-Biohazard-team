@@ -238,29 +238,38 @@ def _redteam(res: RunResult, bundle, spec, rtable, sar_out, results, comps, rend
 
 
 def _scope(res: RunResult, vs, rtable, comps, br, bins, out: Path, log):
+    """K1-K3: Scope Slider, chemical space map, scope-vs-support curve, hold-out check."""
     try:
-        from patentgen.scope import holdout, map as smap, slider
-    except ImportError as e:  # matplotlib / scikit-learn are optional (dev extra)
+        from patentgen.scope import holdout, slider
+        from patentgen.scope import map as smap
+    except ImportError as e:  # matplotlib / scikit-learn live in the dev extra
         log(f"[scope] skipped: {e}")
         return None
     try:
         sl = slider.run_slider(vs, rtable, n=300, seed=0)
-        curve = smap.plot_scope_curve(sl, out / "scope_curve.png")
-        sampled = sl.attrs.get("sampled_broad", [])
-        cats = smap.categories_from_binning(br, bins) if br is not None else {}
-        smap_png = smap.plot_scope_map([c.smiles for c in comps], sampled, cats, out / "scope_map.png",
-                                       ids=[c.id for c in comps])
         ho = holdout.run_holdout(rtable)
+        curve = smap.plot_scope_curve(sl, out / "scope_curve.png")
+        cats = smap.categories_from_binning(br, bins)
+        space = smap.plot_scope_map([c.smiles for c in comps], sl.metrics[-1].sampled_smiles, cats,
+                                    out / "scope_map.png", ids=[c.id for c in comps])
     except Exception as e:  # noqa: BLE001 - the Scope Engine is an add-on; never stop the run
         log(f"[scope] failed: {type(e).__name__}: {e}")
         return None
-    sl.to_csv(out / "scope_slider.csv", index=False)
-    ho.table.to_csv(out / "holdout.csv")
-    res.outputs.update(scope_curve=curve, scope_map=smap_png, scope_slider=out / "scope_slider.csv",
-                       holdout=out / "holdout.csv")
-    res.report["scope"] = {"knee": sl.attrs.get("knee"), "holdout": ho.text}
-    log(f"[scope] steps={len(sl)} knee={sl.attrs.get('knee')} holdout: {ho.text}")
-    return lambda doc: smap.add_docx_figures(doc, smap_png, curve, holdout_text=ho.text)
+    sl.table.to_csv(out / "scope_slider.csv")
+    if not ho.table.empty:
+        ho.table.to_csv(out / "holdout.csv")
+        res.outputs["holdout"] = out / "holdout.csv"
+    res.outputs.update(scope_curve=curve, scope_map=space, scope_slider=out / "scope_slider.csv")
+    res.report["scope"] = {"knee": res_knee(sl), "slider": slider.describe(sl), "holdout": ho.text}
+    res.draft.issues = res.draft.issues + list(sl.issues) + list(ho.issues)
+    log(f"[scope] steps={len(sl)} knee={res_knee(sl)}; {ho.text[:80]}...")
+    return lambda doc: smap.add_docx_figures(doc, space, curve, holdout_text=ho.text,
+                                             slider_text=slider.describe(sl))
+
+
+def res_knee(sl) -> str | None:
+    k = sl.knee_step
+    return None if k is None else str(k.get("generalized"))
 
 
 def summary_text(res: RunResult) -> str:
