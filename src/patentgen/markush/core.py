@@ -828,6 +828,69 @@ def covers(spec: MarkushSpec, mol: Chem.Mol, ref: str = "") -> tuple[bool, list[
     if not d.Process():
         return False, ["R-group decomposition failed"]
     row = d.GetRGroupsAsRows(asSmiles=True)[0]
+    # RGD picks one of the symmetry-equivalent core matches (e.g. the two meta positions of a phenyl),
+    # so try every relabelling given by a core automorphism and accept if any one fits.
+    first: list[str] | None = None
+    for perm in _attachment_symmetries(core, row):
+        reasons = _check_row(spec, {perm.get(k, k): v for k, v in row.items()})
+        if not reasons:
+            return True, []
+        first = first if first is not None else reasons
+    return False, first or []
+
+
+def _attachment_symmetries(core: Chem.Mol, row: dict[str, str]) -> list[dict[str, str]]:
+    """Relabellings 'R<n>' -> 'R<m>' of attachment points induced by automorphisms of the core (identity first).
+
+    shortcut: rows with ring closures (a group carrying two labels) only get the identity.
+    """
+    ident: dict[str, str] = {}
+    if any(str(v).count("[*:") > 1 for k, v in row.items() if k != "Core"):
+        return [ident]
+    att = {a.GetAtomMapNum(): a.GetNeighbors()[0].GetIdx() for a in core.GetAtoms()
+           if a.GetAtomicNum() == 0 and a.GetAtomMapNum() and a.GetDegree() == 1}
+    if len(att) < 2:
+        return [ident]
+    dummies = sorted((a.GetIdx() for a in core.GetAtoms() if a.GetAtomicNum() == 0), reverse=True)
+    rw = Chem.RWMol(core)
+    for i in dummies:
+        rw.RemoveAtom(i)
+    bare = rw.GetMol()
+    old_to_new = {}
+    j = 0
+    for a in core.GetAtoms():
+        if a.GetAtomicNum() != 0:
+            old_to_new[a.GetIdx()] = j
+            j += 1
+    pos = {n: old_to_new[i] for n, i in att.items() if i in old_to_new}
+    by_atom: dict[int, list[int]] = {}
+    for n, i in pos.items():
+        by_atom.setdefault(i, []).append(n)
+    if any(len(v) > 1 for v in by_atom.values()):  # two labels on one atom: ambiguous, keep identity
+        return [ident]
+    try:
+        autos = bare.GetSubstructMatches(bare, uniquify=False, useQueryQueryMatches=True, maxMatches=1000)
+    except Exception:  # noqa: BLE001 - symmetry is an optimisation; fall back to the RGD labelling
+        return [ident]
+    perms, seen = [ident], {()}
+    for m in autos:
+        perm = {}
+        for n, i in pos.items():
+            tgt = by_atom.get(m[i])
+            if tgt is None:
+                perm = None
+                break
+            perm[f"R{n}"] = f"R{tgt[0]}"
+        if perm is None:
+            continue
+        key = tuple(sorted((k, v) for k, v in perm.items() if k != v))
+        if key not in seen:
+            seen.add(key)
+            perms.append(perm)
+    return perms
+
+
+def _check_row(spec: MarkushSpec, row: dict[str, str]) -> list[str]:
     reasons: list[str] = []
     seen_closures: set[tuple[str, ...]] = set()
     present: set[str] = set()
@@ -860,7 +923,7 @@ def covers(spec: MarkushSpec, mol: Chem.Mol, ref: str = "") -> tuple[bool, list[
         if name not in present and var.kind not in ("atom", "index"):
             if not any(a.type == "hydrogen" for a in var.allowed):
                 reasons.append(f"{name}: hydrogen is not allowed")
-    return (not reasons), reasons
+    return reasons
 
 
 def _check_closure(spec: MarkushSpec, frag: str, seen: set[tuple[str, ...]], reasons: list[str]) -> None:

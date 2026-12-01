@@ -543,3 +543,12 @@ def test_example_sdf_unobserved_heteroaryl_is_in_medium_and_broad_not_narrow(sdf
     assert not mk.covers(res.specs["narrow"], probe)[0]
     assert mk.covers(res.specs["medium"], probe)[0]
     assert mk.covers(res.specs["broad"], probe)[0]
+
+
+def test_narrow_covers_symmetric_positions_on_set02() -> None:
+    """Bug B2: on set02 the two meta positions of the phenyl are symmetric; covers() must try both labellings."""
+    sdf = Path(__file__).resolve().parents[1] / "data/set02_chembl3638592/clean/inputs/structures.sdf"
+    mols = [m for m in Chem.SDMolSupplier(str(sdf)) if m is not None]
+    res = mk.build_markush(mols, [f"c{i}" for i in range(len(mols))])
+    vs = vr.build_variants(vr.table_from_decomposition(res.decomposition))
+    assert {k: m.coverage for k, m in vs.metrics.items()} == {"narrow": 1.0, "medium": 1.0, "broad": 1.0}
