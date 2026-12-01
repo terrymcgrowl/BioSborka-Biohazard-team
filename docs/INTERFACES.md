@@ -447,3 +447,52 @@ ctx = sec.SectionContext(spec=vs.specs["broad"], ..., narrowings=out.ladder.to_n
 ```
 
 Known limitations: (1) одна лестница на один ассай; несколько ассаев — несколько вызовов; (2) «активный» = лучшая категория (или `n_active_categories` лучших), числовые значения используются только для порядка внутри категории; (3) статистика по примерам, а не модель SAR: при 1-2 примерах на класс уровни preferred/more preferred обычно пусты; (4) качество лестницы ограничено разложением B1: на set01 ядро даёт одну переменную R1 (весь бицикл), поэтому most preferred = три конкретные группы; (5) `inactive in scope` указывает на группу статистически, при одном примере на группу уверенность низкая.
+
+
+## validate/redteam.py (K5, готово)
+Last updated: 2026-12-01, task K5 (роль C). Status: done. Не зависит от A5 (`validate/__init__.py` не трогает). **Это помощник для составления, а не юридическая оценка** (`DISCLAIMER` выводится в каждом отчёте).
+
+Отчёт «Examiner Objections»: 7 детерминированных детекторов, у каждой находки severity (`high`/`medium`/`low`), место (`claim 1, R2`, `claims 1, 3`, `EXAMPLES, compound {{cmpd:x}}`), доказательство с числами, предложение правки.
+
+| # | detector | что ловит | severity |
+|---|---|---|---|
+| 1 | `UNSUPPORTED_CLASS` | класс в п. 1 без единого примера | high |
+| 2 | `UNDEFINED_TERM` | расплывчатый термин (`VAGUE_TERMS`: optionally substituted, about, heteroaryl, effective amount, ...) не в глоссарии и не определён в тексте (`"X" means ...`) | medium (в пунктах) / low (только в разделах) |
+| 3 | `NARROW_SIZE_SUPPORT` | диапазон C1-6 (цепочечные классы с закрытым диапазоном) покрыт примерами меньше чем на `min_size_support` = 50 % | medium |
+| 4 | `BROADER_THAN_VARIANT` | п. 1 шире выбранного варианта Маркуша (`class_subsumes`) | high |
+| 5 | `NOT_NARROWING` | зависимый пункт не сужает родителя: точно по `restrictions`, иначе по тексту `wherein`; дубликаты пунктов | high (расширяет) / medium |
+| 6 | `INACTIVE_IN_SCOPE` | пример худшей категории внутри п. 1 (из K4) | medium |
+| 7 | `EXAMPLE_WITHOUT_ASSAY` | пример без результата ассая (ND не считается) | low |
+
+```python
+@dataclass RedTeamInput(claims, spec: mk.MarkushSpec, table: vr.RGroupTable | None = None, selected: mk.MarkushSpec | None = None,
+                        glossary: {term: definition} = {}, sections: {name: text} = {},
+                        restrictions: {claim_no: {var: [SubstituentClass]}} = {}, inactive: [sar.InactiveFinding] | None = None,
+                        results: [AssayResult] | None = None, compound_ids: [str] | None = None)
+class RedTeamConfig(BaseModel): min_size_support=0.5, min_size_range=3, vague_terms=VAGUE_TERMS, check_text_sections=True
+@dataclass Finding(detector, severity, location, objection, evidence, suggestion, numbers: dict, refs, rephrased=None); .title
+@dataclass RedTeamReport(findings, skipped, issues); .by_detector(name), .counts()
+def run_redteam(inp, config=None) -> RedTeamReport          # не бросает; упавший детектор -> skipped + REDTEAM_DETECTOR_FAILED
+def detect_unsupported_classes / detect_undefined_terms / detect_narrow_size_support / detect_broader_than_variant /
+    detect_not_narrowing / detect_inactive_in_scope / detect_examples_without_assay (inp[, config]) -> list[Finding]
+def restrictions_from_ladder(ladder, *, start=2) -> {claim_no: restrictions}   # для пунктов из scope.sar
+def rephrase(report, client=None) -> RedTeamReport   # LLM только перефразирует; принимается, если check_preserved пуст
+def to_markdown(report, *, render=None) -> str        # render: функция подстановки плейсхолдеров (нумерация реестра)
+def add_docx_section(doc, report, *, render=None, heading_level=1)   # приложение в открытый python-docx Document
+def write_docx(report, path, *, render=None)
+def to_issues(report) -> list[ValidationIssue]        # коды REDTEAM_<DETECTOR>; high->error, medium->warning, low->info
+```
+Детектор пропускается (и попадает в `report.skipped`), если для него нет входа: нет `table` -> 1 и 3, нет `selected` -> 4, `inactive is None` -> 6, `results is None` -> 7.
+
+Пример:
+```python
+from patentgen.validate import redteam as rt
+inp = rt.RedTeamInput(claims=bundle.claims.claims, spec=vs.specs["broad"], table=table, selected=vs.specs["medium"],
+                      sections=bundle.sections, restrictions=rt.restrictions_from_ladder(sar_out.ladder),
+                      inactive=sar_out.inactive_in_scope, results=results)
+rep = rt.run_redteam(inp)
+md = rt.to_markdown(rep, render=lambda t: render_placeholders(t, reg.numbering).text)
+rt.add_docx_section(doc, rep)          # или rt.write_docx(rep, "objections.docx")
+```
+
+Known limitations: (1) текстовая проверка детектора 5 понимает только шаблон `The compound of claim N, wherein R2 is ...` (как пишут B3 и K4); для точной проверки передавайте `restrictions`; (2) детектор 3 смотрит только цепочечные классы с закрытым диапазоном по числу атомов C (alkyl, alkoxy, ...); размер колец (5-10 membered) не проверяется; (3) список расплывчатых терминов фиксированный, настраивается через `RedTeamConfig.vague_terms`; (4) `docx_export.export_docx` пока не вызывает `add_docx_section` сам: приложение добавляется в пайплайне J1 (или в отдельный файл через `write_docx`).
