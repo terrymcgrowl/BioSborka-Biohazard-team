@@ -398,3 +398,52 @@ to_nM(value, unit) -> float | None        # patentgen.bio.units; None, если 
 - **Нет данных:** `ND` даёт ячейку без категории (`status='nd'`), а не категорию. Единица не указана = `unit_missing` (подставляется только явным `default_unit`). Класс, опубликованный буквой (`category='B'`, без числа), принимается, только если такой бин существует (`class_label_unknown` иначе).
 - Бины: пересечение, дубликаты меток и неизвестная единица = `ValueError`; дыры между бинами = warning `bins_gap`. Для ассая без бинов: `no_bins_for_assay`.
 - Результаты без `compound_id` ключуются по `compound_ref` с warning `unlinked_result`; для таблицы Examples вызывайте после `Registry.attach`.
+
+
+## scope/sar.py (K4, готово)
+Last updated: 2026-12-01, task K4 (роль C). Status: done. **Без LLM**: все тексты из шаблонов и посчитанных чисел; номера соединений не пишутся, только `{{cmpd:ID}}`.
+
+SAR-лестница притязаний из данных активности: для каждой переменной и класса (из всех переданных вариантов: broad, medium, narrow) считаются `n_examples`, `n_with_data`, `n_active` (= в лучшей категории), `active_rate`, лучшее соединение. По ним строятся вложенные уровни:
+
+| Уровень | Правило (пороги в `SarConfig`) |
+|---|---|
+| broad | классы базовой формулы (по умолчанию BROAD), у которых есть хотя бы один пример |
+| preferred | `n_with_data >= 3` и `active_rate >= 0.5` |
+| more preferred | `n_with_data >= 2` и `active_rate >= 0.7` |
+| most preferred | конкретные группы (literal/hydrogen), встречающиеся в соединениях лучшей категории |
+| species | соединения лучшей категории, лежащие внутри most preferred |
+
+Класс попадает в уровень, только если его содержит класс родительского уровня (`variants.class_subsumes`); переменная без подходящего класса наследует классы родителя; уровень, который ничего не сужает, выбрасывается (info `SAR_TIER_EMPTY`).
+
+```python
+class SarConfig(BaseModel): preferred_min_n=3, preferred_min_rate=0.5, more_preferred_min_n=2, more_preferred_min_rate=0.7,
+                            n_active_categories=1, max_species=10
+def category_order(bins, assay_id=None, *, measure="IC50") -> list[str]          # лучшие первыми; ValueError если бинов нет
+def categories_from_binning(binning, assay_id) -> dict[compound_id, category]    # из bio.binning.BinningResult (duck typing)
+def class_stats(table, specs: {level: MarkushSpec}, activity, order, config=None, values_nM=None) -> list[ClassStat]
+def sar_table(stats) -> DataFrame   # variable, level, class, n_examples, n_with_data, n_active, active_rate, best_compound, best_category, compounds
+def build_ladder(table, specs | VariantSet, activity, order, config=None, *, base="broad", values_nM=None) -> (ClaimLadder, list[ClassStat])
+def find_inactive_in_scope(table, spec, activity, order) -> list[InactiveFinding]
+def render_dependent_claims(ladder, *, parent=1, start=2) -> list[models.Claim]
+def render_claims_text(claims) -> str
+def render_embodiments(ladder) -> list[str]        # 'In some preferred embodiments, R3 is halo.'
+def build_sar(table, specs, activity, order, config=None, *, base="broad", values_nM=None, parent_claim=1, start_claim=2) -> SarResult
+```
+- `ClassStat(variable, level, cls, compound_ids, n_examples, n_with_data, n_active, active_rate, best_compound, best_category)`, `.label`
+- `Tier(name, restrictions {var: [SubstituentClass]} — только то, что сужено, effective — все переменные, species, evidence {var: ['halo: 5/10 active (50%)']})`
+- `ClaimLadder(base, tiers, issues)`: `.tier(name)`, `.class_tiers()`, `.is_nested() -> list[str]` (пусто = ок), `.to_narrowings() -> list[render.sections.Narrowing]` — цепочка для `SectionContext.narrowings` (B3 сам пишет зависимые пункты и проверяет вложенность).
+- `InactiveFinding(compound_id, category, candidates: [InactiveCandidate(variable, group, is_hydrogen, n_with_group, n_worst_with_group, worst_rate)], confidence 'medium'|'low')`, `.variable`, `.group`, `.sentence()`. «Виновник» = переменная, чья группа чаще всего встречается в худшей категории среди примеров с той же группой (при равенстве — более редкая группа); `low`, если первые два кандидата равны.
+- `SarResult(table, stats, ladder, inactive_in_scope, claims, embodiments, issues)`.
+- Issues: `SAR_NO_ACTIVITY`, `SAR_UNKNOWN_CATEGORY`, `SAR_UNSUPPORTED_CLASS`, `INACTIVE_IN_SCOPE` (warning); `SAR_TIER_EMPTY`, `SAR_SPECIES_TRUNCATED`, `SAR_SPECIES_OUTSIDE_TIER` (info); `SAR_NOT_NESTED` (error, не должен возникать).
+
+Пример:
+```python
+from patentgen.scope import sar
+bins = parse_bins_spec("A: <50; B: 50-1000; C: 1000-10000; D: >=10000", "usp1_ic50")
+act = sar.categories_from_binning(bin_results(results, bins), "usp1_ic50")
+out = sar.build_sar(table, vr.build_variants(table), act, sar.category_order(bins))
+print(out.table); print(sar.render_claims_text(out.claims))
+ctx = sec.SectionContext(spec=vs.specs["broad"], ..., narrowings=out.ladder.to_narrowings())
+```
+
+Known limitations: (1) одна лестница на один ассай; несколько ассаев — несколько вызовов; (2) «активный» = лучшая категория (или `n_active_categories` лучших), числовые значения используются только для порядка внутри категории; (3) статистика по примерам, а не модель SAR: при 1-2 примерах на класс уровни preferred/more preferred обычно пусты; (4) качество лестницы ограничено разложением B1: на set01 ядро даёт одну переменную R1 (весь бицикл), поэтому most preferred = три конкретные группы; (5) `inactive in scope` указывает на группу статистически, при одном примере на группу уверенность низкая.
