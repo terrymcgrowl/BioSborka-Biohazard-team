@@ -9,9 +9,10 @@ from typing import Optional
 from rdkit import Chem, RDLogger
 from rdkit.Chem.inchi import MolToInchiKey
 
-from patentgen.models import Compound, Source, ValidationIssue
+from patentgen.models import AssayResult, Compound, Source, ValidationIssue
 
 _NAME_KEYS = re.compile(r"(^|_)(name|iupac|synonym|title)s?$", re.I)
+_UNIT_SUFFIX = re.compile(r"[_\s(]+(nM|uM|µM|μM|mM|pM|%)\)?$", re.I)
 _CODE_KEYS = re.compile(r"(code|cmpd|compound|(^|_)id$|number|(^|_)no\.?$|label|batch_id|ref)", re.I)
 
 
@@ -99,3 +100,43 @@ def _read_props(block: str) -> dict[str, str]:
             props[key] = "\n".join(vals)
         i += 1
     return props
+
+
+def assay_results(records: list[SdfRecord]) -> tuple[list[AssayResult], list[ValidationIssue]]:
+    """Activity stored as SDF fields (e.g. 'USP1_IC50_nM' -> assay 'usp1_ic50', unit nM). A '<name>_Category' field
+    is read only when there is no numeric field for the same assay; values are parsed like table cells."""
+    from patentgen.ingest.tables import ASSAY_KW, NOT_ASSAY_KW, slug
+    from patentgen.ingest.values import normalize_unit, parse_value
+
+    results: list[AssayResult] = []
+    issues: list[ValidationIssue] = []
+    for r in records:
+        fields: dict[str, tuple[str, str | None, str]] = {}  # assay_id -> (key, unit, kind)
+        for k in r.props:
+            if _NAME_KEYS.search(k) or _CODE_KEYS.search(k) or NOT_ASSAY_KW.search(k) or not ASSAY_KW.search(k):
+                continue
+            m = _UNIT_SUFFIX.search(k)
+            base, unit = (k[:m.start()], normalize_unit(m.group(1))) if m else (k, None)
+            is_cat = bool(re.search(r"[_\s](category|class|bin)$", base, re.I))
+            aid = slug(re.sub(r"[_\s](category|class|bin)$", "", base, flags=re.I))
+            if aid not in fields or fields[aid][2] == "class":
+                fields[aid] = (k, unit, "class" if is_cat else "value")
+        ref = r.compound.source_codes[0] if r.compound.source_codes else None
+        for aid, (k, unit, kind) in fields.items():
+            raw = r.props[k].strip()
+            if not raw:
+                continue
+            pv = parse_value(raw, default_unit=unit)
+            kw: dict = {}
+            if kind == "class" or pv.kind == "class":
+                kw = dict(category=raw)
+            elif pv.kind == "value":
+                kw = dict(relation=pv.relation, value=pv.value, value_max=pv.value_max, unit=pv.unit)
+            elif pv.kind == "unparsed":
+                issues.append(ValidationIssue(severity="warning", code="value_unparsed",
+                                              message=f"{r.source.file}: {r.source.location} <{k}> = {raw!r} "
+                                                      "was not understood; kept as raw text", refs=[r.compound.id]))
+            results.append(AssayResult(compound_ref=ref, compound_id=None if ref else r.compound.id, assay_id=aid,
+                                       raw=raw, source=Source(file=r.source.file,
+                                                              location=f"{r.source.location} <{k}>"), **kw))
+    return results, issues

@@ -64,3 +64,17 @@ def test_salt_is_flagged_not_merged(tmp_path):
     recs, issues = read_sdf(f, root=tmp_path)
     assert len(recs) == 1
     assert [i.code for i in issues] == ["sdf_multi_fragment"]
+
+
+def test_activity_fields_in_sdf_become_assay_results(tmp_path):
+    from patentgen.ingest.sdf import assay_results
+    rec = "\n  RDKit\n\n  1  0  0  0  0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 C   0  0\nM  END\n"
+    (tmp_path / "a.sdf").write_text(
+        rec + ">  <Compound_No>  (1) \n7\n\n>  <USP1_IC50_nM>  (1) \n18.7\n\n>  <USP1_IC50_Category>  (1) \nA\n\n"
+        ">  <MDA_IC50_Category>  (1) \nB\n\n>  <MW>  (1) \n16\n\n$$$$\n")
+    recs, _ = read_sdf(tmp_path / "a.sdf")
+    res, issues = assay_results(recs)
+    by = {r.assay_id: r for r in res}
+    assert set(by) == {"usp1_ic50", "mda_ic50"} and not issues
+    assert by["usp1_ic50"].value == 18.7 and by["usp1_ic50"].unit == "nM" and by["usp1_ic50"].compound_ref == "7"
+    assert by["mda_ic50"].category == "B" and by["mda_ic50"].value is None

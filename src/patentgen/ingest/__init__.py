@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from patentgen.ingest.sdf import SdfRecord, read_sdf
+from patentgen.ingest.sdf import assay_results as sdf_assay_results
 from patentgen.ingest.tables import TableReport, read_table_file
 from patentgen.ingest.text import classify_text, read_text_file
 from patentgen.models import (AssayProtocol, AssayResult, Compound, PatentDraft, SynthesisRecord,
@@ -72,6 +73,9 @@ def ingest_folder(root: str | Path, *, llm: Any = None) -> IngestResult:
             recs, iss = read_sdf(path, root=root)
             res.sdf_records += recs
             res.compounds += [r.compound for r in recs]
+            res.issues += iss
+            ar, iss = sdf_assay_results(recs)
+            res.results += ar
             res.issues += iss
             res.files[rel] = "sdf"
         elif ext in TABLE_EXT:
