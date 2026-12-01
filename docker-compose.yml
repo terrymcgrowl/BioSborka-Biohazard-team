@@ -1,0 +1,24 @@
+services:
+  patentgen:
+    build: .
+    image: patentgen:latest
+    # Файлы в ./out будут принадлежать этому пользователю (по умолчанию 1000:1000)
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    # Ключи LLM (необязательно) берутся из файла .env рядом с этим файлом
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./input:/work/input:ro      # ваши исходные файлы
+      - ./out:/work/out             # результаты
+      - llm-cache:/work/.cache      # кэш ответов LLM
+    command: ["/work/input", "--out", "/work/out"]
+
+  tests:
+    image: patentgen:latest
+    profiles: ["test"]
+    working_dir: /app
+    entrypoint: ["python", "-m", "pytest", "-q"]
+
+volumes:
+  llm-cache:

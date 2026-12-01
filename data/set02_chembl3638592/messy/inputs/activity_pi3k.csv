@@ -1,0 +1,26 @@
+Table 1. Enzymatic activity (data from ChEMBL assay CHEMBL3638592)
+Example,IC50 (nM),n
+Example 1,24,
+Example 2,ND,3
+CMP-003,36,
+Example 4,39,2
+Example 5,42,
+CMP-006,45,2
+Example 7,47,2
+Example 8,"49,06",2
+CMP-009,49.97,3
+Example 10,50,2
+Example 11,57,
+CMP-012,58,
+Example 13,63,2
+Example 14,63,
+CMP-015,65,2
+Example 16,65,2
+Example 17,65,3
+CMP-018,66,
+Example 19,66,3
+Example 20,67,2
+CMP-021,68,2
+Example 22,68,3
+Example 23,71,
+CMP-024,>70,3

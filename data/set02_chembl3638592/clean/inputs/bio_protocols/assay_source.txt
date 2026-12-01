@@ -1,0 +1,8 @@
+PI3K IC50 assay
+
+The activity values in this folder are not measured here: they are copied verbatim from the public
+ChEMBL assay CHEMBL3638592, as redistributed in the MIT-licensed repository PatWalters/Free-Wilson
+(data/CHEMBL3638592.smi and data/CHEMBL3638592_act.csv). IC50 is reported in nM.
+Structures are the published SMILES; the CMP-xxx codes were assigned when this test set was built,
+and the original ChEMBL activity id is kept in the SDF property 'chembl_activity_id'.
+No synthesis procedures are included, because the source data contains none.

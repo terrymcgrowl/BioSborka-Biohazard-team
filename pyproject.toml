@@ -24,6 +24,9 @@ opsin = ["py2opsin"]  # name -> structure (A3, K6); needs Java on PATH
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"patentgen.markush" = ["config/*.json"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
 testpaths = ["tests"]
