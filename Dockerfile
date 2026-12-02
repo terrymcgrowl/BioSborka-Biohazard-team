@@ -35,8 +35,20 @@ RUN pip install --no-deps -e . \
 
 USER app
 ENV PATENTGEN_CACHE=/work/.cache \
-    MPLCONFIGDIR=/tmp/matplotlib
+    MPLCONFIGDIR=/tmp/matplotlib \
+    HOME=/tmp \
+    STREAMLIT_SERVER_HEADLESS=true \
+    STREAMLIT_SERVER_ADDRESS=0.0.0.0 \
+    STREAMLIT_SERVER_PORT=8501 \
+    STREAMLIT_SERVER_FILE_WATCHER_TYPE=none \
+    STREAMLIT_SERVER_MAX_UPLOAD_SIZE=200 \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
+    STREAMLIT_CLIENT_TOOLBAR_MODE=minimal \
+    STREAMLIT_THEME_PRIMARY_COLOR="#2563eb"
 WORKDIR /work
+
+# Порт веб-интерфейса (сервис web в docker-compose.yml)
+EXPOSE 8501
 
 ENTRYPOINT ["python", "/app/docker/pipeline.py"]
 CMD ["/app/data/set01_wo2023083285/clean/inputs", "--out", "/work/out"]

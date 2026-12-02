@@ -1,0 +1,13 @@
+# Настройки веб-интерфейса для локального запуска (streamlit run src/patentgen/ui/app.py из корня репо)
+[server]
+headless = true
+maxUploadSize = 200
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#2563eb"

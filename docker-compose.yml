@@ -1,7 +1,30 @@
 services:
-  patentgen:
+  # Веб-интерфейс: `docker compose up`, затем открыть http://localhost:8501
+  web:
     build: .
     image: patentgen:latest
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${PATENTGEN_PORT:-8501}:8501"
+    volumes:
+      - ./input:/work/input:ro      # необязательно: ваши файлы появятся в списке примеров на сайте
+      - llm-cache:/work/.cache
+    entrypoint: ["streamlit", "run", "/app/src/patentgen/ui/app.py"]
+    command: []
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+
+  # Консольный прогон: docker compose run --rm patentgen /work/input --bins "..."
+  patentgen:
+    image: patentgen:latest
+    profiles: ["cli"]
     # Файлы в ./out будут принадлежать этому пользователю (по умолчанию 1000:1000)
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     # Ключи LLM (необязательно) берутся из файла .env рядом с этим файлом
