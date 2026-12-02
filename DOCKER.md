@@ -10,6 +10,17 @@
 > и отчёт «Examiner Objections» (K5). Образ выдаёт отчёт в JSON, таблицы CSV, текст claims и отчёт
 > возражений в Markdown и DOCX. Полный DOCX заявки собирается в сквозном пайплайне J1 (в работе).
 
+## 0. Веб-интерфейс одной командой
+
+```bash
+docker compose up -d
+```
+
+Откройте **http://localhost:8501**: загрузка файлов (или готовый пример), настройки, кнопка
+«Сформировать заявку», результаты во вкладках и скачивание всего одним ZIP. Папка `./input` (если есть)
+монтируется в контейнер и появляется в списке примеров. Порт меняется переменной `PATENTGEN_PORT`,
+остановка: `docker compose down`. Ниже описан консольный режим для тех, кому он нужен.
+
 ## 1. Что нужно
 
 - Docker 20.10+ (Docker Desktop на Windows и macOS, Docker Engine на Linux) с плагином `docker compose`.
@@ -248,6 +259,7 @@ docker run --rm -v "$PWD/src:/app/src" -v "$PWD/tests:/app/tests" \
 | `LLMError: Missing environment variables` | Указан `--llm`, но нет `.env` или `--env-file` |
 | Много пунктов в `review_queue` | Коды в таблицах и текстах не совпадают с SDF. Попробуйте `--accept-suggestions`; остальное проверьте вручную |
 | `unclassified` и `no_bins_for_assay` в `activity.csv` | Для этого ассая не передан `--bins`, или идентификатор ассая написан иначе |
+| Сайт не открывается на http://localhost:8501 | Проверьте `docker compose ps` (статус `healthy`) и `docker compose logs web`; если порт занят: `PATENTGEN_PORT=8080 docker compose up -d` |
 | Сборка падает на `pip install` с ошибкой SSL | Корпоративный прокси: см. раздел 2 про `--secret id=ca` |
 | Нет `sar_table.csv`, в отчёте возражений пропущены INACTIVE_IN_SCOPE | Не передан `--bins`: без классов активности SAR не считается |
 | В SAR-лестнице только broad и most preferred | Мало примеров на класс (нужно ≥ 2–3) или ядро Маркуша дало одну большую переменную R1 (так на set01) |
@@ -255,7 +267,7 @@ docker run --rm -v "$PWD/src:/app/src" -v "$PWD/tests:/app/tests" \
 ## 10. Что лежит в репозитории
 
 - `Dockerfile`: образ на `python:3.12-slim-bookworm`, JRE 17 из `eclipse-temurin`, пользователь `app` (uid 1000).
-- `docker-compose.yml`: сервис `patentgen` (монтирует `./input` и `./out`) и сервис `tests` (профиль `test`).
+- `docker-compose.yml`: сервис `web` (веб-интерфейс на порту 8501, запускается по `docker compose up`), сервис `patentgen` (консольный прогон, профиль `cli`, монтирует `./input` и `./out`) и сервис `tests` (профиль `test`).
 - `docker/pipeline.py`: тонкая обёртка над публичным API из `docs/INTERFACES.md`
   (ingest, registry, bio, markush, render.sections, scope.sar, validate.redteam). Своей логики не добавляет.
 - `.env.example`: шаблон настроек LLM.

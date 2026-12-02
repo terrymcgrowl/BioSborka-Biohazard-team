@@ -1,5 +1,29 @@
 # patentgen
 
+## Быстрый старт: веб-интерфейс
+
+```bash
+docker compose up -d        # первый раз соберёт образ (1–3 минуты)
+```
+
+Откройте в браузере **http://localhost:8501**. Дальше всё мышкой:
+
+1. **Исходные данные**: выберите готовый пример (set01, set02) или загрузите свои файлы: структуры (SDF),
+   активность (CSV/XLSX), методики синтеза и биопротоколы (TXT/DOCX/PDF). Можно один ZIP со всей папкой.
+   Файлы из папки `./input` рядом с `docker-compose.yml` тоже появятся в списке примеров.
+2. **Настройки**: категории активности уже подставлены по найденным тестам (A: <50 нМ, B: 50–1000, ...),
+   при желании поправьте; выберите узкую / среднюю / широкую формулу, мишень и заболевание.
+3. **Сформировать заявку**: прогресс по этапам виден на странице, прогон занимает секунды.
+4. **Результат** во вкладках: соединения и ядро Маркуша, формула изобретения с деревом пунктов, сравнение
+   вариантов формулы, SAR и обрывы активности, возражения эксперта, Scope. Вкладка «Скачать» даёт ZIP со
+   всеми файлами и `draft.docx`.
+
+Остановить: `docker compose down`. Другой порт: `PATENTGEN_PORT=8080 docker compose up -d`.
+Без Docker: `pip install -e .[dev]` и `streamlit run src/patentgen/ui/app.py`.
+Консольный режим остался: `docker compose run --rm patentgen /work/input --bins "..."` (см. [DOCKER.md](DOCKER.md)).
+
+---
+
 Tool that turns heterogeneous chemistry/biology source files (SDF, tables, synthesis and assay
 texts) into an editable DOCX draft of an international patent application (English).
 
@@ -7,7 +31,7 @@ Status (2026-12-01): ingest (A2), compound registry and numbering (A3), activity
 core and three variants (B1-B2), patent sections and claims (B3), DOCX export (B4), SAR claim ladder (K4,
 `patentgen.scope.sar`) and Examiner Objections report (K5, `patentgen.validate.redteam`) are done.
 Also done: consistency validator (A5), end-to-end pipeline and CLI (J1), Scope Engine K1-K3
-(`patentgen.scope`), provenance and verified names (K6), benchmark (K7) and a minimal Streamlit UI (B5). Project rules: see the project's `CONTEXT.md`; public APIs: `docs/INTERFACES.md`.
+(`patentgen.scope`), provenance and verified names (K6), benchmark (K7) and the web interface (B5, Streamlit, Russian). Project rules: see the project's `CONTEXT.md`; public APIs: `docs/INTERFACES.md`.
 
 | Module | Task | What it does |
 |---|---|---|
@@ -19,7 +43,7 @@ Also done: consistency validator (A5), end-to-end pipeline and CLI (J1), Scope E
 | `patentgen.pipeline` | J1 | one run from a folder of inputs to DOCX; CLI `patentgen run` |
 | `patentgen.scope.{fragments,sampler,metrics,slider}` | K1 | Scope Slider: sampling the claimed space and its metrics |
 | `patentgen.scope.map` / `patentgen.scope.holdout` | K2-K3 | chemical space map, scope-vs-support curve, hold-out check |
-| `patentgen.ui.app` | B5 | Streamlit interface over the pipeline |
+| `patentgen.ui.app` | B5 | web interface over the pipeline: upload, run with progress, results tabs, ZIP download |
 | `patentgen.validate` | A5 | eight consistency checks over the finished draft |
 | `patentgen.scope.sar` | K4 | SAR table, nested claim tiers, dependent claims, inactive-in-scope examples |
 | `patentgen.validate.redteam` | K5 | 'Examiner Objections': 9 deterministic checks, Markdown + DOCX (drafting aid, not legal advice) |
