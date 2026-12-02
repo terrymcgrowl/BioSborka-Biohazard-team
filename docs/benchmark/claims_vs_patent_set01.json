@@ -1,0 +1,32 @@
+{
+  "real_claims": 115,
+  "gen_claims": 5,
+  "real_variables": [
+    "X1",
+    "X3",
+    "X7",
+    "R1",
+    "R3",
+    "R7",
+    "R8",
+    "R9",
+    "ring A",
+    "Ra",
+    "R11",
+    "R12",
+    "B",
+    "Rb1",
+    "m",
+    "n",
+    "p"
+  ],
+  "gen_variables": [
+    "R1"
+  ],
+  "term_overlap": 1.0,
+  "terms_shared": [
+    "heteroaryl"
+  ],
+  "terms_only_generated": [],
+  "real_examples_covered": "1.00"
+}

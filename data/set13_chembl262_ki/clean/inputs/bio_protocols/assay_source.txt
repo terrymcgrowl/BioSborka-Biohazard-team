@@ -1,0 +1,8 @@
+CHEMBL262 Ki assay
+
+The activity values in this folder are not measured here: they are copied verbatim from the curated
+public ChEMBL data for target CHEMBL262 redistributed in the MIT-licensed repository molML/MoleculeACE
+(MoleculeACE/Data/benchmark_data/CHEMBL262_Ki.csv). Ki is reported in nM as published.
+Structures are the published SMILES; the CMP-xxx codes were assigned when this test set was built,
+and the row index in the source file is kept in the SDF property 'source_row'.
+No synthesis procedures are included, because the source data contains none.

@@ -1,0 +1,26 @@
+"Table 1. Enzymatic activity (CHEMBL262 Ki, data from ChEMBL via MoleculeACE)"
+Example,Ki (nM),n
+Example 1,10,
+Example 2,ND,3
+CMP-003,10,
+Example 4,10,2
+Example 5,10,
+CMP-006,20,2
+Example 7,20,2
+Example 8,20,2
+CMP-009,20,3
+Example 10,20,2
+Example 11,20,
+CMP-012,30,
+Example 13,40,2
+Example 14,40,
+CMP-015,50,2
+Example 16,50,2
+Example 17,100,3
+CMP-018,150,
+Example 19,310,3
+Example 20,630,2
+CMP-021,790,2
+Example 22,1000,3
+Example 23,1000,
+CMP-024,>1250,3

@@ -5,4 +5,5 @@ __pycache__/
 .env
 out/
 input/
-benchmark/
+/benchmark/
+docs/benchmark/runs/

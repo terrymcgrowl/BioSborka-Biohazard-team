@@ -2,9 +2,14 @@
 
     python tools/benchmark.py [--llm] [--out benchmark]          # writes <out>/results.md, results.json, results.png
 
-Datasets: data/set01_wo2023083285/{clean,messy} (gold/mapping.json, gold/activity_classes.json) and
-data/set02_chembl3638592/{clean,messy} (activity_reference.csv). Only measured numbers are written; a metric that
-cannot be measured is reported as n/a with the reason. The baseline needs an LLM (LLM_BASE_URL/LLM_API_KEY/LLM_MODEL).
+Datasets: every package data/set<NN>_*/{clean,messy} is picked up automatically. Gold is either a hand-checked
+gold/ folder (set01, from the patent text) or activity_reference.csv (the real published structures and values,
+sets 02+). Only measured numbers are written; a metric that cannot be measured is reported as n/a with the
+reason. The baseline needs an LLM (LLM_BASE_URL/LLM_API_KEY/LLM_MODEL).
+
+With --full, each package is additionally put through one real `patentgen run --scope`, which adds the metrics
+a user sees: wall-clock seconds, number of claims, K5 examiner objections by severity, K4 SAR tiers, the K1
+scope-slider knee and the size of the generated DOCX.
 
 Metrics (pipeline):
   structures_found  share of gold structures present in the registry (InChIKey connectivity layer)
@@ -28,8 +33,9 @@ import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASETS = [("set01", "clean"), ("set01", "messy"), ("set02", "clean"), ("set02", "messy")]
-DIRS = {"set01": ROOT / "data" / "set01_wo2023083285", "set02": ROOT / "data" / "set02_chembl3638592"}
+#: every package under data/ named set<NN>_<slug>, keyed by its set number ('set01', 'set02', ...)
+DIRS = {d.name.split("_")[0]: d for d in sorted((ROOT / "data").glob("set[0-9][0-9]_*")) if d.is_dir()}
+DATASETS = [(s, m) for s in sorted(DIRS) for m in ("clean", "messy") if (DIRS[s] / m).is_dir()]
 SET02_BINS = "A: <50; B: 50-200; C: >=200"
 
 
@@ -54,7 +60,7 @@ def load_gold(setname: str, mode: str) -> dict:
     """Uniform gold: {'by_number': {n: inchikey14}, 'codes': [(file, code, n)], 'facts': [(n, assay, expected)],
     'kind': 'category'|'value', 'bins': {assay_id: spec}}."""
     d = DIRS[setname] / mode
-    if setname == "set01":
+    if (d / "gold").is_dir():       # set01: patent text split into inputs + a hand-checked gold folder
         m = json.loads((d / "gold" / "mapping.json").read_text())
         a = json.loads((d / "gold" / "activity_classes.json").read_text())
         by_n = {c["patent_number"]: _ik(c["smiles"]) for c in m["compounds"]}
@@ -161,6 +167,50 @@ def _holdout(comps) -> dict:
         return {"holdout": f"n/a ({type(e).__name__}: {e})"}
 
 
+# ------------------------------------------------------------------------------------------- full run
+def run_full(setname: str, mode: str, out_root: Path) -> dict:
+    """One full `patentgen run --scope` on the package: what the user actually gets, and how long it takes.
+
+    Reported: wall-clock seconds, claim count, K5 examiner objections by severity, K4 SAR tiers,
+    the scope slider knee (K1) and the size of the generated DOCX."""
+    import time
+
+    from patentgen import pipeline
+    from patentgen.bio.binning import parse_bins_spec
+
+    gold = load_gold(setname, mode)
+    bins = []
+    if gold["bins"]:            # set01: the activity classes the patent itself uses
+        bins = [b for aid, spec in gold["bins"].items() for b in parse_bins_spec(spec, aid)]
+    else:                       # value sets: tertiles of the published values of this very set
+        from patentgen.ingest import ingest_folder
+        vals = sorted(float(v) for *_, v in gold["facts"])
+        lo, hi = vals[len(vals) // 3], vals[2 * len(vals) // 3]
+        spec = f"A: <{lo:g}; B: {lo:g}-{hi:g}; C: >={hi:g}"
+        for aid in sorted({r.assay_id for r in ingest_folder(DIRS[setname] / mode / "inputs").results}):
+            bins += parse_bins_spec(spec, aid)
+    out = out_root / f"{setname}_{mode}"
+    t0 = time.monotonic()
+    try:
+        res = pipeline.run(DIRS[setname] / mode / "inputs", out, bins=bins, scope=True, log=lambda *_: None)
+    except Exception as e:  # noqa: BLE001 - a failed run is a result too
+        return {"full_error": f"{type(e).__name__}: {e}", "seconds": round(time.monotonic() - t0, 1)}
+    rep = res.report
+    counts = (rep.get("redteam") or {}).get("counts") or {}
+    docx = out / "draft.docx"
+    m = {"seconds": round(time.monotonic() - t0, 1),
+         "n_claims": len(res.draft.claims),
+         "objections_high": counts.get("high", 0),
+         "objections_medium": counts.get("medium", 0),
+         "objections_low": counts.get("low", 0),
+         "sar_tiers": len((rep.get("sar") or {}).get("tiers") or []),
+         "docx_kb": round(docx.stat().st_size / 1024) if docx.exists() else "n/a"}
+    knee = (rep.get("scope") or {}).get("knee")
+    if knee:
+        m["scope_knee"] = knee
+    return m
+
+
 # ------------------------------------------------------------------------------------------- baseline
 BASELINE_SYSTEM = "You extract data from patent input files. Reply with JSON only."
 BASELINE_PROMPT = ("Below are all input files of a patent application (structures, activity tables, synthesis notes). "
@@ -233,19 +283,50 @@ def run_baseline(setname: str, mode: str, client) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- report
-SHOWN = ["structures_found", "link_accuracy", "activity_accuracy", "coverage_narrow", "coverage_medium", "coverage_broad"]
+SHOWN = ["structures_found", "link_accuracy", "activity_accuracy", "coverage_narrow", "coverage_medium",
+         "coverage_broad", "holdout_narrow", "holdout_medium", "holdout_broad"]
 
 
 def _fmt(v) -> str:
     return f"{v:.2f}" if isinstance(v, float) else str(v)
 
 
+def _mode_of(name: str) -> str:
+    return name.split("/", 1)[1]
+
+
+def _summary(rows: dict, keys: list[str]) -> list[str]:
+    """Median / min / max of every numeric metric, grouped by presentation mode (clean, messy, ...)."""
+    modes = list(dict.fromkeys(_mode_of(n) for n in rows))
+    lines = ["| metric | " + " | ".join(f"{m} (median, min-max)" for m in modes) + " |",
+             "|---" * (len(modes) + 1) + "|"]
+    for k in keys:
+        cells = []
+        for m in modes:
+            bools = [v for n, r in rows.items() if _mode_of(n) == m
+                     for v in [r.get(k)] if isinstance(v, bool)]
+            if bools:
+                cells.append(f"{sum(bools)}/{len(bools)} true")
+                continue
+            vals = sorted(v for n, r in rows.items() if _mode_of(n) == m
+                          for v in [r.get(k)] if isinstance(v, (int, float)) and not isinstance(v, bool))
+            cells.append("n/a" if not vals else
+                         f"{vals[len(vals) // 2]:.2f} ({vals[0]:.2f}-{vals[-1]:.2f})" if isinstance(vals[0], float)
+                         else f"{vals[len(vals) // 2]:g} ({vals[0]:g}-{vals[-1]:g})")
+        lines.append(f"| {k} | " + " | ".join(cells) + " |")
+    return lines
+
+
 def write_report(rows: dict, base: dict, out: Path) -> None:
     keys = list(dict.fromkeys(k for r in rows.values() for k in r))
-    lines = ["# K7 benchmark", "", "Measured on the packages in `data/`; generated by `tools/benchmark.py`. "
-             "Shares are 0..1. n/a = not measured (reason given).", "", "## Pipeline", "",
-             "| metric | " + " | ".join(rows) + " |", "|---" * (len(rows) + 1) + "|"]
-    lines += [f"| {k} | " + " | ".join(_fmt(r.get(k, "n/a")) for r in rows.values()) + " |" for k in keys]
+    lines = ["# K7 benchmark", "",
+             f"Measured on the {len(DIRS)} packages in `data/` ({len(rows)} runs); generated by `tools/benchmark.py`. "
+             "Shares are 0..1. n/a = not measured (reason given). Every number comes from published data: no "
+             "metric is estimated and no activity value is invented.", "",
+             "## Summary over all datasets", ""]
+    lines += _summary(rows, keys)
+    lines += ["", "## Per dataset", "", "| dataset | " + " | ".join(keys) + " |", "|---" * (len(keys) + 1) + "|"]
+    lines += [f"| {n} | " + " | ".join(_fmt(r.get(k, "n/a")) for k in keys) + " |" for n, r in rows.items()]
     lines += ["", "## Naive baseline (one LLM prompt, no registry, no validation)", ""]
     if not base:
         lines.append("Not run: no LLM configured (`--llm` with LLM_BASE_URL/LLM_API_KEY/LLM_MODEL).")
@@ -259,35 +340,81 @@ def write_report(rows: dict, base: dict, out: Path) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(10, 4))
-    w = 0.8 / len(rows)
-    for i, (name, r) in enumerate(rows.items()):
-        ax.bar([x + i * w for x in range(len(SHOWN))], [r.get(k) if isinstance(r.get(k), float) else 0 for k in SHOWN],
-               w, label=name)
-    ax.set_xticks([x + 0.4 - w / 2 for x in range(len(SHOWN))], SHOWN, rotation=20, ha="right")
+
+    shown = [k for k in SHOWN if any(isinstance(r.get(k), float) for r in rows.values())]
+    modes = list(dict.fromkeys(_mode_of(n) for n in rows))
+
+    # results.png: median per metric and presentation mode, with the min-max range of the datasets
+    fig, ax = plt.subplots(figsize=(10, 4.5))
+    w = 0.8 / max(len(modes), 1)
+    for i, m in enumerate(modes):
+        med, lo, hi = [], [], []
+        for k in shown:
+            vals = sorted(v for n, r in rows.items() if _mode_of(n) == m
+                          for v in [r.get(k)] if isinstance(v, float))
+            med.append(vals[len(vals) // 2] if vals else 0.0)
+            lo.append(med[-1] - (vals[0] if vals else 0.0))
+            hi.append((vals[-1] if vals else 0.0) - med[-1])
+        xs = [x + i * w for x in range(len(shown))]
+        ax.bar(xs, med, w, label=f"{m} (n={sum(_mode_of(n) == m for n in rows)})")
+        ax.errorbar(xs, med, yerr=[lo, hi], fmt="none", ecolor="black", elinewidth=0.8, capsize=2)
+    ax.set_xticks([x + 0.4 - w / 2 for x in range(len(shown))], shown, rotation=20, ha="right")
     ax.set_ylim(0, 1.05)
-    ax.set_ylabel("share")
-    ax.set_title("patentgen pipeline, measured")
+    ax.set_ylabel("share (median, bars = min..max over datasets)")
+    ax.set_title(f"patentgen on real published data: {len(DIRS)} datasets, measured")
     ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(1.01, 1))
     fig.tight_layout()
     fig.savefig(out / "results.png", dpi=150)
+    plt.close(fig)
+
+    # results_heatmap.png: every dataset separately, so a weak set is visible instead of averaged away
+    names = list(rows)
+    data = [[rows[n].get(k) if isinstance(rows[n].get(k), float) else float("nan") for k in shown] for n in names]
+    fig, ax = plt.subplots(figsize=(1.1 * len(shown) + 3, 0.32 * len(names) + 2))
+    im = ax.imshow(data, vmin=0, vmax=1, cmap="RdYlGn", aspect="auto")
+    ax.set_xticks(range(len(shown)), shown, rotation=30, ha="right")
+    ax.set_yticks(range(len(names)), names, fontsize=7)
+    for i in range(len(names)):
+        for j in range(len(shown)):
+            v = data[i][j]
+            ax.text(j, i, "n/a" if v != v else f"{v:.2f}", ha="center", va="center", fontsize=6)
+    fig.colorbar(im, ax=ax, shrink=0.6, label="share")
+    ax.set_title("per dataset, measured")
+    fig.tight_layout()
+    fig.savefig(out / "results_heatmap.png", dpi=150)
+    plt.close(fig)
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", default="benchmark")
     ap.add_argument("--llm", action="store_true", help="also run the naive baseline with the configured LLM")
+    ap.add_argument("--full", action="store_true",
+                    help="also run one full 'patentgen run --scope' per package (timing, claims, objections, DOCX)")
+    ap.add_argument("--sets", default="", help="comma-separated set numbers to limit the run, e.g. set01,set03")
     a = ap.parse_args(argv)
     warnings.filterwarnings("ignore")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    rows = {f"{s}/{m}": run_pipeline(s, m) for s, m in DATASETS}
-    rows.update({f"{s}/{m}+accept": run_pipeline(s, m, accept=True) for s, m in DATASETS if m == "messy"})
+    datasets = DATASETS
+    if a.sets:
+        want = {s.strip() for s in a.sets.split(",") if s.strip()}
+        datasets = [(s, m) for s, m in DATASETS if s in want]
+    rows = {}
+    for s, m in datasets:
+        print(f"[{s}/{m}]", flush=True)
+        rows[f"{s}/{m}"] = run_pipeline(s, m)
+        if a.full:
+            rows[f"{s}/{m}"].update(run_full(s, m, out / "runs"))
+    for s, m in datasets:
+        if m == "messy":
+            print(f"[{s}/{m}+accept]", flush=True)
+            rows[f"{s}/{m}+accept"] = run_pipeline(s, m, accept=True)
     base = {}
     if a.llm:
         from patentgen.llm import client_from_env
         client = client_from_env(cache_dir=os.environ.get("PATENTGEN_CACHE", ".cache"))
-        base = {f"{s}/{m}": run_baseline(s, m, client) for s, m in DATASETS}
+        base = {f"{s}/{m}": run_baseline(s, m, client) for s, m in datasets}
     write_report(rows, base, out)
     print((out / "results.md").read_text())
     return 0

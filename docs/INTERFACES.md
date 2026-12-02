@@ -553,11 +553,27 @@ name_compounds(compounds, client, converter=None) -> (compounds, issues)   # т�
 LLM предлагает IUPAC-название, OPSIN превращает его обратно в структуру; название принимается, только если InChIKey (родительского фрагмента) совпал. Иначе название пустое + warning `name_not_verified`. Без Java/OPSIN и без своего `converter`: шаг пропускается, info `names_skipped_no_opsin`. Кэш: ответы LLM в `.cache` (`LLMClient`), OPSIN в `OpsinConverter`.
 
 ## tools/benchmark.py (K7, готово)
-Last updated: 2026-12-01, task K7 (роль A). Status: done (без LLM-базовой линии в облаке: ключа нет).
+Last updated: 2026-12-02, task K7 (роль A; реальные данные — роль C). Status: done (без LLM-базовой линии в облаке: ключа нет).
 ```bash
 python tools/benchmark.py [--llm] [--out benchmark]     # results.md, results.json, results.png
 ```
-Прогоняет ingest -> registry -> binning -> Маркуш (3 варианта) -> sections -> A5 на set01/set02 (clean, messy и messy с `accept_candidates`) и сравнивает с золотом: `gold/mapping.json` + `gold/activity_classes.json` (set01), `activity_reference.csv` (set02). Метрики: `structures_found`, `link_accuracy`, `numbering_gapless`, `activity_accuracy` (set01: категория по золотым бинам; set02: IC50 в пределах 1 %), `coverage_<variant>`, `holdout_<variant>` (если есть K3 `scope.holdout.holdout_coverage(mols, ids) -> DataFrame[variant x mean_coverage]`, иначе n/a), `val_errors`/`val_warnings` (A5). Базовая линия `--llm`: один промпт со всеми входами, без реестра и валидации, оценивается по `activity_accuracy` по коду соединения. Пишутся только измеренные числа. Последний прогон лежит в `docs/benchmark/`.
+Прогоняет ingest -> registry -> binning -> Маркуш (3 варианта) -> sections -> A5 на set01/set02 (clean, messy и messy с `accept_candidates`) и сравнивает с золотом: `gold/mapping.json` + `gold/activity_classes.json` (set01), `activity_reference.csv` (set02). Метрики: `structures_found`, `link_accuracy`, `numbering_gapless`, `activity_accuracy` (set01: категория по золотым бинам; set02: IC50 в пределах 1 %), `coverage_<variant>`, `holdout_<variant>` (если есть K3 `scope.holdout.holdout_coverage(mols, ids) -> DataFrame[variant x mean_coverage]`, иначе n/a), `val_errors`/`val_warnings` (A5). Базовая линия `--llm`: один промпт со всеми входами, без реестра и валидации, оценивается по `activity_accuracy` по коду соединения. Пишутся только измеренные числа. Последний прогон лежит в `docs/benchmark/` (сводка на русском — `docs/benchmark/README.md`).
+
+2026-12-02: наборы подхватываются автоматически — любой каталог `data/set<NN>_*/{clean,messy}`; эталон это либо папка `gold/` (set01), либо `activity_reference.csv`. Новые флаги: `--sets set01,set03` (ограничить прогон), `--full` (ещё один настоящий `patentgen run --scope` на каждый набор; добавляет `seconds`, `n_claims`, `objections_<severity>`, `sar_tiers`, `scope_knee`, `docx_kb`; бины для value-наборов — тертили опубликованных значений этого же набора). Отчёт: строки — наборы, плюс сводка median/min-max по режимам подачи и `results_heatmap.png`.
+
+## tools/build_real_sets.py (реальные данные, готово)
+Last updated: 2026-12-02, роль C. Status: done.
+```bash
+python tools/build_real_sets.py --src <папка с CHEMBLxxxx_<Ki|EC50|IC50>.csv из molML/MoleculeACE> --out data [--n 24] [--start 3]
+```
+Делает из кураторских данных ChEMBL (MIT-бенчмарк MoleculeACE) наборы `data/set<NN>_chembl<id>_<type>/{clean,messy}` в том же формате, что set02: `inputs/structures.sdf`, `inputs/activity.csv`, `inputs/bio_protocols/assay_source.txt`, эталон `activity_reference.csv`. Серия выбирается как самая большая группа по каркасу Бемиса–Мурко, которую `markush.build_markush`/`covers` разбирает и покрывает; структуры и значения копируются как опубликованы. Так собраны set03–set14.
+
+## tools/claims_vs_patent.py (сравнение с реальной формулой, готово)
+Last updated: 2026-12-02, роль C. Status: done.
+```bash
+python tools/claims_vs_patent.py --report out/report.json --patent-text wo.txt [--coverage 1.00] [--out cmp.json]
+```
+`claim_blocks(text)` режет формулу патента на пункты, `variables(claim1)` достаёт переменные п.1, `terms_of(text)` — словарь классов заместителей. Выдаёт: `real_claims`/`gen_claims`, `real_variables`/`gen_variables`, `term_overlap` (доля терминов сгенерированного п.1, которые есть в настоящем п.1) и `terms_only_generated`. Текст патента в репозиторий не кладём, путь передаётся аргументом. Результат для set01: `docs/benchmark/claims_vs_patent_set01.json`.
 
 ## pipeline.py (J1, готово)
 Last updated: 2026-12-01, task J1 (роль B). Status: done.

@@ -1,0 +1,26 @@
+"Table 1. Enzymatic activity (CHEMBL235 EC50, data from ChEMBL via MoleculeACE)"
+Example,EC50 (nM),n
+Example 1,2800,
+Example 2,ND,3
+CMP-003,2800,
+Example 4,3000,2
+Example 5,3000,
+CMP-006,3000,2
+Example 7,3500,2
+Example 8,3600,2
+CMP-009,4000,3
+Example 10,4000,2
+Example 11,4200,
+CMP-012,4400,
+Example 13,4800,2
+Example 14,4900,
+CMP-015,6300,2
+Example 16,6400,2
+Example 17,7000,3
+CMP-018,8000,
+Example 19,8000,3
+Example 20,10000,2
+CMP-021,11000,2
+Example 22,13500,3
+Example 23,14700,
+CMP-024,>16000,3
