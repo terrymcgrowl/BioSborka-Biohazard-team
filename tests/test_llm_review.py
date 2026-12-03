@@ -52,7 +52,7 @@ def test_empty_content_raises_without_key(monkeypatch):
 
 @pytest.mark.parametrize("var", ["LLM_PROJECT", "YANDEX_FOLDER_ID"])
 def test_client_from_env_sends_project_header(monkeypatch, tmp_path, var):
-    for k in ("LLM_PROJECT", "YANDEX_FOLDER_ID"):
+    for k in llm.LLM_ENV_KEYS:
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("LLM_BASE_URL", "https://x/v1")
     monkeypatch.setenv("LLM_API_KEY", "KEY")
@@ -63,3 +63,28 @@ def test_client_from_env_sends_project_header(monkeypatch, tmp_path, var):
     c = llm.client_from_env(tmp_path)
     assert c.complete_json("p", SCHEMA) == {"n": 3}
     assert seen[0].get_header("Openai-project") == "b1gfolder"
+
+
+def test_yandex_hop_sends_project_header(monkeypatch, tmp_path):
+    for k in llm.LLM_ENV_KEYS:
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("YANDEX_API_KEY", "yk")
+    monkeypatch.setenv("YANDEX_FOLDER_ID", "b1gfolder")
+    seen = []
+    _patch_urlopen(monkeypatch, {"choices": [{"message": {"content": '{"n": 3}'}}]}, seen)
+    c = llm.client_from_env(tmp_path)
+    assert c.complete_json("p", SCHEMA) == {"n": 3}
+    assert seen[0].get_header("Openai-project") == "b1gfolder"
+    assert seen[0].full_url.endswith("/v1/chat/completions")
+
+
+def test_claude_hop_sends_anthropic_version(monkeypatch, tmp_path):
+    for k in llm.LLM_ENV_KEYS:
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "ak")
+    seen = []
+    _patch_urlopen(monkeypatch, {"choices": [{"message": {"content": "hi"}}]}, seen)
+    c = llm.client_from_env(tmp_path)
+    assert c.complete_text("p") == "hi"
+    assert seen[0].get_header("Anthropic-version") == "2023-06-01"
+    assert "api.anthropic.com" in seen[0].full_url

@@ -84,6 +84,6 @@ WO2023083285 A1 ([claims_vs_patent_set01.json](claims_vs_patent_set01.json)):
 ## Чего здесь нет
 
 * Базовой линии «один промпт в LLM» (`--llm`): в облачной сессии нет ключа LLM. Код базовой линии
-  готов (`tools/benchmark.py --llm`), запускается при наличии `LLM_BASE_URL/LLM_API_KEY/LLM_MODEL`.
+  готов (`tools/benchmark.py --llm`), запускается при наличии ключей цепочки или `LLM_BASE_URL/LLM_API_KEY/LLM_MODEL`.
 * Сравнения с реальной формулой на наборах set02–set14: это данные ChEMBL, у них нет патента, с
   формулой которого можно сверяться. Там измеряются только качество разбора и покрытие/hold-out.

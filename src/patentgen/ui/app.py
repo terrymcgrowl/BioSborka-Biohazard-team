@@ -120,8 +120,15 @@ def _settings_step(scan: dict) -> dict:
         scope = a2.checkbox("Scope Engine: карта и кривая объёма формулы (медленнее)", False)
         novelty = a2.checkbox("Радар новизны (офлайн SureChEMBL)", True)
         accept = a1.checkbox("Принимать единственного кандидата из очереди ручной проверки", False)
+        from patentgen.llm import env_configured
+        llm_ok = env_configured()
+        use_llm = a1.checkbox(
+            "LLM: Claude → ChatGPT → Яндекс (разбор текста, имена)",
+            value=llm_ok, disabled=not llm_ok,
+            help="Нужны ключи в .env. Основной — Claude; если не отвечает — ChatGPT; затем Яндекс.")
+        polish = a2.checkbox("Перефразировать связующие абзацы (нужен LLM)", False, disabled=not use_llm)
     return {"bins": bins, "markush": markush, "numbering": numbering, "target": target, "disease": disease,
-            "scope": scope, "novelty": novelty, "accept": accept}
+            "scope": scope, "novelty": novelty, "accept": accept, "llm": use_llm, "polish": polish}
 
 
 def _run(folder: Path, opts: dict) -> RunResult:
@@ -142,9 +149,14 @@ def _run(folder: Path, opts: dict) -> RunResult:
                 status.write(f"✓ {STAGES.get(tag, tag)}")
                 status.update(label=STAGES.get(tag, tag) + "...")
 
+        llm = None
+        if opts.get("llm"):
+            from patentgen.llm import client_from_env
+            llm = client_from_env(cache_dir=os.environ.get("PATENTGEN_CACHE", ".cache"))
         res = run(folder, out, bins=bins, markush=opts["markush"], numbering=opts["numbering"],
                   accept_suggestions=opts["accept"], target=opts["target"] or None,
-                  disease=opts["disease"] or None, scope=opts["scope"], novelty=opts["novelty"], log=log)
+                  disease=opts["disease"] or None, scope=opts["scope"], novelty=opts["novelty"],
+                  llm=llm, polish=bool(opts.get("polish") and llm is not None), log=log)
         status.update(label="Готово", state="complete", expanded=False)
     return res
 
@@ -376,7 +388,7 @@ def _sidebar() -> None:
         st.markdown("### Что получится")
         st.markdown("- формула изобретения (3 варианта объёма)\n- таблица SAR и категории активности\n"
                     "- черновик заявки в DOCX\n- возражения эксперта и замечания валидаторов")
-        st.caption("Все расчёты идут локально, данные никуда не отправляются.")
+        st.caption("Расчёты идут локально. Если включён LLM, промпты уходят в Claude / ChatGPT / Яндекс по цепочке.")
 
 
 def main() -> None:

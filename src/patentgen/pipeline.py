@@ -368,7 +368,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--target", default=None, help="target for method claims, e.g. USP1")
     r.add_argument("--disease", default=None, help="disease for method claims, e.g. cancer")
     r.add_argument("--title", default=None)
-    r.add_argument("--llm", action="store_true", help="use LLM_BASE_URL/LLM_API_KEY/LLM_MODEL")
+    r.add_argument("--llm", action="store_true",
+                   help="Claude → ChatGPT → Yandex (or LLM_BASE_URL/LLM_API_KEY/LLM_MODEL)")
     r.add_argument("--polish", action="store_true", help="let the LLM reword connecting paragraphs (needs --llm)")
     r.add_argument("--scope", action="store_true", help="Scope Engine K1-K3: slider, map, hold-out (needs dev extra)")
     r.add_argument("--no-cliffs", action="store_true", help="skip activity cliffs and Free-Wilson")

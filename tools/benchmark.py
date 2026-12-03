@@ -5,7 +5,7 @@
 Datasets: every package data/set<NN>_*/{clean,messy} is picked up automatically. Gold is either a hand-checked
 gold/ folder (set01, from the patent text) or activity_reference.csv (the real published structures and values,
 sets 02+). Only measured numbers are written; a metric that cannot be measured is reported as n/a with the
-reason. The baseline needs an LLM (LLM_BASE_URL/LLM_API_KEY/LLM_MODEL).
+reason. The baseline needs an LLM (Claude→ChatGPT→Yandex keys, or LLM_BASE_URL/LLM_API_KEY/LLM_MODEL).
 
 With --full, each package is additionally put through one real `patentgen run --scope`, which adds the metrics
 a user sees: wall-clock seconds, number of claims, K5 examiner objections by severity, K4 SAR tiers, the K1
@@ -329,7 +329,7 @@ def write_report(rows: dict, base: dict, out: Path) -> None:
     lines += [f"| {n} | " + " | ".join(_fmt(r.get(k, "n/a")) for k in keys) + " |" for n, r in rows.items()]
     lines += ["", "## Naive baseline (one LLM prompt, no registry, no validation)", ""]
     if not base:
-        lines.append("Not run: no LLM configured (`--llm` with LLM_BASE_URL/LLM_API_KEY/LLM_MODEL).")
+        lines.append("Not run: no LLM configured (`--llm` with Claude/OpenAI/Yandex keys or LLM_*).")
     else:
         bkeys = list(dict.fromkeys(k for r in base.values() for k in r))
         lines += ["| metric | " + " | ".join(base) + " |", "|---" * (len(base) + 1) + "|"]
