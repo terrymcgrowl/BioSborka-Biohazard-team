@@ -18,9 +18,14 @@ WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src/patentgen/__init__.py src/patentgen/__init__.py
 # Необязательный корпоративный CA (docker build --secret id=ca,src=ca.crt): нужен только за прокси с подменой TLS
+# gcc + python3-dev нужны для сборки C-расширения molbloom; после pip install удаляем их, чтобы не тащить в образ
 RUN --mount=type=secret,id=ca,required=false \
     if [ -s /run/secrets/ca ]; then export PIP_CERT=/run/secrets/ca; fi \
- && pip install ".[dev,opsin]" && pip uninstall -y patentgen
+ && apt-get update \
+ && apt-get install -y --no-install-recommends gcc python3-dev \
+ && pip install ".[dev,opsin]" && pip uninstall -y patentgen \
+ && apt-get purge -y --auto-remove gcc python3-dev \
+ && rm -rf /var/lib/apt/lists/*
 
 # Код, тесты, данные и обёртка
 COPY src ./src
