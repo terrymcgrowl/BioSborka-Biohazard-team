@@ -131,6 +131,11 @@ def _settings_step(scan: dict) -> dict:
             "scope": scope, "novelty": novelty, "accept": accept, "llm": use_llm, "polish": polish}
 
 
+# Quality first: by default the LLM parses every block, however long it takes (the label shows live progress).
+# Set PATENTGEN_LLM_BUDGET_S=<seconds> in .env to cap the LLM time of one run; the rest then goes deterministic.
+UI_LLM_BUDGET_S = None
+
+
 def _run(folder: Path, opts: dict) -> RunResult:
     old = st.session_state.get("out_dir")
     if old:
@@ -152,7 +157,12 @@ def _run(folder: Path, opts: dict) -> RunResult:
         llm = None
         if opts.get("llm"):
             from patentgen.llm import client_from_env
-            llm = client_from_env(cache_dir=os.environ.get("PATENTGEN_CACHE", ".cache"))
+
+            def on_call(n: int, elapsed: float) -> None:  # without this the label is frozen during LLM ingest
+                status.update(label=f"Разбираю текст через LLM: запрос {n}, прошло {elapsed:.0f} с...")
+
+            llm = client_from_env(cache_dir=os.environ.get("PATENTGEN_CACHE", ".cache"),
+                                  budget_s=UI_LLM_BUDGET_S, on_call=on_call)
         res = run(folder, out, bins=bins, markush=opts["markush"], numbering=opts["numbering"],
                   accept_suggestions=opts["accept"], target=opts["target"] or None,
                   disease=opts["disease"] or None, scope=opts["scope"], novelty=opts["novelty"],

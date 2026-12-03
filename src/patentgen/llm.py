@@ -30,6 +30,7 @@ DEFAULT_OPENAI_MODEL = "gpt-4o"
 DEFAULT_YANDEX_BASE = "https://llm.api.cloud.yandex.net/v1"
 DEFAULT_YANDEX_MODEL = "yandexgpt/latest"  # expanded to gpt://<folder>/yandexgpt/latest (Yandex requires the URI)
 
+DEFAULT_TIMEOUT_S = 60.0  # one HTTP request; override with PATENTGEN_LLM_TIMEOUT_S
 COOLDOWN_S = 60.0  # a hop that timed out / returned 429 / 5xx is not retried for this long
 PERMANENT_STATUSES = frozenset({401, 403, 404})  # bad key / no access / unknown model: do not retry at all
 
@@ -41,7 +42,19 @@ LLM_ENV_KEYS = (
     "OPENAI_API_KEY", "OPENAI_BASE_URL", "OPENAI_MODEL",
     "YANDEX_API_KEY", "YANDEX_IAM_TOKEN", "YANDEX_FOLDER_ID",
     "YANDEX_BASE_URL", "YANDEX_MODEL",
+    "PATENTGEN_LLM_TIMEOUT_S", "PATENTGEN_LLM_BUDGET_S", "PATENTGEN_LLM_MAX_TOKENS",
 )
+
+
+def _env_float(name: str, default: float | None) -> float | None:
+    raw = (os.environ.get(name) or "").strip()
+    if not raw:
+        return default
+    try:
+        v = float(raw)
+    except ValueError:
+        return default
+    return v if v > 0 else None  # 0 or negative = no limit
 
 
 class LLMError(RuntimeError):
@@ -60,15 +73,20 @@ class Provider(Protocol):
 class HttpProvider:
     """OpenAI-compatible /chat/completions over HTTP (stdlib only)."""
 
-    def __init__(self, base_url: str, api_key: str, timeout: float = 120.0,
-                 extra_headers: dict[str, str] | None = None) -> None:
+    def __init__(self, base_url: str, api_key: str, timeout: float | None = None,
+                 extra_headers: dict[str, str] | None = None, max_tokens: int | None = None) -> None:
         self._url = base_url.rstrip("/") + "/chat/completions"
         self._key = api_key
-        self._timeout = timeout
+        self._timeout = timeout or _env_float("PATENTGEN_LLM_TIMEOUT_S", DEFAULT_TIMEOUT_S) or DEFAULT_TIMEOUT_S
+        mt = max_tokens or _env_float("PATENTGEN_LLM_MAX_TOKENS", None)
+        self._max_tokens = int(mt) if mt else None
         self._extra = dict(extra_headers or {})  # e.g. {"OpenAI-Project": <Yandex folder id>}
 
     def chat(self, messages: list[Message], model: str, temperature: float) -> str:
-        body = json.dumps({"model": model, "messages": messages, "temperature": temperature}).encode()
+        payload: dict[str, Any] = {"model": model, "messages": messages, "temperature": temperature}
+        if self._max_tokens:
+            payload["max_tokens"] = self._max_tokens
+        body = json.dumps(payload).encode()
         req = urllib.request.Request(self._url, data=body, method="POST", headers={
             "Content-Type": "application/json", "Authorization": f"Bearer {self._key}",
             "User-Agent": "patentgen/0.1", **self._extra})
@@ -130,6 +148,7 @@ class FallbackProvider:
         self._down_until: dict[str, float] = {}  # across requests; inf = permanent
         self.last_name: str | None = None
         self.last_model: str | None = None
+        self.deadline: float | None = None  # set by LLMClient: no new hop is started after it
 
     def begin_request(self) -> None:
         self._pin = None
@@ -161,6 +180,9 @@ class FallbackProvider:
     def chat(self, messages: list[Message], model: str, temperature: float) -> str:
         errors: list[str] = []
         for hop in self._candidates():
+            if self.deadline is not None and self._clock() >= self.deadline:
+                errors.append("time budget exhausted")
+                break
             try:
                 out = hop.provider.chat(messages, hop.model, temperature)
             except LLMError as e:
@@ -196,10 +218,45 @@ def _chain_label(hops: Sequence[_Hop]) -> str:
     return ">".join(f"{h.name}:{h.model}" for h in hops)
 
 
+class BudgetExhausted(LLMError):
+    """The run's LLM time budget is spent: callers fall back to the deterministic path."""
+
+
 class LLMClient:
-    def __init__(self, provider: Provider, model: str, cache_dir: str | Path = ".cache") -> None:
+    """`budget_s` caps the wall-clock time this client spends waiting for providers over its whole life (one run):
+    the clock starts at the first real request; once it is spent every further uncached call raises
+    BudgetExhausted at once, so a big input (many synthesis blocks) degrades to "no LLM" instead of hanging.
+    `on_call(n, elapsed_s)` is called before every real request (progress for the UI)."""
+
+    def __init__(self, provider: Provider, model: str, cache_dir: str | Path = ".cache",
+                 budget_s: float | None = None, on_call: Callable[[int, float], None] | None = None,
+                 clock: Callable[[], float] = time.monotonic) -> None:
         self.provider, self.model, self.cache_dir = provider, model, Path(cache_dir)
         self.usage: dict[str, int] = {}  # hop name (or "single") -> answered calls; "cache" -> disk hits
+        self.budget_s, self.on_call, self._clock = budget_s, on_call, clock
+        self._t0: float | None = None
+        self.requests = 0  # real (uncached) provider calls, including JSON retries
+        self.budget_exhausted = False
+
+    def elapsed(self) -> float:
+        return 0.0 if self._t0 is None else self._clock() - self._t0
+
+    def _chat(self, msgs: list[Message]) -> str:
+        if self._t0 is None:
+            self._t0 = self._clock()
+        if self.budget_s is not None:
+            if self.elapsed() >= self.budget_s:
+                self.budget_exhausted = True
+                raise BudgetExhausted(f"LLM time budget of {self.budget_s:g} s exhausted")
+            if hasattr(self.provider, "deadline"):
+                self.provider.deadline = self._t0 + self.budget_s
+        self.requests += 1
+        if self.on_call is not None:
+            try:
+                self.on_call(self.requests, self.elapsed())
+            except Exception:  # a progress callback must never break a run
+                pass
+        return self.provider.chat(msgs, self.model, 0)
 
     def _count(self, name: str | None) -> None:
         k = name or "single"
@@ -234,7 +291,7 @@ class LLMClient:
             self._count("cache")
             return cached
         self._begin()
-        out = self.provider.chat(self._messages(prompt, system), self.model, 0)
+        out = self._chat(self._messages(prompt, system))
         self._count(getattr(self.provider, "last_name", None))
         self._write(key, out)
         return out
@@ -259,7 +316,7 @@ class LLMClient:
         while True:
             msgs = base
             for _ in range(MAX_RETRIES + 1):
-                raw = self.provider.chat(msgs, self.model, 0)
+                raw = self._chat(msgs)
                 try:
                     result = self._validate(raw, schema, schema_repr)
                 except LLMError as e:
@@ -354,15 +411,18 @@ def env_configured() -> bool:
     return True
 
 
-def client_from_env(cache_dir: str | Path = ".cache") -> LLMClient:
+def client_from_env(cache_dir: str | Path = ".cache", budget_s: float | None = None,
+                    on_call: Callable[[int, float], None] | None = None) -> LLMClient:
     """Build a client: Claude → ChatGPT → Yandex, skipping hops without keys.
     A complete LLM_BASE_URL / LLM_API_KEY / LLM_MODEL triple overrides the chain (one endpoint).
     Optional LLM_PROJECT or YANDEX_FOLDER_ID is sent as OpenAI-Project on Yandex / legacy hops.
+    PATENTGEN_LLM_BUDGET_S overrides `budget_s` (0 = no limit); PATENTGEN_LLM_TIMEOUT_S sets the per-request timeout.
     """
     hops = _hops_from_env()
     provider: Provider = hops[0].provider if len(hops) == 1 else FallbackProvider(hops)
     model = hops[0].model if len(hops) == 1 else _chain_label(hops)
-    return LLMClient(provider, model, cache_dir)
+    budget = _env_float("PATENTGEN_LLM_BUDGET_S", budget_s)
+    return LLMClient(provider, model, cache_dir, budget_s=budget, on_call=on_call)
 
 
 def complete_json(prompt: str, schema: dict[str, Any] | type[BaseModel], system: str | None = None,
