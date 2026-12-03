@@ -812,7 +812,7 @@ def test_build_sections_and_store_in_draft(ctx):
     bundle = sec.build_sections(ctx)
     draft = PatentDraft()
     sec.store_in_draft(draft, bundle)
-    assert set(draft.sections) == {"SUMMARY", "DETAILED DESCRIPTION", "EXAMPLES"}
+    assert set(draft.sections) == {"SUMMARY", "DETAILED DESCRIPTION", "EXAMPLES", "TECHNICAL FIELD", "ABSTRACT"}
     assert draft.claims == bundle.claims.claims
     assert len(draft.issues) == len(bundle.issues)
     assert draft.sections["SUMMARY"] == bundle.summary.text

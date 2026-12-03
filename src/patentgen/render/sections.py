@@ -207,11 +207,18 @@ class SectionsBundle:
     detailed_description: SectionResult
     examples: SectionResult
     claims: ClaimsResult
+    technical_field: str = ""
+    abstract: str = ""
 
     @property
     def sections(self) -> dict[str, str]:
-        return {"SUMMARY": self.summary.text, "DETAILED DESCRIPTION": self.detailed_description.text,
-                "EXAMPLES": self.examples.text}
+        out = {"SUMMARY": self.summary.text, "DETAILED DESCRIPTION": self.detailed_description.text,
+               "EXAMPLES": self.examples.text}
+        if self.technical_field:
+            out["TECHNICAL FIELD"] = self.technical_field
+        if self.abstract:
+            out["ABSTRACT"] = self.abstract
+        return out
 
     @property
     def issues(self) -> list[ValidationIssue]:
@@ -1134,7 +1141,8 @@ def examples(ctx: SectionContext, *, polish: bool = False, client: llm.LLMClient
         if _CYRILLIC.search(p.text):
             issues.append(_issue("warning", "PROCEDURE_NOT_ENGLISH",
                                  f"the protocol {p.id} is not in English; it is reproduced verbatim", [p.id]))
-        paras += [_Para(f"## Assay A{n}: {p.name}"), _Para(p.text)]
+        named = p.name and not _CYRILLIC.search(p.name) and not re.search(r"\(\d+\)$|\.(?:docx?|txt|pdf|md)$", p.name)
+        paras += [_Para(f"## Assay A{n}: {p.name}" if named else f"## Assay A{n}"), _Para(p.text)]
         sources.append(p.source)
     act_paras, act_sources = _activity_paras(ctx, issues)
     paras += act_paras
@@ -1143,14 +1151,48 @@ def examples(ctx: SectionContext, *, polish: bool = False, client: llm.LLMClient
                          polished=polished, rejected=rejected)
 
 
+def technical_field(ctx: SectionContext) -> str:
+    """TECHNICAL FIELD: one template sentence (no LLM)."""
+    use = ctx.use
+    tail = ""
+    if use.target and use.disease:
+        tail = f", and their use for inhibiting {use.target} and for treating {use.disease}"
+    elif use.target:
+        tail = f", and their use for inhibiting {use.target}"
+    elif use.disease:
+        tail = f", and their use for treating {use.disease}"
+    return (f"The present disclosure relates to compounds of Formula ({ctx.formula_label}) and pharmaceutically "
+            f"acceptable salts thereof, to pharmaceutical compositions comprising them{tail}.")
+
+
+def abstract(ctx: SectionContext) -> str:
+    """ABSTRACT: template text built from the facts of the run (no LLM), at most ~150 words."""
+    use = ctx.use
+    n_ex = len({r.compound_id for r in ctx.syntheses if r.compound_id})
+    uses = []
+    if use.target:
+        uses.append(f"inhibiting {use.target}")
+    if use.disease:
+        uses.append(f"treating {use.disease}")
+    text = (f"Provided herein are compounds of Formula ({ctx.formula_label}), or pharmaceutically acceptable salts "
+            f"thereof, and pharmaceutical compositions comprising them")
+    text += f", as well as methods of using them for {' and '.join(uses)}." if uses else "."
+    if n_ex:
+        text += (f" The disclosure includes {n_ex} synthetic examples with analytical characterization"
+                 + (" and biological activity data." if ctx.activity else "."))
+    return text
+
+
 def build_sections(ctx: SectionContext, *, polish: bool = False, client: llm.LLMClient | None = None) -> SectionsBundle:
-    """All four parts. ``polish``/``client`` apply to summary, detailed description and examples; claims are
-    always template-only."""
+    """All four parts (+ template Technical Field and Abstract). ``polish``/``client`` apply to summary, detailed
+    description and examples; claims are always template-only."""
     return SectionsBundle(
         summary=summary(ctx, polish=polish, client=client),
         detailed_description=detailed_description(ctx, polish=polish, client=client),
         examples=examples(ctx, polish=polish, client=client),
         claims=claims(ctx),
+        technical_field=technical_field(ctx),
+        abstract=abstract(ctx),
     )
 
 

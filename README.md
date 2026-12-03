@@ -22,6 +22,63 @@ docker compose up -d        # первый раз соберёт образ (1�
 Без Docker: `pip install -e .[dev]` и `streamlit run src/patentgen/ui/app.py`.
 Консольный режим остался: `docker compose run --rm patentgen /work/input --bins "..."` (см. [DOCKER.md](DOCKER.md)).
 
+## Для жюри: где что лежит
+
+| Что | Где |
+|---|---|
+| Исходный код инструмента | `src/patentgen/` (модули по этапам, таблица ниже) |
+| Все промпты LLM дословно | [docs/PROMPTS.md](docs/PROMPTS.md) (собирается из кода, тест следит за актуальностью) |
+| Архитектура и интерфейсы модулей | раздел «Архитектура» ниже, [docs/INTERFACES.md](docs/INTERFACES.md) |
+| Бенчмарк на реальных данных (14 наборов) | [docs/benchmark/](docs/benchmark/), `tools/benchmark.py` |
+| Тесты | `tests/` (`pytest`, 570+ тестов) |
+| Веб-интерфейс и Docker | `src/patentgen/ui/`, [DOCKER.md](DOCKER.md) |
+
+### Как сформировать заявку на данных организаторов (кейс 1, USP1)
+
+Положите файлы организаторов в одну папку так (имена файлов любые):
+
+```
+case/
+  structures.sdf                              <- ISM_mols_with_activity.sdf (или ISM mols.sdf)
+  Insilico_USP1_structures_activities.xlsx
+  synthesis/Записка Синтетика.docx
+  bio_protocols/Записка Биолога.docx
+```
+
+```bash
+pip install -e .[dev]
+patentgen run case --out out --target USP1 --disease cancer --scope \
+  --bins "usp1_ic50=A: <50; B: 50-1000; C: 1000-10000; D: >=10000" \
+  --bins "mda_mb_436_ic50=A: <50; B: 50-1000; C: 1000-10000; D: >=10000" \
+  --title "Pyrimidine compounds as USP1 inhibitors and uses thereof"
+# с LLM (перевод записок на английский, названия IUPAC, редактура): добавьте --llm --polish и ключи в окружение
+soffice --headless --convert-to pdf --outdir out out/application.docx
+```
+
+Результат: `out/application.docx` — чистовой текст международной заявки (титул PCT, Technical Field, Summary,
+Detailed Description с формулой Маркуша, Examples со структурами, методиками и таблицами активности, формула
+изобретения, Abstract); `out/draft.docx` — рабочая версия для патентоведа с замечаниями проверки, возражениями
+эксперта и приложением прослеживаемости (каждое число → файл и ячейка источника).
+
+## Архитектура
+
+```
+входные файлы (SDF, XLSX/CSV, DOCX/TXT/PDF записки)
+  │  ingest      — разбор файлов → структуры, результаты тестов, методики (с источником каждого факта)
+  │  registry    — сопоставление кодов из разных файлов с одним соединением, нумерация 1..N
+  │  bio         — категории активности (A/B/C/D) по порогам
+  │  markush     — общее ядро (MCS) + R-группы → узкая / средняя / широкая формула, проверка покрытия
+  │  scope       — SAR-лестница зависимых пунктов, карта хим. пространства, hold-out, обрывы активности
+  │  render      — разделы заявки и формула по шаблонам; перевод записок (LLM, с проверкой чисел); DOCX
+  │  validate    — 8 проверок согласованности + «возражения эксперта» (red team)
+  ▼
+application.docx · draft.docx · claims.txt · report.json · таблицы и графики
+```
+
+Принцип: всё, что можно проверить, делает детерминированный код (RDKit, шаблоны); LLM только помогает с
+свободным текстом, и каждый её ответ проверяется программой (см. [docs/PROMPTS.md](docs/PROMPTS.md)).
+Одна точка входа: `patentgen.pipeline.run()` (CLI `patentgen run`, веб-интерфейс и Docker вызывают её же).
+
 ---
 
 Tool that turns heterogeneous chemistry/biology source files (SDF, tables, synthesis and assay
@@ -60,7 +117,8 @@ patentgen run --input data/set01_wo2023083285/clean/inputs --out out \
 streamlit run src/patentgen/ui/app.py
 ```
 
-The run writes `draft.docx` (sections, claims, structures, activity tables, Review notes, Examiner
+The run writes `application.docx` (clean filing text: PCT title page, sections, drawn formula and
+structures, claims, abstract), `draft.docx` (sections, claims, structures, activity tables, Review notes, Examiner
 Objections, Traceability), `claims.txt`, `sar_table.csv`, `activity.csv`, `markush_comparison.csv`,
 `report.json` and, with `--scope`, `scope_map.png`, `scope_curve.png`, `scope_slider.csv`, `holdout.csv`.
 Scope metrics are internal heuristics for drafting decisions, not a legal assessment.
@@ -68,7 +126,11 @@ Scope metrics are internal heuristics for drafting decisions, not a legal assess
 calculated [M+H]+ fits the found mass (likely swapped labels). Robustness checks: `tests/test_robustness.py`.
 Ideas taken from other teams' open solutions: [docs/IDEAS_FROM_OTHER_TEAMS.md](docs/IDEAS_FROM_OTHER_TEAMS.md).
 
-LLM access (only for text extraction and prose polishing, always through `patentgen.llm`):
+All LLM prompts, verbatim: [docs/PROMPTS.md](docs/PROMPTS.md) (`python tools/dump_prompts.py` regenerates it).
+With `--llm`, non-English lab notes are translated into patent English paragraph by paragraph
+(`patentgen.render.translate`; a translation is accepted only if all numbers match).
+
+LLM access (only for text extraction, translation and prose polishing, always through `patentgen.llm`):
 Claude → ChatGPT → Yandex GPT (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `YANDEX_API_KEY` + `YANDEX_FOLDER_ID`).
 Hops without keys are skipped. Responses are cached in `.cache/`.
 A local Ollama (or any single OpenAI-compatible endpoint) still works and disables the chain:
