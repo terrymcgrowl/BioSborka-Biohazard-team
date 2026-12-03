@@ -399,8 +399,12 @@ def main(argv: list[str] | None = None) -> int:
                     help="also run one full 'patentgen run --scope' per package (timing, claims, objections, DOCX)")
     ap.add_argument("--llm-pipeline", action="store_true",
                     help="run patentgen itself with the configured LLM (text parsing, names) instead of deterministic")
+    ap.add_argument("--providers", default="",
+                    help="LLM providers to use, in order, e.g. 'yandex' (= env PATENTGEN_LLM_PROVIDERS)")
     ap.add_argument("--sets", default="", help="comma-separated set numbers to limit the run, e.g. set01,set03")
     a = ap.parse_args(argv)
+    if a.providers:
+        os.environ["PATENTGEN_LLM_PROVIDERS"] = a.providers
     warnings.filterwarnings("ignore")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
