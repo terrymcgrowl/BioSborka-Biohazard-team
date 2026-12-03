@@ -69,8 +69,9 @@ calculated [M+H]+ fits the found mass (likely swapped labels). Robustness checks
 Ideas taken from other teams' open solutions: [docs/IDEAS_FROM_OTHER_TEAMS.md](docs/IDEAS_FROM_OTHER_TEAMS.md).
 
 LLM access (only for text extraction and prose polishing, always through `patentgen.llm`):
-`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (OpenAI-compatible API). Responses are cached in `.cache/`.
-A local Ollama needs no key and sends nothing outside the machine:
+Claude → ChatGPT → Yandex GPT (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `YANDEX_API_KEY` + `YANDEX_FOLDER_ID`).
+Hops without keys are skipped. Responses are cached in `.cache/`.
+A local Ollama (or any single OpenAI-compatible endpoint) still works and disables the chain:
 `LLM_BASE_URL=http://127.0.0.1:11434/v1 LLM_API_KEY=ollama LLM_MODEL=qwen3:14b patentgen run ... --llm --polish`.
 
 Docker: `docker build -t patentgen . && docker run --rm patentgen` — see [DOCKER.md](DOCKER.md) (user guide in Russian).

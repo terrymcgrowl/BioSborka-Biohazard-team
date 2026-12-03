@@ -1,15 +1,21 @@
 """Single entry point for every LLM call: OpenAI-compatible API, JSON-schema validation,
-retries with error feedback, disk cache. No module-level state; the API key is never logged."""
+retries with error feedback, disk cache. No module-level state; the API key is never logged.
+
+Default live chain (when --llm / client_from_env is used): Claude → ChatGPT → Yandex GPT.
+A complete LLM_BASE_URL + LLM_API_KEY + LLM_MODEL triple still selects a single endpoint (Ollama, etc.).
+"""
 from __future__ import annotations
 
 import hashlib
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Protocol
+from typing import Any, Callable, Protocol, Sequence
 
 import jsonschema
 from pydantic import BaseModel, ValidationError
@@ -17,9 +23,34 @@ from pydantic import BaseModel, ValidationError
 MAX_RETRIES = 3
 Message = dict[str, str]
 
+DEFAULT_CLAUDE_BASE = "https://api.anthropic.com/v1"
+DEFAULT_CLAUDE_MODEL = "claude-sonnet-4-5"
+DEFAULT_OPENAI_BASE = "https://api.openai.com/v1"
+DEFAULT_OPENAI_MODEL = "gpt-4o"
+DEFAULT_YANDEX_BASE = "https://llm.api.cloud.yandex.net/v1"
+DEFAULT_YANDEX_MODEL = "yandexgpt/latest"  # expanded to gpt://<folder>/yandexgpt/latest (Yandex requires the URI)
+
+COOLDOWN_S = 60.0  # a hop that timed out / returned 429 / 5xx is not retried for this long
+PERMANENT_STATUSES = frozenset({401, 403, 404})  # bad key / no access / unknown model: do not retry at all
+
+# Cleared in tests so a developer machine's keys cannot leak into client_from_env.
+LLM_ENV_KEYS = (
+    "LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL", "LLM_PROJECT",
+    "ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "ANTHROPIC_MODEL",
+    "CLAUDE_API_KEY", "CLAUDE_MODEL",
+    "OPENAI_API_KEY", "OPENAI_BASE_URL", "OPENAI_MODEL",
+    "YANDEX_API_KEY", "YANDEX_IAM_TOKEN", "YANDEX_FOLDER_ID",
+    "YANDEX_BASE_URL", "YANDEX_MODEL",
+)
+
 
 class LLMError(RuntimeError):
-    """Configuration, transport or validation failure (message never contains the API key)."""
+    """Configuration, transport or validation failure (message never contains the API key).
+    `status` is the HTTP status for transport errors from HttpProvider, otherwise None."""
+
+    def __init__(self, message: str = "", status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 class Provider(Protocol):
@@ -48,7 +79,7 @@ class HttpProvider:
                 raise LLMError("LLM returned an empty reply")
             return content
         except urllib.error.HTTPError as e:
-            raise LLMError(f"LLM HTTP error {e.code}") from None
+            raise LLMError(f"LLM HTTP error {e.code}", status=e.code) from None
         except (urllib.error.URLError, OSError, KeyError, IndexError, ValueError) as e:
             raise LLMError(f"LLM request failed: {type(e).__name__}") from None
 
@@ -71,6 +102,87 @@ class FakeProvider:
         return self._responses[len(self.calls) - 1]
 
 
+@dataclass(frozen=True)
+class _Hop:
+    name: str
+    provider: Provider
+    model: str
+
+
+class FallbackProvider:
+    """Try hops in order. A hop that raises LLMError (timeout, HTTP, empty body) is skipped.
+
+    * Within one request (one prompt incl. its JSON retries) the hop that answered stays pinned, so a
+      retry does not go back to a dead primary. begin_request() resets this for the next prompt.
+    * Across requests a failed hop is parked: for COOLDOWN_S after a timeout / 429 / 5xx, forever
+      (client lifetime) after 401 / 403 / 404, so a wrong key or model costs one call, not one per prompt.
+      If every hop is parked, the temporarily parked ones are tried anyway.
+    * escalate() lets the client move on when the pinned hop keeps returning invalid JSON.
+    """
+
+    def __init__(self, hops: Sequence[_Hop], clock: Callable[[], float] = time.monotonic) -> None:
+        if not hops:
+            raise LLMError("No LLM providers configured")
+        self.hops = list(hops)
+        self._clock = clock
+        self._pin: _Hop | None = None
+        self._dead: set[str] = set()  # failed in the current request
+        self._down_until: dict[str, float] = {}  # across requests; inf = permanent
+        self.last_name: str | None = None
+        self.last_model: str | None = None
+
+    def begin_request(self) -> None:
+        self._pin = None
+        self._dead.clear()
+        self.last_name = None
+        self.last_model = None
+
+    def _permanent(self, h: _Hop) -> bool:
+        return self._down_until.get(h.name) == float("inf")
+
+    def _parked(self, h: _Hop) -> bool:
+        return self._down_until.get(h.name, 0.0) > self._clock()
+
+    def _candidates(self) -> list[_Hop]:
+        alive = [h for h in self.hops if h.name not in self._dead and not self._permanent(h)]
+        ready = [h for h in alive if not self._parked(h)]
+        to_try = ready or alive  # everything parked temporarily: try anyway rather than fail instantly
+        if self._pin is not None and self._pin in to_try:
+            to_try = [self._pin] + [h for h in to_try if h is not self._pin]
+        return to_try
+
+    def _mark_failed(self, hop: _Hop, err: LLMError) -> None:
+        self._dead.add(hop.name)
+        if self._pin is hop:
+            self._pin = None
+        permanent = err.status in PERMANENT_STATUSES
+        self._down_until[hop.name] = float("inf") if permanent else self._clock() + COOLDOWN_S
+
+    def chat(self, messages: list[Message], model: str, temperature: float) -> str:
+        errors: list[str] = []
+        for hop in self._candidates():
+            try:
+                out = hop.provider.chat(messages, hop.model, temperature)
+            except LLMError as e:
+                self._mark_failed(hop, e)
+                errors.append(f"{hop.name}: {e}")
+                continue
+            self._pin = hop
+            self.last_name = hop.name
+            self.last_model = hop.model
+            return out
+        detail = "; ".join(errors) if errors else "no hops left"
+        raise LLMError(f"All LLM providers failed: {detail}")
+
+    def escalate(self) -> bool:
+        """The pinned hop answers but cannot produce valid output: drop it for this request.
+        Returns True when another hop is still available."""
+        if self._pin is not None:
+            self._dead.add(self._pin.name)
+            self._pin = None
+        return any(h.name not in self._dead and not self._permanent(h) for h in self.hops)
+
+
 def _strip_fences(text: str) -> str:
     """Drop reasoning blocks (<think>...</think>, as emitted by Qwen3 / gpt-oss) and ```json fences."""
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
@@ -80,9 +192,18 @@ def _strip_fences(text: str) -> str:
     return m.group(1) if m else text.strip()
 
 
+def _chain_label(hops: Sequence[_Hop]) -> str:
+    return ">".join(f"{h.name}:{h.model}" for h in hops)
+
+
 class LLMClient:
     def __init__(self, provider: Provider, model: str, cache_dir: str | Path = ".cache") -> None:
         self.provider, self.model, self.cache_dir = provider, model, Path(cache_dir)
+        self.usage: dict[str, int] = {}  # hop name (or "single") -> answered calls; "cache" -> disk hits
+
+    def _count(self, name: str | None) -> None:
+        k = name or "single"
+        self.usage[k] = self.usage.get(k, 0) + 1
 
     def _key(self, system: str | None, prompt: str, schema: Any) -> str:
         payload = json.dumps([self.model, system, prompt, schema], sort_keys=True, ensure_ascii=False)
@@ -101,12 +222,20 @@ class LLMClient:
         msgs = [{"role": "system", "content": system}] if system else []
         return msgs + [{"role": "user", "content": prompt}]
 
+    def _begin(self) -> None:
+        begin = getattr(self.provider, "begin_request", None)
+        if callable(begin):
+            begin()
+
     def complete_text(self, prompt: str, system: str | None = None) -> str:
         key = self._key(system, prompt, None)
         cached = self._read(key)
         if cached is not None:
+            self._count("cache")
             return cached
+        self._begin()
         out = self.provider.chat(self._messages(prompt, system), self.model, 0)
+        self._count(getattr(self.provider, "last_name", None))
         self._write(key, out)
         return out
 
@@ -118,23 +247,32 @@ class LLMClient:
         cached = self._read(key)
         if cached is not None:
             try:
-                return self._validate(cached, schema, schema_repr)
+                result = self._validate(cached, schema, schema_repr)
+                self._count("cache")
+                return result
             except LLMError:
                 pass  # stale/corrupt cache entry: fall through and ask again
-        msgs = self._messages(prompt, system)
+        base = self._messages(prompt, system)
         err = ""
-        for _ in range(MAX_RETRIES + 1):
-            raw = self.provider.chat(msgs, self.model, 0)
-            try:
-                result = self._validate(raw, schema, schema_repr)
-            except LLMError as e:
-                err = str(e)
-                msgs = msgs + [{"role": "assistant", "content": raw}, {"role": "user", "content":
-                    f"Your reply was invalid: {err}\nReturn only valid JSON matching the schema."}]
+        self._begin()
+        escalate = getattr(self.provider, "escalate", None)
+        while True:
+            msgs = base
+            for _ in range(MAX_RETRIES + 1):
+                raw = self.provider.chat(msgs, self.model, 0)
+                try:
+                    result = self._validate(raw, schema, schema_repr)
+                except LLMError as e:
+                    err = str(e)
+                    msgs = msgs + [{"role": "assistant", "content": raw}, {"role": "user", "content":
+                        f"Your reply was invalid: {err}\nReturn only valid JSON matching the schema."}]
+                    continue
+                self._count(getattr(self.provider, "last_name", None))
+                self._write(key, raw)
+                return result
+            if callable(escalate) and escalate():  # next provider gets a clean conversation
                 continue
-            self._write(key, raw)
-            return result
-        raise LLMError(f"No valid JSON after {MAX_RETRIES} retries: {err}")
+            raise LLMError(f"No valid JSON after {MAX_RETRIES} retries: {err}")
 
     @staticmethod
     def _validate(raw: str, schema: Any, schema_repr: dict[str, Any]) -> Any:
@@ -154,17 +292,77 @@ class LLMClient:
         return data
 
 
-def client_from_env(cache_dir: str | Path = ".cache") -> LLMClient:
-    """Build a client from LLM_BASE_URL, LLM_API_KEY, LLM_MODEL.
-    Optional LLM_PROJECT (or YANDEX_FOLDER_ID) is sent as the OpenAI-Project header (Yandex AI Studio folder)."""
-    env = {k: os.environ.get(k) for k in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")}
-    missing = [k for k, v in env.items() if not v]
-    if missing:
-        raise LLMError("Missing environment variables: " + ", ".join(missing))
+def _legacy_hop() -> _Hop | None:
+    base, key, model = (os.environ.get("LLM_BASE_URL"), os.environ.get("LLM_API_KEY"),
+                        os.environ.get("LLM_MODEL"))
+    if not (base and key and model):
+        return None
     project = os.environ.get("LLM_PROJECT") or os.environ.get("YANDEX_FOLDER_ID")
     headers = {"OpenAI-Project": project} if project else None
-    return LLMClient(HttpProvider(env["LLM_BASE_URL"], env["LLM_API_KEY"], extra_headers=headers),
-                     env["LLM_MODEL"], cache_dir)
+    return _Hop("custom", HttpProvider(base, key, extra_headers=headers), model)
+
+
+def _hops_from_env() -> list[_Hop]:
+    legacy = _legacy_hop()
+    if legacy is not None:
+        return [legacy]
+    hops: list[_Hop] = []
+    anth = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("CLAUDE_API_KEY")
+    if anth:
+        hops.append(_Hop(
+            "claude",
+            HttpProvider(
+                os.environ.get("ANTHROPIC_BASE_URL") or DEFAULT_CLAUDE_BASE,
+                anth,
+                extra_headers={"anthropic-version": "2023-06-01"},
+            ),
+            os.environ.get("CLAUDE_MODEL") or os.environ.get("ANTHROPIC_MODEL") or DEFAULT_CLAUDE_MODEL,
+        ))
+    oai = os.environ.get("OPENAI_API_KEY")
+    if oai:
+        hops.append(_Hop(
+            "openai",
+            HttpProvider(os.environ.get("OPENAI_BASE_URL") or DEFAULT_OPENAI_BASE, oai),
+            os.environ.get("OPENAI_MODEL") or DEFAULT_OPENAI_MODEL,
+        ))
+    yk = os.environ.get("YANDEX_API_KEY") or os.environ.get("YANDEX_IAM_TOKEN")
+    if yk:
+        folder = os.environ.get("YANDEX_FOLDER_ID") or os.environ.get("LLM_PROJECT")
+        model = os.environ.get("YANDEX_MODEL") or DEFAULT_YANDEX_MODEL
+        if not model.startswith("gpt://") and folder:
+            model = f"gpt://{folder}/{model}"
+        if model.startswith("gpt://"):  # without a folder id the Yandex endpoint cannot work: skip the hop
+            headers = {"OpenAI-Project": folder} if folder else None
+            hops.append(_Hop(
+                "yandex",
+                HttpProvider(os.environ.get("YANDEX_BASE_URL") or DEFAULT_YANDEX_BASE, yk, extra_headers=headers),
+                model,
+            ))
+    if not hops:
+        raise LLMError(
+            "Missing LLM configuration: set ANTHROPIC_API_KEY (then OPENAI_API_KEY, then YANDEX_API_KEY "
+            "as fallbacks), or LLM_BASE_URL, LLM_API_KEY and LLM_MODEL for a single OpenAI-compatible endpoint")
+    return hops
+
+
+def env_configured() -> bool:
+    """True when client_from_env() would succeed (chain keys or a full LLM_* triple)."""
+    try:
+        _hops_from_env()
+    except LLMError:
+        return False
+    return True
+
+
+def client_from_env(cache_dir: str | Path = ".cache") -> LLMClient:
+    """Build a client: Claude → ChatGPT → Yandex, skipping hops without keys.
+    A complete LLM_BASE_URL / LLM_API_KEY / LLM_MODEL triple overrides the chain (one endpoint).
+    Optional LLM_PROJECT or YANDEX_FOLDER_ID is sent as OpenAI-Project on Yandex / legacy hops.
+    """
+    hops = _hops_from_env()
+    provider: Provider = hops[0].provider if len(hops) == 1 else FallbackProvider(hops)
+    model = hops[0].model if len(hops) == 1 else _chain_label(hops)
+    return LLMClient(provider, model, cache_dir)
 
 
 def complete_json(prompt: str, schema: dict[str, Any] | type[BaseModel], system: str | None = None,

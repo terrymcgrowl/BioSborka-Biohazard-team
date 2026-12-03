@@ -154,14 +154,16 @@ docker compose run --rm patentgen /work/input --out /work/out --accept-suggestio
 LLM подключается через любой OpenAI-совместимый API и вызывается только для извлечения данных из текста
 и шлифовки формулировок. Ответы проверяются по исходным данным и кэшируются.
 
-1. Скопируйте `.env.example` в `.env` и заполните:
+1. Скопируйте `.env.example` в `.env` и заполните цепочку Claude → ChatGPT → Яндекс
+   (незаполненный провайдер пропускается):
    ```
-   LLM_BASE_URL=https://api.example.com/v1
-   LLM_API_KEY=...
-   LLM_MODEL=...
-   # LLM_PROJECT=... или YANDEX_FOLDER_ID=...   (уходит в заголовок OpenAI-Project)
+   ANTHROPIC_API_KEY=...
+   OPENAI_API_KEY=...
+   YANDEX_API_KEY=...
+   YANDEX_FOLDER_ID=...
    ```
-2. Запустите с флагом `--llm`:
+   Либо один OpenAI-совместимый endpoint (Ollama): `LLM_BASE_URL` + `LLM_API_KEY` + `LLM_MODEL`.
+2. Запустите с флагом `--llm` (в веб-интерфейсе — галочка в «Дополнительно», если ключи заданы):
    ```bash
    docker compose run --rm patentgen /work/input --out /work/out --llm
    # или

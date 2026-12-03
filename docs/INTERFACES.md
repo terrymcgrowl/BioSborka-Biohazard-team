@@ -61,13 +61,14 @@ Known limitations: SubstituentClass/Variable/RingClosureRule fields are a first 
 
 ## llm.py
 
-Last updated: 2026-11-28, task A0, commit see git log
+Last updated: 2026-12-03, task LLM fallback chain
 
-Status: done. Env: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`; optional `LLM_PROJECT` or `YANDEX_FOLDER_ID` (sent as `OpenAI-Project` header). Reasoning blocks `<think>...</think>` are stripped before JSON parsing; an empty reply raises `LLMError`. temperature 0. Cache: `.cache/<sha256(model, system, prompt, schema)>.json`; only validated replies are cached.
+Status: done. Default live chain: Claude (`ANTHROPIC_API_KEY` / `CLAUDE_API_KEY`, optional `CLAUDE_MODEL`, default `claude-sonnet-4-5` via `https://api.anthropic.com/v1`) → ChatGPT (`OPENAI_API_KEY`, optional `OPENAI_MODEL`, default `gpt-4o`) → Yandex GPT (`YANDEX_API_KEY` or `YANDEX_IAM_TOKEN`, optional `YANDEX_FOLDER_ID` / `LLM_PROJECT` as `OpenAI-Project`, default model `yandexgpt/latest`, expanded to the URI `gpt://<folder>/yandexgpt/latest` that Yandex requires; the hop is skipped when no folder id is known). Hops without keys are skipped. A complete `LLM_BASE_URL` + `LLM_API_KEY` + `LLM_MODEL` triple selects a single OpenAI-compatible endpoint and disables the chain (Ollama). Transport / empty-reply `LLMError` on a hop falls through to the next; a hop that failed with 401/403/404 is parked for the client's lifetime, after a timeout/429/5xx for `COOLDOWN_S`=60 s. Invalid JSON is retried on the hop that answered (pin); when its retries are exhausted the client escalates to the next hop with a clean conversation. `LLMClient.usage` counts answered calls per hop (`cache` = disk hits) and goes to `report.json` as `llm_usage`. Live check: `tools/llm_smoke.py`. Reasoning blocks `<think>...</think>` are stripped before JSON parsing; an empty reply raises `LLMError`. temperature 0. Cache: `.cache/<sha256(model, system, prompt, schema)>.json` where `model` is the chain label (`claude:…>openai:…>yandex:…`) or the single endpoint model; only validated replies are cached.
 
 - `complete_json(prompt: 'str', schema: 'dict[str, Any] | type[BaseModel]', system: 'str | None' = None, client: 'LLMClient | None' = None) -> 'Any'`
 - `complete_text(prompt: 'str', system: 'str | None' = None, client: 'LLMClient | None' = None) -> 'str'`
 - `client_from_env(cache_dir: 'str | Path' = '.cache') -> 'LLMClient'`
+- `env_configured() -> 'bool'`
 - `class LLMClient(provider: 'Provider', model: 'str', cache_dir: 'str | Path' = '.cache') -> 'None'`
   - `LLMClient.complete_json(prompt: 'str', schema: 'dict[str, Any] | type[BaseModel]', system: 'str | None' = None) -> 'Any'`
   - `LLMClient.complete_text(prompt: 'str', system: 'str | None' = None) -> 'str'`
@@ -75,7 +76,10 @@ Status: done. Env: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`; optional `LLM_PRO
   - `FakeProvider.chat(messages: 'list[Message]', model: 'str', temperature: 'float') -> 'str'`
 - `class HttpProvider(base_url: 'str', api_key: 'str', timeout: 'float' = 120.0, extra_headers: 'dict[str, str] | None' = None) -> 'None'`
   - `HttpProvider.chat(messages: 'list[Message]', model: 'str', temperature: 'float') -> 'str'`
-- `LLMError(RuntimeError)`, `Provider` (Protocol: `chat(messages, model, temperature) -> str`), `MAX_RETRIES = 3`
+- `class FallbackProvider(hops: 'Sequence[_Hop]') -> 'None'`
+  - `FallbackProvider.chat(messages: 'list[Message]', model: 'str', temperature: 'float') -> 'str'`
+  - `FallbackProvider.begin_request() -> 'None'`
+- `LLMError(RuntimeError)`, `Provider` (Protocol: `chat(messages, model, temperature) -> str`), `MAX_RETRIES = 3`, `LLM_ENV_KEYS`
 
 Behaviour: `complete_json` accepts a JSON-schema dict (returns dict) or a pydantic class (returns instance). Invalid JSON/schema -> up to 3 retries (4 calls max), the bad reply and the validation error are fed back; then `LLMError`. Missing env vars -> `LLMError`. Errors never contain the API key.
 
@@ -86,7 +90,7 @@ c = LLMClient(FakeProvider(['{"n": 1}']), model='m', cache_dir='/tmp/c')
 complete_json('give n', {'type':'object','properties':{'n':{'type':'integer'}},'required':['n']}, client=c)  # {'n': 1}
 ```
 
-Known limitations: stdlib HTTP only (no streaming, no backoff on 429); no cache expiry (delete `.cache/` to refresh). Python 3.11+ required by pyproject (tested on 3.12).
+Known limitations: stdlib HTTP only (no streaming); 429/5xx on a hop fall through to the next provider rather than backing off; no cache expiry (delete `.cache/` to refresh). Python 3.11+ required by pyproject (tested on 3.12). Claude uses Anthropic's OpenAI-compatible `/v1/chat/completions`, not the native Messages API.
 
 ## markush/core.py
 Last updated: 2026-11-29, task B1, commit: B1 (этот коммит; хэш см. `git log`)
@@ -597,7 +601,7 @@ patentgen run --input DIR --out out --bins "usp1_ic50=A: <50; B: 50-1000; C: >=1
 ```
 `summary_text(res)` — экран итогов: соединения, очередь ручной проверки, покрытие по вариантам, счётчик замечаний, пути файлов.
 
-Known limitations: (1) `--polish` требует `--llm`; без ключей LLM шаг молча не выполняется; (2) ассаи для секций берутся из `--bins` (label = id ассая), отдельных подписей пока нет; (3) при `--no-markush` нет пунктов, SAR и red-team: DOCX содержит только данные и приложения.
+Known limitations: (1) `--polish` требует `--llm`; без ключей LLM шаг молча не выполняется (цепочка Claude → ChatGPT → Yandex, либо `LLM_*`); (2) ассаи для секций берутся из `--bins` (label = id ассая), отдельных подписей пока нет; (3) при `--no-markush` нет пунктов, SAR и red-team: DOCX содержит только данные и приложения.
 
 ## scope/{fragments,sampler,metrics,slider}.py (K1, готово)
 Last updated: 2026-12-01, task K1 (роль B). Status: done. Метрики — внутренние эвристики, не юридическая оценка.

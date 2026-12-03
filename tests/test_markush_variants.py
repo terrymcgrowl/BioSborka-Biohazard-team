@@ -510,7 +510,8 @@ def test_llm_failure_degrades_gracefully(series_table: vr.RGroupTable, tmp_path:
 
 
 def test_llm_without_configuration_degrades_gracefully(series_table: vr.RGroupTable, monkeypatch: pytest.MonkeyPatch) -> None:
-    for k in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL"):
+    from patentgen.llm import LLM_ENV_KEYS
+    for k in LLM_ENV_KEYS:
         monkeypatch.delenv(k, raising=False)
     res = vr.build_variants(series_table, use_llm=True)
     assert any(i.code == "LLM_FAILED" for i in res.issues)
