@@ -131,9 +131,9 @@ def _settings_step(scan: dict) -> dict:
             "scope": scope, "novelty": novelty, "accept": accept, "llm": use_llm, "polish": polish}
 
 
-# Total time the web UI may wait for LLM answers in one run (env PATENTGEN_LLM_BUDGET_S overrides, 0 = no limit).
-# After it the run goes on without the LLM for the remaining blocks, so the page never hangs on a large input.
-UI_LLM_BUDGET_S = 240.0
+# Quality first: by default the LLM parses every block, however long it takes (the label shows live progress).
+# Set PATENTGEN_LLM_BUDGET_S=<seconds> in .env to cap the LLM time of one run; the rest then goes deterministic.
+UI_LLM_BUDGET_S = None
 
 
 def _run(folder: Path, opts: dict) -> RunResult:
