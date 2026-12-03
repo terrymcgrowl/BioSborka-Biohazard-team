@@ -100,3 +100,22 @@ def test_set01_with_slow_llm_finishes(tmp_path):
     assert res.report["llm_budget_exhausted"] is True
     assert any(i.code == "LLM_BUDGET_EXHAUSTED" for i in res.issues)
     assert res.outputs["docx"].exists()
+
+
+def test_providers_filter(monkeypatch, tmp_path):
+    for k in llm.LLM_ENV_KEYS:
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "a")
+    monkeypatch.setenv("OPENAI_API_KEY", "o")
+    monkeypatch.setenv("YANDEX_API_KEY", "y")
+    monkeypatch.setenv("YANDEX_FOLDER_ID", "f")
+    assert [h.name for h in llm._hops_from_env()] == ["claude", "openai", "yandex"]
+    monkeypatch.setenv("PATENTGEN_LLM_PROVIDERS", "yandex")
+    c = llm.client_from_env(tmp_path)
+    assert c.model == "gpt://f/yandexgpt/latest"  # a single hop: no fallback to the paid ones
+    monkeypatch.setenv("PATENTGEN_LLM_PROVIDERS", "yandex,claude")
+    assert [h.name for h in llm._hops_from_env()] == ["yandex", "claude"]
+    monkeypatch.delenv("YANDEX_API_KEY")
+    monkeypatch.setenv("PATENTGEN_LLM_PROVIDERS", "yandex")
+    with pytest.raises(llm.LLMError, match="no key"):
+        llm._hops_from_env()

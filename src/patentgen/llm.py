@@ -42,7 +42,7 @@ LLM_ENV_KEYS = (
     "OPENAI_API_KEY", "OPENAI_BASE_URL", "OPENAI_MODEL",
     "YANDEX_API_KEY", "YANDEX_IAM_TOKEN", "YANDEX_FOLDER_ID",
     "YANDEX_BASE_URL", "YANDEX_MODEL",
-    "PATENTGEN_LLM_TIMEOUT_S", "PATENTGEN_LLM_BUDGET_S", "PATENTGEN_LLM_MAX_TOKENS",
+    "PATENTGEN_LLM_TIMEOUT_S", "PATENTGEN_LLM_BUDGET_S", "PATENTGEN_LLM_MAX_TOKENS", "PATENTGEN_LLM_PROVIDERS",
 )
 
 
@@ -395,6 +395,17 @@ def _hops_from_env() -> list[_Hop]:
                 HttpProvider(os.environ.get("YANDEX_BASE_URL") or DEFAULT_YANDEX_BASE, yk, extra_headers=headers),
                 model,
             ))
+    want = [w.strip().lower() for w in (os.environ.get("PATENTGEN_LLM_PROVIDERS") or "").split(",") if w.strip()]
+    if want:  # e.g. PATENTGEN_LLM_PROVIDERS=yandex: only these hops, in this order (keys of the others are ignored)
+        unknown = [w for w in want if w not in ("claude", "openai", "yandex")]
+        if unknown:
+            raise LLMError(f"PATENTGEN_LLM_PROVIDERS: unknown provider(s) {unknown}; use claude, openai, yandex")
+        by_name = {h.name: h for h in hops}
+        missing = [w for w in want if w not in by_name]
+        if missing:
+            raise LLMError(f"PATENTGEN_LLM_PROVIDERS asks for {missing} but no key is set for it "
+                           "(Yandex also needs YANDEX_FOLDER_ID)")
+        hops = [by_name[w] for w in dict.fromkeys(want)]
     if not hops:
         raise LLMError(
             "Missing LLM configuration: set ANTHROPIC_API_KEY (then OPENAI_API_KEY, then YANDEX_API_KEY "
