@@ -1,6 +1,6 @@
 """K7: benchmark of the patentgen pipeline on the prepared patent packages vs a naive one-prompt LLM baseline.
 
-    python tools/benchmark.py [--llm] [--out benchmark]          # writes <out>/results.md, results.json, results.png
+    python tools/benchmark.py [--llm] [--llm-pipeline] [--full] [--out benchmark]   # <out>/results.md, .json, .png
 
 Datasets: every package data/set<NN>_*/{clean,messy} is picked up automatically. Gold is either a hand-checked
 gold/ folder (set01, from the patent text) or activity_reference.csv (the real published structures and values,
@@ -79,7 +79,7 @@ def load_gold(setname: str, mode: str) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- pipeline
-def run_pipeline(setname: str, mode: str, accept: bool = False) -> dict:
+def run_pipeline(setname: str, mode: str, accept: bool = False, llm=None) -> dict:
     from rdkit import Chem, RDLogger
     from patentgen import validate
     from patentgen.bio.binning import bin_results, parse_bins_spec
@@ -89,7 +89,7 @@ def run_pipeline(setname: str, mode: str, accept: bool = False) -> dict:
     from patentgen.render import sections as sec
 
     gold = load_gold(setname, mode)
-    res = ingest_folder(DIRS[setname] / mode / "inputs")
+    res = ingest_folder(DIRS[setname] / mode / "inputs", llm=llm)
     reg = build_from_ingest(res)
     if accept:  # same as --accept-suggestions: one click accepting every unique 'number' suggestion
         accept_candidates(reg)
@@ -168,7 +168,7 @@ def _holdout(comps) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- full run
-def run_full(setname: str, mode: str, out_root: Path) -> dict:
+def run_full(setname: str, mode: str, out_root: Path, llm=None) -> dict:
     """One full `patentgen run --scope` on the package: what the user actually gets, and how long it takes.
 
     Reported: wall-clock seconds, claim count, K5 examiner objections by severity, K4 SAR tiers,
@@ -192,7 +192,7 @@ def run_full(setname: str, mode: str, out_root: Path) -> dict:
     out = out_root / f"{setname}_{mode}"
     t0 = time.monotonic()
     try:
-        res = pipeline.run(DIRS[setname] / mode / "inputs", out, bins=bins, scope=True, log=lambda *_: None)
+        res = pipeline.run(DIRS[setname] / mode / "inputs", out, bins=bins, scope=True, llm=llm, log=lambda *_: None)
     except Exception as e:  # noqa: BLE001 - a failed run is a result too
         return {"full_error": f"{type(e).__name__}: {e}", "seconds": round(time.monotonic() - t0, 1)}
     rep = res.report
@@ -205,6 +205,12 @@ def run_full(setname: str, mode: str, out_root: Path) -> dict:
          "objections_low": counts.get("low", 0),
          "sar_tiers": len((rep.get("sar") or {}).get("tiers") or []),
          "docx_kb": round(docx.stat().st_size / 1024) if docx.exists() else "n/a"}
+    if llm is not None:  # what the LLM added: verified IUPAC names (K6b), its calls and time, budget hit
+        comps = [c for c in res.draft.compounds if c.smiles]
+        m["names_verified"] = sum(bool(c.names) for c in comps) / len(comps) if comps else "n/a"
+        m["llm_requests"] = rep.get("llm_requests", "n/a")
+        m["llm_seconds"] = rep.get("llm_seconds", "n/a")
+        m["llm_budget_hit"] = rep.get("llm_budget_exhausted", "n/a")
     knee = (rep.get("scope") or {}).get("knee")
     if knee:
         m["scope_knee"] = knee
@@ -391,6 +397,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--llm", action="store_true", help="also run the naive baseline with the configured LLM")
     ap.add_argument("--full", action="store_true",
                     help="also run one full 'patentgen run --scope' per package (timing, claims, objections, DOCX)")
+    ap.add_argument("--llm-pipeline", action="store_true",
+                    help="run patentgen itself with the configured LLM (text parsing, names) instead of deterministic")
     ap.add_argument("--sets", default="", help="comma-separated set numbers to limit the run, e.g. set01,set03")
     a = ap.parse_args(argv)
     warnings.filterwarnings("ignore")
@@ -400,16 +408,22 @@ def main(argv: list[str] | None = None) -> int:
     if a.sets:
         want = {s.strip() for s in a.sets.split(",") if s.strip()}
         datasets = [(s, m) for s, m in DATASETS if s in want]
+    pipe_llm = None
+    if a.llm_pipeline:
+        from patentgen.llm import client_from_env
+        cache = os.environ.get("PATENTGEN_CACHE", ".cache")
     rows = {}
     for s, m in datasets:
         print(f"[{s}/{m}]", flush=True)
-        rows[f"{s}/{m}"] = run_pipeline(s, m)
+        if a.llm_pipeline:  # a fresh client per package: its own time budget and request count
+            pipe_llm = client_from_env(cache_dir=cache, budget_s=None)
+        rows[f"{s}/{m}"] = run_pipeline(s, m, llm=pipe_llm)
         if a.full:
-            rows[f"{s}/{m}"].update(run_full(s, m, out / "runs"))
+            rows[f"{s}/{m}"].update(run_full(s, m, out / "runs", llm=pipe_llm))
     for s, m in datasets:
         if m == "messy":
             print(f"[{s}/{m}+accept]", flush=True)
-            rows[f"{s}/{m}+accept"] = run_pipeline(s, m, accept=True)
+            rows[f"{s}/{m}+accept"] = run_pipeline(s, m, accept=True, llm=pipe_llm)
     base = {}
     if a.llm:
         from patentgen.llm import client_from_env

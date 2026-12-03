@@ -183,6 +183,12 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
     else:
         issues += _validate(draft, reg, None, log)
 
+    if llm is not None and getattr(llm, "budget_exhausted", False):
+        issues.append(ValidationIssue(
+            severity="warning", code="LLM_BUDGET_EXHAUSTED",
+            message=f"LLM time budget ({llm.budget_s:g} s) ran out after {llm.requests} requests; the remaining "
+                    "text blocks and names were processed without the LLM (deterministic path). "
+                    "Run again: answers already received are cached, or raise PATENTGEN_LLM_BUDGET_S."))
     draft.issues = issues
     from patentgen.render.docx_export import export_docx
     res.outputs["docx"] = export_docx(draft, reg, out / docx_name, include_review_notes=True, title=title,
@@ -192,6 +198,10 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
     report["issues"] = [i.model_dump() for i in issues]
     if llm is not None and getattr(llm, "usage", None):
         report["llm_usage"] = dict(llm.usage)  # which provider answered how many calls; "cache" = disk hits
+    if llm is not None and hasattr(llm, "requests"):
+        report["llm_requests"] = llm.requests
+        report["llm_seconds"] = round(llm.elapsed(), 1)
+        report["llm_budget_exhausted"] = bool(llm.budget_exhausted)
     res.outputs["report"] = out / "report.json"
     res.outputs["report"].write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), "utf-8")
     log(summary_text(res))
