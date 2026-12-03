@@ -148,7 +148,7 @@ def test_client_from_env_chain_order_and_partial(monkeypatch, tmp_path):
     assert isinstance(c.provider, llm.FallbackProvider)
     assert [h.name for h in c.provider.hops] == ["claude", "openai", "yandex"]
     assert c.model == (f"claude:{llm.DEFAULT_CLAUDE_MODEL}>openai:{llm.DEFAULT_OPENAI_MODEL}"
-                       f">yandex:{llm.DEFAULT_YANDEX_MODEL}")
+                       f">yandex:gpt://folder/{llm.DEFAULT_YANDEX_MODEL}")
     assert llm.env_configured() is True
 
     _clear_llm_env(monkeypatch)
@@ -167,3 +167,114 @@ def test_legacy_llm_triple_overrides_chain(monkeypatch, tmp_path):
     c = llm.client_from_env(tmp_path)
     assert isinstance(c.provider, llm.HttpProvider)
     assert c.model == "qwen3:14b"
+
+
+def test_yandex_model_uri_expanded_from_folder(monkeypatch, tmp_path):
+    _clear_llm_env(monkeypatch)
+    monkeypatch.setenv("YANDEX_API_KEY", "yk")
+    monkeypatch.setenv("YANDEX_FOLDER_ID", "b1gx")
+    c = llm.client_from_env(tmp_path)
+    assert c.model == "gpt://b1gx/yandexgpt/latest"
+    monkeypatch.setenv("YANDEX_MODEL", "yandexgpt-5.1")
+    assert llm.client_from_env(tmp_path).model == "gpt://b1gx/yandexgpt-5.1"
+    monkeypatch.setenv("YANDEX_MODEL", "gpt://other/aliceai-llm/latest")  # full URI is left alone
+    assert llm.client_from_env(tmp_path).model == "gpt://other/aliceai-llm/latest"
+
+
+def test_yandex_without_folder_is_skipped(monkeypatch, tmp_path):
+    _clear_llm_env(monkeypatch)
+    monkeypatch.setenv("YANDEX_API_KEY", "yk")
+    assert llm.env_configured() is False
+    monkeypatch.setenv("OPENAI_API_KEY", "ok")
+    c = llm.client_from_env(tmp_path)
+    assert c.model == llm.DEFAULT_OPENAI_MODEL
+
+
+class _Clock:
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+
+def _hop(name, provider):
+    return llm._Hop(name, provider, name + "-m")
+
+
+def test_auth_error_parks_hop_forever(tmp_path):
+    bad = FakeProvider(lambda _m: (_ for _ in ()).throw(llm.LLMError("LLM HTTP error 401", status=401)))
+    ok = FakeProvider(lambda _m: "hi")
+    clock = _Clock()
+    fb = llm.FallbackProvider([_hop("claude", bad), _hop("openai", ok)], clock=clock)
+    c = LLMClient(fb, "chain", tmp_path)
+    assert c.complete_text("a") == "hi"
+    clock.t += 10_000
+    assert c.complete_text("b") == "hi"
+    assert len(bad.calls) == 1  # never asked again
+    assert c.usage == {"openai": 2}
+
+
+def test_timeout_parks_hop_for_cooldown_then_retries(tmp_path):
+    flaky = FakeProvider(lambda _m: (_ for _ in ()).throw(llm.LLMError("LLM request failed: TimeoutError")))
+    ok = FakeProvider(lambda _m: "hi")
+    clock = _Clock()
+    fb = llm.FallbackProvider([_hop("claude", flaky), _hop("openai", ok)], clock=clock)
+    c = LLMClient(fb, "chain", tmp_path)
+    c.complete_text("a")
+    c.complete_text("b")
+    assert len(flaky.calls) == 1  # parked, no second timeout
+    clock.t += llm.COOLDOWN_S + 1
+    c.complete_text("c")
+    assert len(flaky.calls) == 2  # cooldown over
+
+
+def test_all_parked_temporarily_still_tries(tmp_path):
+    seq = iter([llm.LLMError("blip"), "ok"])
+
+    def fn(_m):
+        v = next(seq)
+        if isinstance(v, Exception):
+            raise v
+        return v
+
+    fb = llm.FallbackProvider([_hop("claude", FakeProvider(fn))], clock=_Clock())
+    c = LLMClient(fb, "chain", tmp_path)
+    with pytest.raises(LLMError):
+        c.complete_text("a")
+    assert c.complete_text("b") == "ok"  # the only hop is parked but is tried anyway
+
+
+def test_invalid_json_escalates_to_next_hop(tmp_path):
+    bad = FakeProvider(lambda _m: "never json")
+    good = FakeProvider(['{"n": 7}'])
+    fb = llm.FallbackProvider([_hop("claude", bad), _hop("openai", good)])
+    c = LLMClient(fb, "chain", tmp_path)
+    assert c.complete_json("q", SCHEMA) == {"n": 7}
+    assert len(bad.calls) == llm.MAX_RETRIES + 1
+    assert [m["role"] for m in good.calls[0]] == ["user"]  # clean conversation, no foreign error feedback
+    assert c.usage == {"openai": 1}
+
+
+def test_invalid_everywhere_raises_after_all_hops(tmp_path):
+    fb = llm.FallbackProvider([_hop("claude", FakeProvider(lambda _m: "x")),
+                               _hop("openai", FakeProvider(lambda _m: "y"))])
+    with pytest.raises(LLMError, match="No valid JSON"):
+        LLMClient(fb, "chain", tmp_path).complete_json("q", SCHEMA)
+
+
+def test_usage_counts_cache_hits(tmp_path):
+    c, _ = client(tmp_path, ['{"n": 1}'])
+    c.complete_json("q", SCHEMA)
+    c.complete_json("q", SCHEMA)
+    assert c.usage == {"single": 1, "cache": 1}
+
+
+def test_http_error_carries_status(monkeypatch):
+    def boom(req, timeout=None):
+        raise llm.urllib.error.HTTPError(req.full_url, 401, "no", {}, None)
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", boom)
+    with pytest.raises(LLMError) as e:
+        llm.HttpProvider("https://x/v1", "SECRET").chat([{"role": "user", "content": "q"}], "m", 0)
+    assert e.value.status == 401 and "SECRET" not in str(e.value)

@@ -190,6 +190,8 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
     from patentgen.render.provenance import add_traceability
     add_traceability(res.outputs["docx"], draft, reg)  # K6a
     report["issues"] = [i.model_dump() for i in issues]
+    if llm is not None and getattr(llm, "usage", None):
+        report["llm_usage"] = dict(llm.usage)  # which provider answered how many calls; "cache" = disk hits
     res.outputs["report"] = out / "report.json"
     res.outputs["report"].write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), "utf-8")
     log(summary_text(res))
