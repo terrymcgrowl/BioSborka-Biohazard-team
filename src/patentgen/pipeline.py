@@ -99,8 +99,16 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
     def render(text: str) -> str:
         return render_placeholders(text, reg.numbering, code_to_number=reg.code_to_number()).text
 
+    protocols = list(ing.protocols)
+    if llm is not None:  # lab notes in another language -> patent English, number-checked (render.translate)
+        from patentgen.render.translate import translate_inputs
+        syntheses, protocols, tr_issues, tr_stats = translate_inputs(syntheses, protocols, llm)
+        issues += tr_issues
+        report["translation"] = tr_stats
+        log(f"[translate] paragraphs translated={tr_stats['translated']} kept_original={tr_stats['kept']}")
+
     draft = PatentDraft(title=title or "", compounds=list(reg.compounds), syntheses=list(syntheses),
-                        protocols=list(ing.protocols), results=list(results), links=list(reg.links),
+                        protocols=list(protocols), results=list(results), links=list(reg.links),
                         activity_bins=list(bins))
     res = RunResult(draft=draft, registry=reg, variant=markush, report=report, unmatched=len(reg.review_queue))
 
@@ -155,9 +163,10 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
         from patentgen.render import sections as sec
         activity, act_issues = sec.activity_from_binning(br, results) if br is not None else ({}, [])
         issues += act_issues
-        assays = [sec.AssayInfo(id=a, label=a) for a in dict.fromkeys(b.assay_id for b in bins)]
+        from patentgen.render.docx_export import assay_target
+        assays = [sec.AssayInfo(id=a, label=assay_target(a)) for a in dict.fromkeys(b.assay_id for b in bins)]
         ctx = sec.SectionContext(spec=spec, compounds=list(draft.compounds), syntheses=list(syntheses),
-                                 protocols=list(ing.protocols), assays=assays, bins=list(bins), activity=activity,
+                                 protocols=list(protocols), assays=assays, bins=list(bins), activity=activity,
                                  use=sec.UseSpec(target=target, disease=disease),
                                  narrowings=sar_out.ladder.to_narrowings() if sar_out else [])
         bundle = sec.build_sections(ctx, polish=polish and llm is not None, client=llm)
@@ -195,6 +204,10 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
                                       appendices=[a for a in appendices if a])
     from patentgen.render.provenance import add_traceability
     add_traceability(res.outputs["docx"], draft, reg)  # K6a
+    # clean copy for filing: PCT title page, description, examples, claims, abstract (no review material)
+    filing_title = title or (f"Compounds as {target} inhibitors and uses thereof" if target
+                             else "Compounds and uses thereof")
+    res.outputs["application"] = export_docx(draft, reg, out / "application.docx", filing=True, title=filing_title)
     report["issues"] = [i.model_dump() for i in issues]
     if llm is not None and getattr(llm, "usage", None):
         report["llm_usage"] = dict(llm.usage)  # which provider answered how many calls; "cache" = disk hits

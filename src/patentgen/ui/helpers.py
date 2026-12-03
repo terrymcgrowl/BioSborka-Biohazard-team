@@ -31,7 +31,8 @@ STAGES = {
 UPLOAD_DIRS = {"structures": "", "activity": "", "synthesis": "synthesis", "protocols": "bio_protocols"}
 
 OUTPUT_TITLES = {
-    "docx": "Черновик заявки (DOCX)",
+    "application": "Заявка, чистовой текст (DOCX)",
+    "docx": "Рабочая версия заявки с замечаниями (DOCX)",
     "claims": "Формула изобретения (TXT)",
     "examiner_objections": "Возражения эксперта (MD)",
     "sar_table": "Таблица SAR (CSV)",

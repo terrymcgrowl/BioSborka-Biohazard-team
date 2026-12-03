@@ -106,8 +106,12 @@ def col_letter(j: int) -> str:
     return s
 
 
+_SUBSUP_DIGITS = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789")
+
+
 def slug(s: str) -> str:
-    return re.sub(r"[^\w]+", "_", s.lower(), flags=re.U).strip("_") or "assay"
+    # 'IC₅₀' and 'IC50' are the same assay (organizers' table uses subscript digits, their SDF plain ones)
+    return re.sub(r"[^\w]+", "_", s.translate(_SUBSUP_DIGITS).lower(), flags=re.U).strip("_") or "assay"
 
 
 # ------------------------------------------------------------------ structure detection

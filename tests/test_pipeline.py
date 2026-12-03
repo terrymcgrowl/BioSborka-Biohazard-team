@@ -32,8 +32,15 @@ def test_run_set01_end_to_end_with_fake_llm(tmp_path: Path) -> None:
     assert res.draft.claims and res.draft.claims[0].text.startswith("A compound of Formula (I)")
     assert not [i for i in res.issues if i.severity == "error"]
     h = _headings(res.outputs["docx"])
-    assert h[:5] == ["Table of Contents", "Summary", "Detailed Description", "Examples", "Claims"]
+    assert h[:6] == ["Table of Contents", "Technical Field", "Summary", "Detailed Description", "Examples", "Claims"]
     assert "Examiner Objections (drafting aid)" in h and "Traceability appendix" in h
+    # clean copy for filing: no review material, placeholders drawn, abstract at the end
+    app = docx.Document(str(res.outputs["application"]))
+    ha = [p.text for p in app.paragraphs if p.style.name == "Heading 1"]
+    assert ha == ["Technical Field", "Summary", "Detailed Description", "Examples", "What is claimed is:", "Abstract"]
+    text = "\n".join(p.text for p in app.paragraphs)
+    assert "{{" not in text and "## " not in text and "Review notes" not in text
+    assert app.inline_shapes  # formula and structures are pictures
     for k in ("claims", "sar_table", "activity", "report", "examiner_objections"):
         assert res.outputs[k].exists(), k
 
