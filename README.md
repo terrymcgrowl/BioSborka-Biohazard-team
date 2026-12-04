@@ -124,7 +124,6 @@ Objections, Traceability), `claims.txt`, `sar_table.csv`, `activity.csv`, `marku
 Scope metrics are internal heuristics for drafting decisions, not a legal assessment.
 `report.json` also holds `input_sha256` (fingerprint of every input file). `MH_MISMATCH` names the compound(s) whose
 calculated [M+H]+ fits the found mass (likely swapped labels). Robustness checks: `tests/test_robustness.py`.
-Ideas taken from other teams' open solutions: [docs/IDEAS_FROM_OTHER_TEAMS.md](docs/IDEAS_FROM_OTHER_TEAMS.md).
 
 All LLM prompts, verbatim: [docs/PROMPTS.md](docs/PROMPTS.md) (`python tools/dump_prompts.py` regenerates it).
 With `--llm`, non-English lab notes are translated into patent English paragraph by paragraph
