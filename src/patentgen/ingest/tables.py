@@ -109,6 +109,23 @@ def col_letter(j: int) -> str:
 _SUBSUP_DIGITS = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789")
 
 
+_MEASURE_ONLY = re.compile(r"^(?:ic|ec|gi|cc)\d+|^k[id]$|^pic\d+$", re.I)
+_NOT_A_TARGET = re.compile(r"результат|результаты|данные|results|data|sheet\d*|лист\d*|таблица|table|выгрузка|"
+                           r"значени|values?", re.I)
+
+
+def _qualify(base: str, stem: str, sheet: str) -> str:
+    """'IC50' in MDA-MB-436.xlsx -> 'MDA-MB-436 IC50'. A column header that names only the measure says nothing
+    about the target, so two files would collapse into one assay. The sheet or file name supplies the target."""
+    if not _MEASURE_ONLY.match(base.strip()):
+        return base
+    for cand in (sheet or "", stem or ""):
+        cand = re.sub(r"[_\s]*(?:результат\w*|results?|data|данные)$", "", cand.strip(), flags=re.I).strip(" _-")
+        if cand and not _NOT_A_TARGET.fullmatch(cand) and not _MEASURE_ONLY.match(cand):
+            return f"{cand} {base}"
+    return base
+
+
 def slug(s: str) -> str:
     # 'IC₅₀' and 'IC50' are the same assay (organizers' table uses subscript digits, their SDF plain ones)
     return re.sub(r"[^\w]+", "_", s.translate(_SUBSUP_DIGITS).lower(), flags=re.U).strip("_") or "assay"
@@ -296,7 +313,7 @@ def read_table_file(path: str | Path, *, root: Optional[str | Path] = None, llm:
         # unique assay ids
         ids: dict[int, str] = {}
         for j in assay_cols:
-            aid = slug(spec[j][0])
+            aid = slug(_qualify(spec[j][0], path.stem, sheet))
             if aid in ids.values():
                 aid = f"{aid}_{col_letter(j).lower()}"
                 issues.append(ValidationIssue(severity="warning", code="duplicate_assay_name",

@@ -27,6 +27,7 @@ def export_docx(
     title: str | None = None,
     appendices: Sequence[Callable[[Any], None]] = (),
     filing: bool = False,
+    categories_only: Sequence[str] = (),
 ) -> Path:
     """Build and save an editable patent draft DOCX.
 
@@ -34,6 +35,8 @@ def export_docx(
     ``numbering`` and ``code_to_number()``; placeholders are rendered only here.
     ``appendices``: callables ``f(doc)`` that append their own section at the end (e.g.
     ``lambda d: redteam.add_docx_section(d, report)``), called in order after Review notes.
+    ``categories_only``: assay ids whose measured values are replaced by their activity category in the table
+    (the applicant may want the ranges in the application and the numbers only in the internal copy).
     ``filing=True`` writes the clean application text (the copy that goes to the patent office): PCT title
     page, the sections, claims and abstract only; no Review notes and no appendices.
 
@@ -99,7 +102,7 @@ def export_docx(
                 _add_structures(doc, draft, registry)
             if "## Example" not in examples_text:  # procedures are not already part of the Examples
                 _add_syntheses(doc, draft, registry)
-            _add_activity_tables(doc, draft, registry)
+            _add_activity_tables(doc, draft, registry, categories_only)
         if key == "CLAIMS":
             _add_claims(doc, draft, registry)
 
@@ -341,18 +344,20 @@ def _add_markush(doc: Document, draft: PatentDraft, registry: Any = None) -> Non
     spec = draft.markush
     if not spec:
         return
-    doc.add_heading("Markush formula", level=2)
-    if spec.core_smarts and "{{formula:" not in draft.sections.get("DETAILED DESCRIPTION", ""):
-        _draw_molecule(doc, spec.core_smarts, "Markush core (R-group positions)", markush=True)
-    if spec.variables:
+    dd = draft.sections.get("DETAILED DESCRIPTION", "")
+    if "{{formula:" not in dd:
+        doc.add_heading("Markush formula", level=2)
+        if spec.core_smarts:
+            _draw_molecule(doc, spec.core_smarts, "Markush core (R-group positions)", markush=True)
+    # in the filing copy the 'wherein:' block of the description already defines the variables
+    if spec.variables and "wherein:" not in dd:
         doc.add_heading("Substituent definitions", level=2)
-        for var in spec.variables:
-            classes = ", ".join(var.classes) if var.classes else "not specified"
+        last = len(spec.variables) - 1
+        for i, var in enumerate(spec.variables):
             p = doc.add_paragraph()
-            p.add_run(f"{var.name}: ").bold = True
-            p.add_run(classes)
-            if var.description and var.description.strip(". ").lower() != classes.strip(". ").lower():
-                p.add_run(f". {var.description}")
+            p.paragraph_format.left_indent = Inches(0.25)
+            p.paragraph_format.first_line_indent = Inches(-0.25)
+            _add_formatted_runs(p, _definition_sentence(var) + ("." if i == last else ";"))
 
 
 def _add_structures(doc: Document, draft: PatentDraft, registry: Any) -> None:
@@ -415,12 +420,14 @@ def _add_syntheses(doc: Document, draft: PatentDraft, registry: Any) -> None:
             doc.add_paragraph("Analytical data: " + "; ".join(f"{k}: {v}" for k, v in record.analytics.items()))
 
 
-def _add_activity_tables(doc: Document, draft: PatentDraft, registry: Any) -> None:
+def _add_activity_tables(doc: Document, draft: PatentDraft, registry: Any,
+                         categories_only: Sequence[str] = ()) -> None:
     """One table of the measured values: a row per compound, a column per assay. The same assay read from two
     files under slightly different ids ('mda_mb_436_ic50' / 'MDA-MB-436_IC50') is one column."""
     if not draft.results:
         return
     norm = lambda a: re.sub(r"[^a-z0-9]", "", a.lower())  # noqa: E731
+    hidden = {norm(a) for a in categories_only}
     titles: dict[str, str] = {}
     values: dict[tuple[str, str], str] = {}
     for r in draft.results:
@@ -431,10 +438,13 @@ def _add_activity_tables(doc: Document, draft: PatentDraft, registry: Any) -> No
         val = ("ND" if r.value is None else
                f"{r.value:g}-{r.value_max:g}" if r.relation == "range" else f"{rel}{r.value:g}")
         unit = f" {r.unit}" if r.unit else ""
-        values.setdefault((cid, key), f"{val}{unit}")
+        cell = f"{val}{unit}" if key not in hidden else (r.category or _category(r, draft) or "—")
+        values.setdefault((cid, key), cell)
     cids = sorted({c for c, _ in values}, key=lambda c: (registry.numbering.get(c, 10**6), str(c)))
-    doc.add_heading("Measured activity values", level=2)
-    doc.add_paragraph("Table 2. Measured activity values of the exemplified compounds.")
+    all_hidden = all(k in hidden for k in titles)
+    doc.add_heading("Activity of the exemplified compounds" if all_hidden else "Measured activity values", level=2)
+    doc.add_paragraph("Table 2. Activity of the exemplified compounds." if all_hidden
+                      else "Table 2. Measured activity values of the exemplified compounds.")
     keys = list(titles)
     table = doc.add_table(rows=1, cols=1 + len(keys))
     table.style = "Table Grid"
@@ -457,12 +467,17 @@ def assay_target(assay_id: str) -> str:
     return head if head and re.fullmatch(r"(?:IC|EC|GI|CC)\d+|KI|KD", tail) else title
 
 
+# targets whose accepted spelling is not simply upper case
+_TARGET_SPELLING = {"HERG": "hERG", "USP1 UAF1": "USP1/UAF1", "USP1-UAF1": "USP1/UAF1"}
+
+
 def _assay_title(assay_id: str) -> str:
-    """'usp1_ic50' -> 'USP1 IC50'; 'mda_mb_436_ic50' -> 'MDA-MB-436 IC50'."""
+    """'usp1_ic50' -> 'USP1 IC50'; 'mda_mb_436_ic50' -> 'MDA-MB-436 IC50'; 'herg_ic50' -> 'hERG IC50'."""
     parts = assay_id.split("_")
     measure = parts[-1].upper() if parts and re.fullmatch(r"(?:ic|ec|gi|cc)\d+|ki|kd", parts[-1], re.I) else None
     target_parts = parts[:-1] if measure else parts
     target = "-".join(target_parts).upper() if any(p.isdigit() for p in target_parts) else " ".join(target_parts).upper()
+    target = _TARGET_SPELLING.get(target, target)
     return f"{target} {measure}" if measure else target
 
 
@@ -502,3 +517,37 @@ def _core_mol(smarts: str):
 def filing_legend_done(draft: PatentDraft) -> bool:
     """The Examples text already carries the activity categories legend (no second legend under the values)."""
     return "Activity categories" in draft.sections.get("EXAMPLES", "")
+
+
+def _category(result: Any, draft: PatentDraft) -> str | None:
+    """Activity category of one value from the run's bins (lower bound inclusive, upper exclusive)."""
+    from patentgen.bio.units import to_nM
+
+    v = to_nM(result.value, result.unit)
+    if v is None:
+        return None
+    for b in draft.activity_bins:
+        if b.assay_id != result.assay_id:
+            continue
+        lo, hi = to_nM(b.min, b.unit), to_nM(b.max, b.unit)
+        if (lo is None or v >= lo) and (hi is None or v < hi):
+            return b.label
+    return None
+
+
+def _definition_sentence(var: Any) -> str:
+    """Substituent definition in the style of a granted patent: 'each R1 is independently selected from X, Y,
+    and Z' for a variable with several classes, 'R3 is X' for a single one."""
+    classes = [_class_phrase(c) for c in (var.classes or []) if c]
+    if not classes:
+        return f"{var.name} is as defined herein"
+    if len(classes) == 1:
+        return f"{var.name} is {classes[0]}"
+    listed = ", ".join(classes[:-1]) + ", and " + classes[-1]
+    return f"each {var.name} is independently selected from {listed}"
+
+
+def _class_phrase(label: str) -> str:
+    """'C11-13 aryl, optionally substituted' -> 'optionally substituted C11-13 aryl' (patent word order)."""
+    head, sep, tail = label.rpartition(", ")
+    return f"{tail} {head}" if sep and tail.strip().lower() == "optionally substituted" else label

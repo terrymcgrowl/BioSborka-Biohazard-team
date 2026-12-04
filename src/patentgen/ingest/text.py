@@ -192,15 +192,34 @@ def read_text_file(path: str | Path, *, kind: Optional[str] = None, root: Option
                                                     "put the file into synthesis/ or bio_protocols/",
                                             refs=[rel])]
     if kind == "synthesis":
-        return _synthesis(pars, fmt, rel, llm, header_re or DEFAULT_HEADER_RE, issues), [], issues
+        return _synthesis(pars, fmt, rel, llm, header_re or DEFAULT_HEADER_RE, issues, path.stem), [], issues
     return [], _protocols(pars, fmt, rel, path, llm, issues), issues
 
 
-def _synthesis(pars, fmt, rel, llm, header_re, issues) -> list[SynthesisRecord]:
+_STAGE_RE = re.compile(r"^(?:stage|step|стадия|этап)\b", re.I)
+
+
+def _file_is_one_compound(stem: str, blocks: list[_Block], header_re) -> bool:
+    """True for 'ISM0247.docx': the file name is the compound code and its headings are synthesis stages.
+    The whole file is then ONE compound (one Example with several steps), not one compound per stage."""
+    if not stem or header_re.fullmatch(stem.strip()) is None:
+        return False
+    return any(b.heading and _STAGE_RE.match(b.heading.strip()) for b in blocks)
+
+
+def _synthesis(pars, fmt, rel, llm, header_re, issues, stem: str = "") -> list[SynthesisRecord]:
     def is_heading(p: _Par) -> bool:
         return p.heading or ("\n" not in p.text and len(p.text) <= 40 and header_re.fullmatch(p.text.strip()) is not None)
 
     blocks, pre = split_blocks(pars, is_heading)
+    if _file_is_one_compound(stem, blocks, header_re):
+        # the first line is the file's own code (it becomes the reference); internal codes stay out of the text
+        text = "\n\n".join(p.text for p in pars if p.text.strip() and p.text.strip() != stem.strip())
+        if not text.strip():
+            return []
+        first, last = pars[0].first, pars[-1].last
+        blocks = [_Block(stem, [_Par(text=text, heading=False, first=first, last=last)])]
+        pre = []
     if pre:
         issues.append(ValidationIssue(severity="info", code="text_before_first_heading",
                                       message=f"{rel}: {len(pre)} paragraph(s) before the first compound heading "

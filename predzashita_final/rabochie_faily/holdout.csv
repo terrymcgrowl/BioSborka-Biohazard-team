@@ -1,0 +1,4 @@
+variant,mean_coverage,min_coverage,n_folds,n_held_out
+narrow,0.28125,0.0,32,32
+medium,0.875,0.0,32,32
+broad,0.9375,0.0,32,32

@@ -1,0 +1,20 @@
+1. A compound of Formula (I), or a pharmaceutically acceptable salt thereof,
+{{formula:I}}
+wherein:
+each R1 is independently selected from optionally substituted C11-13 aryl, optionally substituted C13 cycloalkyl, and optionally substituted C9-12 heteroaryl;
+each R2 is independently selected from hydrogen, C1-4 alkyl, and C1 haloalkyl;
+R3 is optionally substituted C6-8 heteroaryl.
+
+2. The compound of claim 1, wherein R1 is optionally substituted C11-13 aryl or optionally substituted C9-12 heteroaryl; and R2 is C1-4 alkyl or C1 haloalkyl.
+
+3. The compound of claim 2, wherein R1 is optionally substituted C11-13 aryl.
+
+4. The compound of claim 3, wherein R1 is selected from {{group:*c1ccc(-c2nc(C(F)(F)F)cn2C(C)C)cc1}}, {{group:*c1ccc(-c2nc(C(F)(F)F)cn2C)c(F)c1}}, {{group:*c1ccc(-c2nc(C(F)(F)F)cn2C)cc1}}, and {{group:*c1ccc(-c2nc(C(F)(F)F)cn2C)cc1F}}; R2 is {{group:*C(F)F}} or {{group:*C}}; and R3 is selected from {{group:*c1c(OC)ncnc1C1CC1}}, {{group:*c1cccnc1C(C)C}}, and {{group:*c1cccnc1OC(F)F}}.
+
+5. The compound of claim 1, or a pharmaceutically acceptable salt thereof, selected from the group consisting of compound 1, compound 2, compound 3, compound 4, compound 5, compound 6, compound 7, compound 8, compound 9, compound 10, compound 11, compound 12, compound 13, compound 14, compound 15, compound 16, compound 17, compound 18, compound 19, compound 20, compound 21, compound 22, compound 23, compound 24, compound 25, compound 26, compound 27, compound 28, compound 29, compound 30, compound 31, and compound 32.
+
+6. A pharmaceutical composition comprising the compound of any one of claims 1 to 5, or a pharmaceutically acceptable salt thereof, and a pharmaceutically acceptable carrier or excipient.
+
+7. A method of inhibiting USP1 in a subject, comprising administering to the subject an effective amount of the compound of any one of claims 1 to 5, or a pharmaceutically acceptable salt thereof.
+
+8. A method of treating cancer in a subject in need thereof, comprising administering to the subject a therapeutically effective amount of the compound of any one of claims 1 to 5, or a pharmaceutically acceptable salt thereof.
