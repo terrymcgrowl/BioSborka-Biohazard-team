@@ -890,6 +890,20 @@ def _label_words(key: str) -> str:
     return joined.replace("LC MS", "LC-MS").replace("13C NMR", "13C NMR")
 
 
+_DECIMAL = re.compile(r"\d+\.\d+")
+
+
+def _numbers(text: str) -> list[float]:
+    """Decimal numbers of a procedure (masses are written with a decimal point after ingest)."""
+    out = []
+    for m in _DECIMAL.findall(text):
+        try:
+            out.append(float(m))
+        except ValueError:
+            continue
+    return out
+
+
 def _found_mh(analytics: Mapping[str, Any]) -> list[float]:
     raw = analytics.get("mh")
     items = raw if isinstance(raw, (list, tuple)) else [raw]
@@ -960,7 +974,10 @@ def build_example_blocks(ctx: SectionContext) -> tuple[list[ExampleBlock], list[
             entries[-1].lines.insert(1 if entries[-1].yield_pct is not None else 0, f"Molecular formula: {formula}.")
         if calc is not None:
             found = [f for r in recs for f in _found_mh(r.analytics)]
-            if found and not any(abs(f - calc) <= MH_TOLERANCE for f in found):
+            # a multi-step procedure also lists the masses of its intermediates; the label is only suspect when
+            # the mass of the final compound appears nowhere in the record
+            in_text = any(abs(v - calc) <= MH_TOLERANCE for r in recs for v in _numbers(r.text))
+            if found and not in_text and not any(abs(f - calc) <= MH_TOLERANCE for f in found):
                 # idea from another Biosborka team (burokratin): match the found mass against every structure
                 fits = sorted(o for o, m in calc_by_id.items()
                               if o != c.id and m is not None and any(abs(f - m) <= MH_TOLERANCE for f in found))
