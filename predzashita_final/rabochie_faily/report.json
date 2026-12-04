@@ -1,0 +1,1271 @@
+{
+  "input": "/home/user/case2",
+  "llm": false,
+  "files": {
+    "MDA-MB-436.xlsx": "table",
+    "PK_результаты.xlsx": "table",
+    "USP1_UAF1.xlsx": "table",
+    "bio_protocols/LCMS.docx": "protocol",
+    "bio_protocols/PK_методика.docx": "protocol",
+    "bio_protocols/hERG_методика.docx": "protocol",
+    "bio_protocols/Руководитель проекта.docx": "protocol",
+    "hERG_результаты.xlsx": "table",
+    "structures.sdf": "sdf",
+    "synthesis/ISM0247.docx": "synthesis",
+    "synthesis/ISM0260.docx": "synthesis",
+    "synthesis/ISM0271.docx": "synthesis",
+    "synthesis/ISM0286.docx": "synthesis",
+    "synthesis/ISM0303.docx": "synthesis",
+    "synthesis/ISM0311.docx": "synthesis",
+    "synthesis/ISM0326.docx": "synthesis",
+    "synthesis/ISM0332.docx": "synthesis",
+    "synthesis/ISM0338.docx": "synthesis",
+    "synthesis/ISM0342.docx": "synthesis",
+    "synthesis/ISM0358.docx": "synthesis",
+    "synthesis/ISM0368.docx": "synthesis",
+    "synthesis/ISM0372.docx": "synthesis",
+    "synthesis/ISM0375.docx": "synthesis",
+    "synthesis/ISM0382.docx": "synthesis",
+    "synthesis/ISM0384.docx": "synthesis",
+    "synthesis/ISM0391.docx": "synthesis",
+    "synthesis/ISM0400.docx": "synthesis",
+    "synthesis/ISM0404.docx": "synthesis",
+    "synthesis/ISM0410.docx": "synthesis",
+    "synthesis/ISM0415.docx": "synthesis",
+    "synthesis/ISM0422.docx": "synthesis",
+    "synthesis/ISM0426.docx": "synthesis",
+    "synthesis/ISM0436.docx": "synthesis",
+    "synthesis/ISM0449.docx": "synthesis",
+    "synthesis/ISM0461.docx": "synthesis",
+    "synthesis/ISM0463.docx": "synthesis",
+    "synthesis/ISM0476.docx": "synthesis",
+    "synthesis/ISM0489.docx": "synthesis",
+    "synthesis/ISM0501.docx": "synthesis",
+    "synthesis/ISM0512.docx": "synthesis",
+    "synthesis/ISM0517.docx": "synthesis"
+  },
+  "input_sha256": {
+    "MDA-MB-436.xlsx": "3eab1217951e44472784c92a66bedb7ad3615a4af250024fbdafdad3067acae9",
+    "PK_результаты.xlsx": "ec80ca67fec3aa660995820de41742caae2ba80b70c389a7e993248d65c2151a",
+    "USP1_UAF1.xlsx": "5a576f096227b593ae48ef71ca22f205028c92223f54980405cc0a49619b90af",
+    "bio_protocols/LCMS.docx": "ffc6e6db2795218acc6772c60a3530355ff3ec68e5e88b27777bbe3a5e68fa67",
+    "bio_protocols/PK_методика.docx": "ce2d3a67bb8f784b76c90ce7b4372865ea846e67b522be33168b6b8a541d5a71",
+    "bio_protocols/hERG_методика.docx": "350edd3002ad09501c83e45eba22da837c90a7dc66028f7a1c0c915528b96b1a",
+    "bio_protocols/Руководитель проекта.docx": "d382078c0e21c27365da3e79396763586b6d4ac764a68467496f8446ef69e88d",
+    "hERG_результаты.xlsx": "ff1f040ba591961350edb3a28d5944e442573bb0436544b5a1595b5c0e0a1eae",
+    "structures.sdf": "e055271276d70094ca2060cccc07e408dcac1661b4bd80d1c26d6f9b23dfaeed",
+    "synthesis/ISM0247.docx": "1f4ca0cab2629c308537f09be7f4a0f230904fee51f39730386428f5e0e35ef2",
+    "synthesis/ISM0260.docx": "544c8ff1e11ed0c8cf16c4c49523a5cc9681d4da45047a91c014e2ba15ec33d2",
+    "synthesis/ISM0271.docx": "768388a652ef003c628572062ab94c1bbbc086cfeeed23167aec454711f074be",
+    "synthesis/ISM0286.docx": "6c3a77027e6193a80fd69f7f3dc95f027960e2dac9877f68fda5f63acccdb75e",
+    "synthesis/ISM0303.docx": "b8e7befe243034549a5ae3bb4bf1dc7f5ff633187d925c23bafd83afe51b0c4f",
+    "synthesis/ISM0311.docx": "97a4a9fa12e8bedb0253cd430c30901db3235329d4f4b8b77c6c4e4778df5c1a",
+    "synthesis/ISM0326.docx": "3bf9b50bc555a3027f95c9131e52796721f4f7b2e6c99516091eaaec45455fac",
+    "synthesis/ISM0332.docx": "5867b165899be54dd65a71cd281fa65865cfdf68ce26917a2a165e1d828a86d2",
+    "synthesis/ISM0338.docx": "8455ee0a32145cb60c1c0a9950a93d91abebda64ed46007a7f812bafcfbc2a04",
+    "synthesis/ISM0342.docx": "1cc62407220b8a8f2599465856ce247f98da5a6af474e4110d4bd9776b2e92aa",
+    "synthesis/ISM0358.docx": "dc03b5e5c4c5da446c032bc1399900ee052cbf0ffedf08f5a20bbe1714cd6525",
+    "synthesis/ISM0368.docx": "481390b5e374e0087d0e749ee4c7053a41bc0d29f29093fa2d50a09c75ca7151",
+    "synthesis/ISM0372.docx": "937306e400b2ddc3f5337e4eb06166e89d2e1112509e5e4d18d16e5f401bb79a",
+    "synthesis/ISM0375.docx": "3d641d89dd67b12dc5f11c40626d6c468009e316bd41968949215bacda5252d2",
+    "synthesis/ISM0382.docx": "4ae610927bee854e091e79af75cef1d3176808da8e2f8dae247ff15534369bee",
+    "synthesis/ISM0384.docx": "bddc605c4f8be1daafa738496b532629bf88af2a49ed95587d23ba52b394839a",
+    "synthesis/ISM0391.docx": "a9cb51fbbb617fa03beab08aa6d574e278439f119b973b9c89fe818131daa18c",
+    "synthesis/ISM0400.docx": "601ff442631b4b898580170d6a8478407e515558cd622d8112e311f70c491409",
+    "synthesis/ISM0404.docx": "9ae5fdfb8415cdfca8855572692dc8ab9d536e53ff135bdac3f3bfe180fb685b",
+    "synthesis/ISM0410.docx": "8c1936163478fe08b0b264df9f349be586f0c8a4119ad39f6c9c4ba4afb68358",
+    "synthesis/ISM0415.docx": "dec57d5bb04dcfc66e7beaa61c74bc910b19ae97c9e2c9828c90604b62a37b88",
+    "synthesis/ISM0422.docx": "61ada88a865f94b34d1c47d6cd438ec81b4e88b8e74beefba275a6844809baa8",
+    "synthesis/ISM0426.docx": "dee352899c52a62776772c5cb5daf5aec94dbb29c67ea5fc6d703c61a71df35a",
+    "synthesis/ISM0436.docx": "fa4ebb95a006cbb809367cdb79b09c19cc8d9c05e90f8c786684b3271bd16b84",
+    "synthesis/ISM0449.docx": "20909ed14e10528c12b6bbcced2b6c6327b7e2350a079c2110fe0d0783b649ab",
+    "synthesis/ISM0461.docx": "312356e8932eee3b7cc979203e01c6c5d112a764d0ac2f4d4c95acb53305d0ea",
+    "synthesis/ISM0463.docx": "8d0d85047b30a1314949ce3b2e27a9bc1c80a852b67ef12a7d9ae5927d97347e",
+    "synthesis/ISM0476.docx": "bf881866f78ab6c0d9cdd4dc927cd937549be98af87ea760214e49504ae74117",
+    "synthesis/ISM0489.docx": "a4f6f37264e4b802803549931f73ec75554cb5c764840fe1142903f21f5e731a",
+    "synthesis/ISM0501.docx": "5bf807ca4b2595f8f27cba8751aeba46e70e6284eeb4bc915fb3db0fec9b178e",
+    "synthesis/ISM0512.docx": "6ffd914fb357b298ab108a36c546975fdf6298d2901ce0d11735fc22223cdaa0",
+    "synthesis/ISM0517.docx": "00e809aace3a0eb31dc573e13fa95e5625fef754fc9c135b82ca132e240f880f"
+  },
+  "registry": {
+    "compounds": [
+      {
+        "id": "sdf:structures:1",
+        "patent_number": 1,
+        "smiles": "CC(C)c1ncccc1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)cc1)CC2",
+        "inchikey": "CVAMMZMWOIPBIJ-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0247"
+        ]
+      },
+      {
+        "id": "sdf:structures:2",
+        "patent_number": 2,
+        "smiles": "CC(C)c1ncncc1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)cc1)CC2",
+        "inchikey": "PQKMZLWFLSOACS-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0260"
+        ]
+      },
+      {
+        "id": "sdf:structures:3",
+        "patent_number": 3,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)cc1)CC2",
+        "inchikey": "STMXWYFDINAKKW-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0271"
+        ]
+      },
+      {
+        "id": "sdf:structures:4",
+        "patent_number": 4,
+        "smiles": "[2H]C([2H])([2H])n1nc(-c2c(OC)ncnc2C2CC2)c2c1CCN(c1ccc(-c3nc(C(F)(F)F)cn3C(C)C)cc1)C2",
+        "inchikey": "ZPWSTYJAXSXFLK-HPRDVNIFSA-N",
+        "source_codes": [
+          "ISM0286"
+        ]
+      },
+      {
+        "id": "sdf:structures:5",
+        "patent_number": 5,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)cn1)CC2",
+        "inchikey": "DDFNLUFEWZBEBL-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0303"
+        ]
+      },
+      {
+        "id": "sdf:structures:6",
+        "patent_number": 6,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)nc1)CC2",
+        "inchikey": "MUKWJYIFVKUZDJ-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0311"
+        ]
+      },
+      {
+        "id": "sdf:structures:7",
+        "patent_number": 7,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)cc1F)CC2",
+        "inchikey": "MKONNCOIWHMPLJ-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0326"
+        ]
+      },
+      {
+        "id": "sdf:structures:8",
+        "patent_number": 8,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)c(F)c1)CC2",
+        "inchikey": "VVJHDYJKBPSMDE-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0332"
+        ]
+      },
+      {
+        "id": "sdf:structures:9",
+        "patent_number": 9,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C(F)F)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)cc1)CC2",
+        "inchikey": "KNXFKDBBAIMJRB-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0338"
+        ]
+      },
+      {
+        "id": "sdf:structures:10",
+        "patent_number": 10,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C(C)C)cn1)CC2",
+        "inchikey": "MYPVRLAMFPRDJR-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0342"
+        ]
+      },
+      {
+        "id": "sdf:structures:11",
+        "patent_number": 11,
+        "smiles": "[2H]C([2H])([2H])n1nc(-c2c(OC)ncnc2C2CC2)c2c1CCN(c1ccc(-c3nc(C(F)(F)F)cn3C(C)C)cn1)C2",
+        "inchikey": "MYPVRLAMFPRDJR-HPRDVNIFSA-N",
+        "source_codes": [
+          "ISM0358"
+        ]
+      },
+      {
+        "id": "sdf:structures:12",
+        "patent_number": 12,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(C13C4C5C1C1C3C4C51c1nc(C(F)(F)F)cn1C)CC2",
+        "inchikey": "LAAMZYGREIFPRP-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0368"
+        ]
+      },
+      {
+        "id": "sdf:structures:13",
+        "patent_number": 13,
+        "smiles": "Cc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)cn1)CC2",
+        "inchikey": "XYTNXADPSCVWCK-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0372"
+        ]
+      },
+      {
+        "id": "sdf:structures:14",
+        "patent_number": 14,
+        "smiles": "Cn1cc(C(F)(F)F)nc1-c1ccc(N2CCc3c(c(-c4c(C#N)ncnc4C4CC4)nn3C)C2)nc1",
+        "inchikey": "RNVCHWQOMSEWRQ-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0375"
+        ]
+      },
+      {
+        "id": "sdf:structures:15",
+        "patent_number": 15,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ccc(-n3nc(C(F)(F)F)cc3C)cn1)CC2",
+        "inchikey": "ZNPIADDFIDCBOW-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0382"
+        ]
+      },
+      {
+        "id": "sdf:structures:16",
+        "patent_number": 16,
+        "smiles": "CCn1nc(-c2c(OC)ncnc2C2CC2)c2c1CCN(c1ccc(-c3nc(C(F)(F)F)cn3C)cn1)C2",
+        "inchikey": "PLDWSNDWVVFLQK-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0384"
+        ]
+      },
+      {
+        "id": "sdf:structures:17",
+        "patent_number": 17,
+        "smiles": "[2H]C([2H])([2H])n1nc(-c2c(OC)ncnc2C2CC2)c2c1CCN(c1ccc(-c3nc(C(F)(F)F)cn3C)cc1)C2",
+        "inchikey": "STMXWYFDINAKKW-BMSJAHLVSA-N",
+        "source_codes": [
+          "ISM0391"
+        ]
+      },
+      {
+        "id": "sdf:structures:18",
+        "patent_number": 18,
+        "smiles": "[2H]C([2H])([2H])n1nc(-c2c(OC)ncnc2C2CC2)c2c1CCN(c1ccc(-c3nc(C(F)(F)F)cn3C)cn1)C2",
+        "inchikey": "DDFNLUFEWZBEBL-BMSJAHLVSA-N",
+        "source_codes": [
+          "ISM0400"
+        ]
+      },
+      {
+        "id": "sdf:structures:19",
+        "patent_number": 19,
+        "smiles": "[2H]C([2H])([2H])n1nc(-c2c(OC)ncnc2C2CC2)c2c1CCN(c1ccc(-c3nc(C(F)(F)F)cn3C(C)C)nc1)C2",
+        "inchikey": "KIDZBSWMETZTQR-HPRDVNIFSA-N",
+        "source_codes": [
+          "ISM0404"
+        ]
+      },
+      {
+        "id": "sdf:structures:20",
+        "patent_number": 20,
+        "smiles": "COc1ncnc(C2CC2)c1-c1n[nH]c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C(C)C)cn1)CC2",
+        "inchikey": "FVWZUTOGWWEFRC-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0410"
+        ]
+      },
+      {
+        "id": "sdf:structures:21",
+        "patent_number": 21,
+        "smiles": "CC(C)n1cc(C(F)(F)F)nc1-c1ccc(N2CCc3c(c(-c4c(O)ncnc4C4CC4)nn3C)C2)nc1",
+        "inchikey": "LUOOWRLHZJSMQH-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0415"
+        ]
+      },
+      {
+        "id": "sdf:structures:22",
+        "patent_number": 22,
+        "smiles": "Cn1cc(C(F)(F)F)nc1-c1ccc(N2CCc3c(c(-c4cccnc4C4CC4)nn3C)C2)cc1",
+        "inchikey": "WDERCSMNUNTIPY-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0422"
+        ]
+      },
+      {
+        "id": "sdf:structures:23",
+        "patent_number": 23,
+        "smiles": "CC(C)c1ncccc1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)cn1)CC2",
+        "inchikey": "FRUGNGUYLPSTDZ-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0426"
+        ]
+      },
+      {
+        "id": "sdf:structures:24",
+        "patent_number": 24,
+        "smiles": "Cn1cc(C(F)(F)F)nc1-c1ccc(N2CCc3c(c(-c4cccnc4OC(F)F)nn3C)C2)cc1",
+        "inchikey": "PGQVDUFCAQPCQA-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0436"
+        ]
+      },
+      {
+        "id": "sdf:structures:25",
+        "patent_number": 25,
+        "smiles": "CCn1cc(C(F)(F)F)nc1-c1ccc(N2CCc3c(c(-c4c(OC)ncnc4C4CC4)nn3C)C2)nc1",
+        "inchikey": "WEURBBBUUPSBSP-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0449"
+        ]
+      },
+      {
+        "id": "sdf:structures:26",
+        "patent_number": 26,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1cnc(-c3nc(C(F)(F)F)cn3C)nc1)CC2",
+        "inchikey": "SURZDSXWLUEULB-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0461"
+        ]
+      },
+      {
+        "id": "sdf:structures:27",
+        "patent_number": 27,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ncc(-c3nc(C(F)(F)F)cn3C)cn1)CC2",
+        "inchikey": "FJIMANOYPGMLHA-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0463"
+        ]
+      },
+      {
+        "id": "sdf:structures:28",
+        "patent_number": 28,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1cnc(-c3nc(C(F)(F)F)cn3C)cn1)CC2",
+        "inchikey": "YDVLBWCXECTZFG-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0476"
+        ]
+      },
+      {
+        "id": "sdf:structures:29",
+        "patent_number": 29,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)nn1)CC2",
+        "inchikey": "MSUDGBIUVZGIFI-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0489"
+        ]
+      },
+      {
+        "id": "sdf:structures:30",
+        "patent_number": 30,
+        "smiles": "[2H]C([2H])([2H])n1nc(-c2c(OC)ncnc2C2CC2)c2c1CCN(c1ccc(-c3nc(C(F)(F)F)cn3C)c(F)c1)C2",
+        "inchikey": "VVJHDYJKBPSMDE-BMSJAHLVSA-N",
+        "source_codes": [
+          "ISM0501"
+        ]
+      },
+      {
+        "id": "sdf:structures:31",
+        "patent_number": 31,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C(F)F)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C)cn1)CC2",
+        "inchikey": "QCWUPQYGBFPQDM-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0512"
+        ]
+      },
+      {
+        "id": "sdf:structures:32",
+        "patent_number": 32,
+        "smiles": "COc1ncnc(C2CC2)c1-c1nn(C(F)F)c2c1CN(c1ccc(-c3nc(C(F)(F)F)cn3C(C)C)cn1)CC2",
+        "inchikey": "QRVQPTQABDEKDT-UHFFFAOYSA-N",
+        "source_codes": [
+          "ISM0517"
+        ]
+      }
+    ],
+    "code_to_number": {
+      "ISM0247": 1,
+      "ISM0260": 2,
+      "ISM0271": 3,
+      "ISM0286": 4,
+      "ISM0303": 5,
+      "ISM0311": 6,
+      "ISM0326": 7,
+      "ISM0332": 8,
+      "ISM0338": 9,
+      "ISM0342": 10,
+      "ISM0358": 11,
+      "ISM0368": 12,
+      "ISM0372": 13,
+      "ISM0375": 14,
+      "ISM0382": 15,
+      "ISM0384": 16,
+      "ISM0391": 17,
+      "ISM0400": 18,
+      "ISM0404": 19,
+      "ISM0410": 20,
+      "ISM0415": 21,
+      "ISM0422": 22,
+      "ISM0426": 23,
+      "ISM0436": 24,
+      "ISM0449": 25,
+      "ISM0461": 26,
+      "ISM0463": 27,
+      "ISM0476": 28,
+      "ISM0489": 29,
+      "ISM0501": 30,
+      "ISM0512": 31,
+      "ISM0517": 32
+    },
+    "links": {
+      "linked": 90,
+      "review": 2
+    },
+    "review_queue": [
+      {
+        "ref": "Ref-A",
+        "file": "hERG_результаты.xlsx",
+        "reason": "no_match",
+        "candidates": []
+      },
+      {
+        "ref": "Ref-B",
+        "file": "hERG_результаты.xlsx",
+        "reason": "no_match",
+        "candidates": []
+      }
+    ]
+  },
+  "markush": {
+    "core_smarts": "[#6]1(:&@[#7]:&@[#7](:&@[#6]2:&@[#6]:&@1-&@[#6]-&@[#7](-&@[#6]-&@[#6]-&@2)-[*:1])-[*:2])-[*:3]",
+    "glossary": {
+      "R1": "C11-13 aryl, optionally substituted; C13 cycloalkyl, optionally substituted; C9-12 heteroaryl, optionally substituted",
+      "R2": "hydrogen; C1-4 alkyl; C1 haloalkyl",
+      "R3": "C6-8 heteroaryl, optionally substituted"
+    },
+    "summary": "Three variants of the Markush formula were built from 32 example compounds.\n- Narrow (only the groups seen in the examples): covers 26 of 32 examples (81%); about 600 compounds in theory; 28 of 28 classes (100%) have at least one example; the examples make up about 5.3% of the covered space.\n- Medium (the observed groups generalized to classes): covers 32 of 32 examples (100%); about 4,560,000 compounds in theory, about 7,600 times the narrow variant; 7 of 7 classes (100%) have at least one example; the examples make up about 0.0007% of the covered space.\n- Broad (patent-style wide classes at the positions that vary): covers 32 of 32 examples (100%); about 1.8e+09 compounds in theory, about 3,005,000 times the narrow variant; 6 of 6 classes (100%) have at least one example; the examples make up about 1.8e-06% of the covered space.\nWarning: coverage of the examples is below 100% for narrow (81%); the specification must be corrected before use.\nTrade-off: going from narrow to broad multiplies the theoretical coverage by about 3,005,000 while the same 32 examples stand behind it, so the share of the covered space that is exemplified falls from 5.3% to 1.8e-06%. The narrow variant is fully supported but easy to design around; the broad variant protects the most but is the hardest to support with data.\nEvery class of every variant has at least one supporting example; the width comes from generalizing observed types and sizes.\nNesting check passed: narrow is nested in medium and medium in broad, class by class.\nThe compound counts are order-of-magnitude upper bounds: exactly enumerable classes are counted exactly, all others use heuristic weights from the rules file."
+  },
+  "sar": {
+    "assay": "usp1_uaf1_ic50",
+    "tiers": [
+      {
+        "name": "broad",
+        "species": [],
+        "restrictions": {}
+      },
+      {
+        "name": "preferred",
+        "species": [],
+        "restrictions": {
+          "R1": [
+            "C11-13 aryl, optionally substituted",
+            "C9-12 heteroaryl, optionally substituted"
+          ],
+          "R2": [
+            "C1-4 alkyl",
+            "C1 haloalkyl"
+          ]
+        }
+      },
+      {
+        "name": "more preferred",
+        "species": [],
+        "restrictions": {
+          "R1": [
+            "C11-13 aryl, optionally substituted"
+          ]
+        }
+      },
+      {
+        "name": "most preferred",
+        "species": [],
+        "restrictions": {
+          "R1": [
+            "group *c1ccc(-c2nc(C(F)(F)F)cn2C(C)C)cc1",
+            "group *c1ccc(-c2nc(C(F)(F)F)cn2C)c(F)c1",
+            "group *c1ccc(-c2nc(C(F)(F)F)cn2C)cc1",
+            "group *c1ccc(-c2nc(C(F)(F)F)cn2C)cc1F"
+          ],
+          "R2": [
+            "group *C(F)F",
+            "group *C([H])([H])[H]"
+          ],
+          "R3": [
+            "group *c1c(OC)ncnc1C1CC1",
+            "group *c1cccnc1C(C)C",
+            "group *c1cccnc1OC(F)F"
+          ]
+        }
+      },
+      {
+        "name": "species",
+        "species": [
+          1,
+          3,
+          7,
+          8,
+          9,
+          24
+        ],
+        "restrictions": {}
+      }
+    ],
+    "inactive_in_scope": [
+      "sdf:structures:21"
+    ]
+  },
+  "cliffs": {
+    "assay": "usp1_uaf1_ic50",
+    "n": 7,
+    "pairs": [
+      {
+        "strong": 10,
+        "weak": 21,
+        "similarity": 0.835,
+        "fold": 595.7,
+        "changed": [
+          "R3"
+        ]
+      },
+      {
+        "strong": 5,
+        "weak": 13,
+        "similarity": 0.861,
+        "fold": 34.1,
+        "changed": [
+          "R3"
+        ]
+      },
+      {
+        "strong": 5,
+        "weak": 16,
+        "similarity": 0.844,
+        "fold": 20.2,
+        "changed": [
+          "R2"
+        ]
+      },
+      {
+        "strong": 18,
+        "weak": 16,
+        "similarity": 0.802,
+        "fold": 17.8,
+        "changed": [
+          "R2"
+        ]
+      },
+      {
+        "strong": 28,
+        "weak": 29,
+        "similarity": 0.803,
+        "fold": 17.8,
+        "changed": [
+          "R1"
+        ]
+      },
+      {
+        "strong": 3,
+        "weak": 26,
+        "similarity": 0.808,
+        "fold": 16.6,
+        "changed": [
+          "R1"
+        ]
+      },
+      {
+        "strong": 10,
+        "weak": 32,
+        "similarity": 0.85,
+        "fold": 10.0,
+        "changed": [
+          "R2"
+        ]
+      }
+    ]
+  },
+  "free_wilson": {
+    "baseline_pIC50": 7.81,
+    "r2": 0.116,
+    "n_compounds": 27
+  },
+  "novelty": {
+    "database": "surechembl",
+    "status": "ok",
+    "n": 32,
+    "scaffold_known": 32,
+    "skeleton_known": 32,
+    "with_alerts": 12
+  },
+  "redteam": {
+    "counts": {
+      "high": 0,
+      "medium": 10,
+      "low": 6
+    },
+    "skipped": []
+  },
+  "scope": {
+    "knee": "R3",
+    "slider": "The slider has 4 steps, from the narrow to the broad formula. The estimated space grows from 10^2.8 to 10^9.3 compounds, while the far zone (sampled molecules with a Tanimoto similarity below 0.35 to every example) goes from 0% to 37%. The best trade-off ('knee') is step 2 (R3): 10^7.0 compounds at a far zone of 0% and 85% of the sampled molecules free of extra structural alerts. These are internal heuristics for deciding how wide to claim, not a legal assessment.",
+    "holdout": "Hold-out check (leave-one-out, 32 folds): narrow covers 28% of the held-out compounds on average (worst fold 0%); medium covers 88% of the held-out compounds on average (worst fold 0%); broad covers 94% of the held-out compounds on average (worst fold 0%). The narrow variant is the one that most depends on having seen a compound, while broad generalizes best. At this level the broader formula does cover compounds it was not built from, which supports claiming beyond the literal examples. This is an internal heuristic about whether the formula generalizes beyond the examples, not a legal assessment of validity or sufficiency of disclosure."
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "table_columns_unresolved",
+      "message": "MDA-MB-436.xlsx[Записи]: no data rows recognised",
+      "refs": [
+        "MDA-MB-436.xlsx"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "table_columns_unresolved",
+      "message": "PK_результаты.xlsx[PK]: could not decide which column holds compounds and which hold assay values; nothing was imported",
+      "refs": [
+        "PK_результаты.xlsx"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "table_columns_unresolved",
+      "message": "USP1_UAF1.xlsx[Записи]: no data rows recognised",
+      "refs": [
+        "USP1_UAF1.xlsx"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "stereo_variants",
+      "message": "sdf:structures:3, sdf:structures:17 share the same parent structure (stereoisomers/tautomers); not merged - decide manually",
+      "refs": [
+        "sdf:structures:3",
+        "sdf:structures:17"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "stereo_variants",
+      "message": "sdf:structures:5, sdf:structures:18 share the same parent structure (stereoisomers/tautomers); not merged - decide manually",
+      "refs": [
+        "sdf:structures:5",
+        "sdf:structures:18"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "stereo_variants",
+      "message": "sdf:structures:8, sdf:structures:30 share the same parent structure (stereoisomers/tautomers); not merged - decide manually",
+      "refs": [
+        "sdf:structures:8",
+        "sdf:structures:30"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "stereo_variants",
+      "message": "sdf:structures:10, sdf:structures:11 share the same parent structure (stereoisomers/tautomers); not merged - decide manually",
+      "refs": [
+        "sdf:structures:10",
+        "sdf:structures:11"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "unlinked_result",
+      "message": "result for 'Ref-A' has no compound_id; keyed by its reference",
+      "refs": [
+        "Ref-A"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "unlinked_result",
+      "message": "result for 'Ref-B' has no compound_id; keyed by its reference",
+      "refs": [
+        "Ref-B"
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "COVERAGE_LOSS",
+      "message": "narrow: 6 of 32 input compounds are not covered",
+      "refs": [
+        "sdf:structures:11",
+        "sdf:structures:17",
+        "sdf:structures:18",
+        "sdf:structures:19",
+        "sdf:structures:30",
+        "sdf:structures:4"
+      ]
+    },
+    {
+      "severity": "info",
+      "code": "SAR_SPECIES_OUTSIDE_TIER",
+      "message": "top compounds outside the most preferred tier are not in the species claim: sdf:structures:4, sdf:structures:5, sdf:structures:6, sdf:structures:10, sdf:structures:11, sdf:structures:15, sdf:structures:17, sdf:structures:18, sdf:structures:25, sdf:structures:27, sdf:structures:28, sdf:structures:30, sdf:structures:31, sdf:structures:32",
+      "refs": [
+        "sdf:structures:4",
+        "sdf:structures:5",
+        "sdf:structures:6",
+        "sdf:structures:10",
+        "sdf:structures:11",
+        "sdf:structures:15",
+        "sdf:structures:17",
+        "sdf:structures:18",
+        "sdf:structures:25",
+        "sdf:structures:27",
+        "sdf:structures:28",
+        "sdf:structures:30",
+        "sdf:structures:31",
+        "sdf:structures:32"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "INACTIVE_IN_SCOPE",
+      "message": "Compound {{cmpd:sdf:structures:21}} (category C) is inside the claimed scope; the most likely cause is R3 = {{group:*c1c(C2CC2)[nH]cnc1=O}}, found in 1 example(s), 1 of them in category C (confidence: medium).",
+      "refs": [
+        "sdf:structures:21",
+        "R3"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:1 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:1"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:1: found [M+H]+ [270.0, 166.1] differs from the calculated 481.23 by more than 0.5",
+      "refs": [
+        "sdf:structures:1"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:2 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:2"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:3 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:3"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:4 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:4"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:4: found [M+H]+ [151.1, 229.1, 277.2] differs from the calculated 541.27 by more than 0.5",
+      "refs": [
+        "sdf:structures:4"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:5 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:5"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:5: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 511.22 by more than 0.5",
+      "refs": [
+        "sdf:structures:5"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:6 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:6"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:6: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 511.22 by more than 0.5",
+      "refs": [
+        "sdf:structures:6"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:7 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:7"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:7: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 528.21 by more than 0.5",
+      "refs": [
+        "sdf:structures:7"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:8 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:8"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:8: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 528.21 by more than 0.5",
+      "refs": [
+        "sdf:structures:8"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:9 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:9"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:10 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:10"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:10: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 539.25 by more than 0.5",
+      "refs": [
+        "sdf:structures:10"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:11 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:11"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:11: found [M+H]+ [151.1, 229.1, 277.2] differs from the calculated 542.27 by more than 0.5",
+      "refs": [
+        "sdf:structures:11"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:12 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:12"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:13 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:13"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:14 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:14"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:15 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:15"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:15: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 511.22 by more than 0.5",
+      "refs": [
+        "sdf:structures:15"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:16 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:16"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:16: found [M+H]+ [151.1, 229.1, 277.2] differs from the calculated 525.23 by more than 0.5",
+      "refs": [
+        "sdf:structures:16"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:17 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:17"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:17: found [M+H]+ [151.1, 229.1, 277.2] differs from the calculated 513.24 by more than 0.5",
+      "refs": [
+        "sdf:structures:17"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:18 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:18"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:18: found [M+H]+ [151.1, 229.1, 277.2] differs from the calculated 514.24 by more than 0.5",
+      "refs": [
+        "sdf:structures:18"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:19 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:19"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:20 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:20"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:20: found [M+H]+ [151.1, 229.1, 277.2] differs from the calculated 525.23 by more than 0.5",
+      "refs": [
+        "sdf:structures:20"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:21 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:21"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:21: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 525.23 by more than 0.5",
+      "refs": [
+        "sdf:structures:21"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:22 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:22"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:23 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:23"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:24 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:24"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:25 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:25"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:25: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 525.23 by more than 0.5",
+      "refs": [
+        "sdf:structures:25"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:26 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:26"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:26: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 512.21 by more than 0.5",
+      "refs": [
+        "sdf:structures:26"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:27 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:27"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:27: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 512.21 by more than 0.5",
+      "refs": [
+        "sdf:structures:27"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:28 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:28"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:28: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 512.21 by more than 0.5",
+      "refs": [
+        "sdf:structures:28"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:29 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:29"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:29: found [M+H]+ [151.1, 229.1, 277.2, 386.3, 286.2] differs from the calculated 512.21 by more than 0.5",
+      "refs": [
+        "sdf:structures:29"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:30 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:30"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:30: found [M+H]+ [151.1, 229.1, 277.2] differs from the calculated 531.23 by more than 0.5",
+      "refs": [
+        "sdf:structures:30"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:31 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:31"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:31: found [M+H]+ [151.1, 229.1, 277.2, 400.2, 422.2, 322.1] differs from the calculated 547.20 by more than 0.5",
+      "refs": [
+        "sdf:structures:31"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the procedure of sdf:structures:32 is not in English; it is reproduced verbatim",
+      "refs": [
+        "sdf:structures:32"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "MH_MISMATCH",
+      "message": "compound sdf:structures:32: found [M+H]+ [151.1, 229.1, 277.2, 400.2, 422.2, 322.1] differs from the calculated 575.23 by more than 0.5",
+      "refs": [
+        "sdf:structures:32"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the protocol lcms_lc_ms_настройки_прибора is not in English; it is reproduced verbatim",
+      "refs": [
+        "lcms_lc_ms_настройки_прибора"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the protocol pk_методика_pk_крысы_пероральное_введение is not in English; it is reproduced verbatim",
+      "refs": [
+        "pk_методика_pk_крысы_пероральное_введение"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the protocol herg_методика_herg_рабочая_запись is not in English; it is reproduced verbatim",
+      "refs": [
+        "herg_методика_herg_рабочая_запись"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "PROCEDURE_NOT_ENGLISH",
+      "message": "the protocol руководитель_проекта_по_заявке_usp1 is not in English; it is reproduced verbatim",
+      "refs": [
+        "руководитель_проекта_по_заявке_usp1"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "ACTIVITY_COMPOUND_UNKNOWN",
+      "message": "activity for compounds that are not in the compound list is skipped",
+      "refs": [
+        "Ref-A",
+        "Ref-B"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "ACTIVITY_MISSING",
+      "message": "no activity category for these compound:assay pairs; the table cell is left empty",
+      "refs": [
+        "sdf:structures:3:herg_ic50",
+        "sdf:structures:4:herg_ic50",
+        "sdf:structures:5:herg_ic50",
+        "sdf:structures:6:herg_ic50",
+        "sdf:structures:7:herg_ic50",
+        "sdf:structures:8:herg_ic50",
+        "sdf:structures:9:herg_ic50",
+        "sdf:structures:10:herg_ic50",
+        "sdf:structures:11:herg_ic50",
+        "sdf:structures:13:herg_ic50",
+        "sdf:structures:16:herg_ic50",
+        "sdf:structures:17:herg_ic50",
+        "sdf:structures:18:herg_ic50",
+        "sdf:structures:20:herg_ic50",
+        "sdf:structures:21:mda_mb_436_ic50",
+        "sdf:structures:21:herg_ic50",
+        "sdf:structures:24:herg_ic50",
+        "sdf:structures:25:herg_ic50",
+        "sdf:structures:28:herg_ic50",
+        "sdf:structures:29:herg_ic50",
+        "sdf:structures:30:herg_ic50",
+        "sdf:structures:31:herg_ic50",
+        "sdf:structures:32:herg_ic50"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "V3_NO_ASSAY",
+      "message": "example sdf:structures:12 has no assay result and no explicit 'ND' entry",
+      "refs": [
+        "sdf:structures:12"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "V3_NO_ASSAY",
+      "message": "example sdf:structures:14 has no assay result and no explicit 'ND' entry",
+      "refs": [
+        "sdf:structures:14"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "V3_NO_ASSAY",
+      "message": "example sdf:structures:19 has no assay result and no explicit 'ND' entry",
+      "refs": [
+        "sdf:structures:19"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "V3_NO_ASSAY",
+      "message": "example sdf:structures:22 has no assay result and no explicit 'ND' entry",
+      "refs": [
+        "sdf:structures:22"
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "V3_NO_ASSAY",
+      "message": "example sdf:structures:23 has no assay result and no explicit 'ND' entry",
+      "refs": [
+        "sdf:structures:23"
+      ]
+    }
+  ]
+}

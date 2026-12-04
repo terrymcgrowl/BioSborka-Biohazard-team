@@ -60,6 +60,7 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
         target: str | None = None, disease: str | None = None, polish: bool = False, scope: bool = False,
         docx_name: str = "draft.docx", title: str | None = None, no_markush: bool = False,
         cliffs: bool = True, novelty: bool = True, verbose: bool = False,
+        categories_only: Sequence[str] = (),
         log: Callable[[str], None] = print) -> RunResult:
     from patentgen.ingest import ingest_folder
     from patentgen.registry import accept_candidates, assign_numbers, build_from_ingest, render_placeholders
@@ -207,7 +208,8 @@ def run(input_dir: str | Path, out_dir: str | Path, *, bins: Sequence[ActivityBi
     # clean copy for filing: PCT title page, description, examples, claims, abstract (no review material)
     filing_title = title or (f"Compounds as {target} inhibitors and uses thereof" if target
                              else "Compounds and uses thereof")
-    res.outputs["application"] = export_docx(draft, reg, out / "application.docx", filing=True, title=filing_title)
+    res.outputs["application"] = export_docx(draft, reg, out / "application.docx", filing=True, title=filing_title,
+                                            categories_only=categories_only)
     report["issues"] = [i.model_dump() for i in issues]
     if llm is not None and getattr(llm, "usage", None):
         report["llm_usage"] = dict(llm.usage)  # which provider answered how many calls; "cache" = disk hits
@@ -400,6 +402,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--no-cliffs", action="store_true", help="skip activity cliffs and Free-Wilson")
     r.add_argument("--no-novelty", action="store_true", help="skip the offline novelty radar (SureChEMBL)")
     r.add_argument("--no-markush", action="store_true", help="skip Markush, claims, SAR, red-team and scope")
+    r.add_argument("--categories-only", action="append", default=[], metavar="ASSAY",
+                   help="assay whose values appear in application.docx as activity categories only (repeatable)")
     r.add_argument("--verbose", action="store_true", help="show RDKit log messages")
     a = ap.parse_args(argv)
     inp = a.input or a.input_pos
@@ -408,7 +412,8 @@ def main(argv: list[str] | None = None) -> int:
     run(inp, a.out, bins=parse_bins(a.bins), markush=a.markush, numbering=a.numbering,
         accept_suggestions=a.accept_suggestions, llm=_client(a.llm), sar_assay=a.sar_assay, target=a.target,
         disease=a.disease, polish=a.polish, scope=a.scope, docx_name=a.docx, title=a.title,
-        no_markush=a.no_markush, cliffs=not a.no_cliffs, novelty=not a.no_novelty, verbose=a.verbose)
+        no_markush=a.no_markush, cliffs=not a.no_cliffs, novelty=not a.no_novelty, verbose=a.verbose,
+        categories_only=a.categories_only)
     return 0
 
 

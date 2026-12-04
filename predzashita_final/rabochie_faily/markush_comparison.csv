@@ -1,0 +1,4 @@
+variant,n_input,n_covered,coverage,est_covered_compounds,breadth_vs_narrow,est_open_classes,example_density,n_classes,n_supported_classes,support_share,n_weak_classes,weak_classes,nested_in_next
+narrow,32,26,0.8125,600,1.0,0,0.05333333333333334,28,28,1.0,0,,True
+medium,32,32,1.0,4560000,7600.0,5,7.017543859649123e-06,7,7,1.0,0,,True
+broad,32,32,1.0,1803000000,3005000.0,5,1.7748197448696617e-08,6,6,1.0,0,,

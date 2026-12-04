@@ -1,0 +1,37 @@
+[ingest] files=41 compounds=32 syntheses=32 protocols=4 results=60
+[registry] compounds=32 links={'linked': 90, 'review': 2} review_queue=2
+[bio] binned 29 compounds
+[markush] narrow=26/32, medium=32/32, broad=32/32
+[sar] assay=usp1_uaf1_ic50 tiers=['broad', 'preferred', 'more preferred', 'most preferred', 'species'] inactive_in_scope=1
+[sections] 8 claims from the medium variant
+[validate] issues={'warning': 5}
+[cliffs] assay=usp1_uaf1_ic50 cliffs=7 free_wilson r2=0.116
+[novelty] ok: 32/32 scaffolds already in surechembl
+[redteam] findings={'high': 0, 'medium': 10, 'low': 6}
+[scope] steps=4 knee=R3; Hold-out check (leave-one-out, 32 folds): narrow covers 28% of the held-out comp...
+============================================================
+Compounds found:       32
+Unmatched records:     2 (review queue)
+Coverage narrow         26/32 (81%)
+Coverage medium         32/32 (100%)  <- claim 1
+Coverage broad          32/32 (100%)
+Validator issues:      error=4 warning=72 info=1
+  ! table_columns_unresolved: MDA-MB-436.xlsx[Записи]: no data rows recognised
+  ! table_columns_unresolved: PK_результаты.xlsx[PK]: could not decide which column holds compounds and which hold assay
+  ! table_columns_unresolved: USP1_UAF1.xlsx[Записи]: no data rows recognised
+  ! COVERAGE_LOSS: narrow: 6 of 32 input compounds are not covered
+activity               /home/user/fin/activity.csv
+markush_comparison     /home/user/fin/markush_comparison.csv
+sar_table              /home/user/fin/sar_table.csv
+claims                 /home/user/fin/claims.txt
+claims_tree            /home/user/fin/claims_tree.png
+free_wilson            /home/user/fin/free_wilson.csv
+examiner_objections    /home/user/fin/examiner_objections.md
+holdout                /home/user/fin/holdout.csv
+scope_curve            /home/user/fin/scope_curve.png
+scope_map              /home/user/fin/scope_map.png
+scope_slider           /home/user/fin/scope_slider.csv
+docx                   /home/user/fin/draft.docx
+application            /home/user/fin/application.docx
+report                 /home/user/fin/report.json
+============================================================
