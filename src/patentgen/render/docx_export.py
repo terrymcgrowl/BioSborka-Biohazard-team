@@ -428,10 +428,15 @@ def _add_activity_tables(doc: Document, draft: PatentDraft, registry: Any,
         return
     norm = lambda a: re.sub(r"[^a-z0-9]", "", a.lower())  # noqa: E731
     hidden = {norm(a) for a in categories_only}
+    # with bins given, the applicant has said which readouts are the activity of the series; everything else
+    # read from the input files (PK parameters, doses) stays in the internal draft, not in the filing copy
+    wanted = {norm(b.assay_id) for b in draft.activity_bins} if draft.activity_bins else None
     titles: dict[str, str] = {}
     values: dict[tuple[str, str], str] = {}
     for r in draft.results:
         key = norm(r.assay_id)
+        if wanted is not None and key not in wanted:
+            continue
         titles.setdefault(key, _assay_title(r.assay_id))
         cid = r.compound_id or r.compound_ref or "?"
         rel = "" if r.relation in ("=", None) else r.relation
@@ -440,6 +445,8 @@ def _add_activity_tables(doc: Document, draft: PatentDraft, registry: Any,
         unit = f" {r.unit}" if r.unit else ""
         cell = f"{val}{unit}" if key not in hidden else (r.category or _category(r, draft) or "—")
         values.setdefault((cid, key), cell)
+    if not titles:
+        return
     cids = sorted({c for c, _ in values}, key=lambda c: (registry.numbering.get(c, 10**6), str(c)))
     all_hidden = all(k in hidden for k in titles)
     doc.add_heading("Activity of the exemplified compounds" if all_hidden else "Measured activity values", level=2)
