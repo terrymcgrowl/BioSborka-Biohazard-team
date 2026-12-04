@@ -438,7 +438,7 @@
     ]
   },
   "translation": {
-    "translated": 850,
+    "translated": 885,
     "kept": 0
   },
   "markush": {
@@ -1195,10 +1195,10 @@
     }
   ],
   "llm_usage": {
-    "openai": 339,
-    "cache": 553
+    "cache": 892,
+    "openai": 35
   },
-  "llm_requests": 339,
-  "llm_seconds": 548.8,
+  "llm_requests": 35,
+  "llm_seconds": 76.5,
   "llm_budget_exhausted": false
 }

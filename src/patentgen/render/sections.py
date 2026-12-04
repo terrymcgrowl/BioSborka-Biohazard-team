@@ -124,6 +124,9 @@ _ANALYTICS_LABELS = {
     "nmr": "NMR", "1h_nmr": "1H NMR", "h_nmr": "1H NMR", "13c_nmr": "13C NMR", "lcms": "LC-MS", "ms": "MS",
     "hplc": "HPLC", "mp": "Melting point", "rt": "Retention time",
 }
+# the key of an analytics field comes from the source file, so it keeps the source language
+_LABEL_WORDS = {"ямр": "NMR", "янр": "NMR", "лкмс": "LC-MS", "лхмс": "LC-MS", "масс": "MS", "хплх": "HPLC",
+                "тпл": "Melting point", "вэжх": "HPLC", "мгц": "MHz", "ггц": "GHz"}
 _SKIP_ANALYTICS = frozenset({"mh", "block_kind"})
 
 
@@ -873,9 +876,18 @@ def _analytics_lines(analytics: Mapping[str, Any], ref: str, issues: list[Valida
                 issues.append(_issue("warning", "ANALYTICS_UNRENDERABLE",
                                      f"analytics field {key!r} of {ref} has a nested value and is not rendered", [ref, key]))
             continue
-        label = _ANALYTICS_LABELS.get(key.lower(), key.replace("_", " "))
+        label = _ANALYTICS_LABELS.get(key.lower()) or _label_words(key)
         lines.append(text if label.upper() in text[: len(label) + 8].upper() else f"{label}: {text}")
     return lines
+
+
+def _label_words(key: str) -> str:
+    """'¹h_ямр' -> '¹H NMR': the analytics label is written in the language of the application."""
+    words = key.replace("_", " ").split()
+    out = [_LABEL_WORDS.get(w.lower(), w.upper() if len(w) <= 4 else w) for w in words]
+    # 'lc ms' / 'lc ms esi' -> 'LC-MS ESI'
+    joined = " ".join(out)
+    return joined.replace("LC MS", "LC-MS").replace("13C NMR", "13C NMR")
 
 
 def _found_mh(analytics: Mapping[str, Any]) -> list[float]:
