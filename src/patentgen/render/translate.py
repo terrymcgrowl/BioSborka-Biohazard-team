@@ -81,6 +81,19 @@ def translate_text(text: str, client: llm.LLMClient | None, ref: str,
     return "\n\n".join(out), done, kept
 
 
+def _translate_analytics(analytics, client, ref, issues) -> tuple[dict, int, int]:
+    """Analytics values are copied verbatim from the source, so they keep the source language
+    ('tR: 1.8 мин'). Translate each one under the same number check."""
+    out, done, kept = {}, 0, 0
+    for k, v in (analytics or {}).items():
+        if isinstance(v, str) and _CYRILLIC.search(v):
+            text, d, kp = translate_text(v, client, ref, issues)
+            out[k], done, kept = text, done + d, kept + kp
+        else:
+            out[k] = v
+    return out, done, kept
+
+
 def translate_inputs(syntheses: Sequence[SynthesisRecord], protocols: Sequence[AssayProtocol],
                      client: llm.LLMClient | None) -> tuple[list[SynthesisRecord], list[AssayProtocol],
                                                             list[ValidationIssue], dict[str, int]]:
@@ -91,9 +104,10 @@ def translate_inputs(syntheses: Sequence[SynthesisRecord], protocols: Sequence[A
     for rec in syntheses:
         ref = rec.compound_id or rec.compound_ref or "synthesis"
         text, d, k = translate_text(rec.text, client, ref, issues)
-        stats["translated"] += d
-        stats["kept"] += k
-        syn_out.append(rec.model_copy(update={"text": text}) if d else rec)
+        analytics, ad, ak = _translate_analytics(rec.analytics, client, ref, issues)
+        stats["translated"] += d + ad
+        stats["kept"] += k + ak
+        syn_out.append(rec.model_copy(update={"text": text, "analytics": analytics}) if d or ad else rec)
     for p in protocols:
         text, d, k = translate_text(p.text, client, p.id, issues)
         stats["translated"] += d
