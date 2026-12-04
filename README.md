@@ -1,5 +1,18 @@
 # patentgen
 
+## Готовая заявка (для жюри)
+
+Проект международной патентной заявки, сформированный этим инструментом на материалах организаторов
+(32 соединения, кейс USP1):
+
+- **[predzashita_final/gpt/Заявка_USP1_GPT.pdf](predzashita_final/gpt/Заявка_USP1_GPT.pdf)** — PDF, основная версия (с переводом записок на английский)
+- **[predzashita_final/gpt/Заявка_USP1_GPT.docx](predzashita_final/gpt/Заявка_USP1_GPT.docx)** — тот же документ в DOCX
+- [predzashita_final/Заявка_USP1_32_соединения.pdf](predzashita_final/Заявка_USP1_32_соединения.pdf) / [.docx](predzashita_final/Заявка_USP1_32_соединения.docx) — прогон без LLM (методики остаются на языке источника)
+
+Как это воспроизвести и что ещё лежит рядом — [predzashita_final/README.md](predzashita_final/README.md).
+Промпты LLM — [docs/PROMPTS.md](docs/PROMPTS.md).
+
+
 ## Быстрый старт: веб-интерфейс
 
 ```bash
