@@ -9,6 +9,9 @@
 - **[predzashita_final/gpt/Заявка_USP1_GPT.docx](predzashita_final/gpt/Заявка_USP1_GPT.docx)** — тот же документ в DOCX
 - [predzashita_final/Заявка_USP1_32_соединения.pdf](predzashita_final/Заявка_USP1_32_соединения.pdf) / [.docx](predzashita_final/Заявка_USP1_32_соединения.docx) — прогон без LLM (методики остаются на языке источника)
 
+Весь проект одним архивом (код, тесты, документация и готовые заявки, без мусора):
+[predzashita_final/BioSborka_Biohazard_проект.zip](predzashita_final/BioSborka_Biohazard_проект.zip).
+
 Как это воспроизвести и что ещё лежит рядом — [predzashita_final/README.md](predzashita_final/README.md).
 Промпты LLM — [docs/PROMPTS.md](docs/PROMPTS.md).
 
